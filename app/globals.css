@@ -83,6 +83,88 @@
   .campo {
     @apply min-h-11 w-full rounded-md border-2 border-roxo-claro/60 bg-roxo-medio px-3 py-2 text-claro transition-colors placeholder:text-lilas/80 hover:border-roxo-claro focus:border-azul focus:outline-none;
   }
+  /* Select e seu menu suspenso na paleta do Nime. */
+  select.campo {
+    cursor: pointer;
+  }
+  select.campo option {
+    background-color: var(--color-roxo-medio);
+    color: var(--color-claro);
+  }
+  select.campo option:checked {
+    background-color: var(--color-roxo);
+    color: var(--color-verde);
+  }
+  @supports (appearance: base-select) {
+    select.campo,
+    select.campo::picker(select) {
+      appearance: base-select;
+    }
+    select.campo {
+      align-items: center;
+      gap: 0.5rem;
+    }
+    select.campo:open {
+      border-color: var(--color-azul);
+    }
+    select.campo::picker-icon {
+      margin-left: auto;
+      color: var(--color-lilas);
+      transition:
+        rotate 150ms ease,
+        color 150ms ease;
+    }
+    select.campo:hover::picker-icon {
+      color: var(--color-claro);
+    }
+    select.campo:open::picker-icon {
+      rotate: 180deg;
+      color: var(--color-azul);
+    }
+    select.campo::picker(select) {
+      margin-block: 0.375rem;
+      min-width: anchor-size(width);
+      max-height: 18rem;
+      padding: 0.375rem;
+      border: 2px solid var(--color-roxo-claro);
+      border-radius: 0.375rem;
+      background-color: var(--color-roxo-medio);
+      color: var(--color-claro);
+      box-shadow: 0 12px 28px -4px rgb(0 0 0 / 0.55);
+      scrollbar-color: var(--color-roxo-claro) var(--color-roxo-medio);
+    }
+    select.campo option {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      padding: 0.5rem 0.625rem;
+      border-radius: 0.25rem;
+      background-color: transparent;
+      color: var(--color-claro);
+      cursor: pointer;
+      transition:
+        background-color 120ms ease,
+        color 120ms ease;
+    }
+    select.campo option:hover {
+      background-color: var(--color-roxo);
+    }
+    select.campo option:focus-visible {
+      background-color: var(--color-roxo);
+      outline: 2px solid var(--color-azul);
+      outline-offset: -2px;
+    }
+    select.campo option:checked {
+      background-color: color-mix(in srgb, var(--color-roxo) 75%, transparent);
+      color: var(--color-verde);
+      font-weight: 600;
+    }
+    select.campo option::checkmark {
+      order: 1;
+      margin-left: auto;
+      color: var(--color-verde);
+    }
+  }
   /* Checkbox e radio na paleta: o do sistema sai cinza sobre o roxo. */
   .marca {
     @apply size-5 shrink-0 appearance-none rounded-sm border-2 border-roxo-claro bg-roxo-medio bg-center bg-no-repeat checked:border-verde checked:bg-verde;

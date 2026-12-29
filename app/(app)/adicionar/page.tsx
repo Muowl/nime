@@ -4,7 +4,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { Capa } from "@/components/capa";
 import { AniListIndisponivel, pesquisar, type Midia, type Obra } from "@/lib/anilist";
-import { vocabulario } from "@/lib/exemplar";
+import { formatarNota, vocabulario } from "@/lib/exemplar";
 import { jaNaLista } from "@/lib/lista";
 import { exigirUsuario } from "@/lib/sessao";
 import { BotaoBuscar } from "./botao-buscar";
@@ -108,12 +108,26 @@ async function Resultados({ usuarioId, termo, midia }: { usuarioId: number; term
               prefetch={false}
               className="group block"
             >
-              <Capa
-                nome={obra.nome}
-                imagem={obra.imagem}
-                sizes="(min-width: 1024px) 165px, (min-width: 640px) 30vw, 45vw"
-                className="w-full"
-              />
+              <div className="relative">
+                <Capa
+                  nome={obra.nome}
+                  imagem={obra.imagem}
+                  sizes="(min-width: 1024px) 165px, (min-width: 640px) 30vw, 45vw"
+                  className="w-full"
+                />
+                {obra.notaGeral !== null && (
+                  <span
+                    title="Média na AniList"
+                    className="absolute right-2 bottom-2 inline-flex items-center gap-1.5 rounded-md bg-roxo/90 px-2 py-0.5 text-sm font-bold tabular-nums text-claro ring-1 ring-roxo-claro/50 backdrop-blur-xs"
+                  >
+                    <svg viewBox="0 0 16 16" aria-hidden className="size-3.5 fill-verde">
+                      <path d="M8 1.5l2 4.1 4.5.65-3.25 3.17.77 4.48L8 11.78 3.98 13.9l.77-4.48L1.5 6.25l4.5-.65z" />
+                    </svg>
+                    <span className="sr-only">Média na AniList: </span>
+                    {formatarNota(obra.notaGeral)}
+                  </span>
+                )}
+              </div>
               <span className="mt-3 line-clamp-2 font-semibold group-hover:underline">{obra.nome}</span>
               <span className="mt-0.5 block text-sm text-lilas">
                 {obra.tipo}
