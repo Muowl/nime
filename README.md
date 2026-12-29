@@ -1,22 +1,60 @@
 # Nime
 
+Lista pessoal de animes, mangás, manhwas e manhuas: o que você está vendo ou lendo e em que episódio ou capítulo parou.
+
+Feito com Next.js (App Router), React, Tailwind CSS e SQLite. O catálogo da busca vem da [AniList](https://docs.anilist.co).
+
 ## Rodar o projeto
-- Node.js instalado - https://nodejs.org/ (baixar LTS)
-- npm install
-- node server.js (Porta padrão 3000, localhost)
-- Obs: parar execução com Ctrl + C
 
-## Documentações
-- https://getbootstrap.com/docs/5.3/getting-started/introduction/ - Bootstrap
+Precisa do Node.js 22 ou mais novo.
 
-## Referencia de cores
-- background-color: #331155 (roxo)
-- background-color: #a777d6; (roxo claro)
-- color: #9CD74C (texto verde)
-- color: #87CEEB (azul claro / talvez temporário)
-- color: #BF40BF (cor botão quase rosa)
+```
+npm install
+npm run dev
+```
 
-Mais referências em: referencia.css
+Abra http://localhost:3000. Nenhuma variável de ambiente é obrigatória em desenvolvimento.
 
-## Para versão final
-- Ver dotenv para segurança em scripts.js
+Há duas contas de teste: `teste`, com a lista preenchida, e `vazio`, para ver as telas sem nada. A senha está em `scripts/criar-banco.mjs`.
+
+## Banco de dados
+
+O `DB/database.db` é versionado, para todo mundo desenvolver com os mesmos dados.
+
+- **Só dados fictícios.** O que entra nele e vai para um commit fica no histórico do Git. Não cadastre e-mail nem senha de verdade.
+- Usar o app altera o arquivo. Se a mudança não era para ser compartilhada, descarte com `git restore DB/database.db`.
+- É um arquivo binário, então o Git não mescla duas versões. Em conflito, rode `npm run db:reset`, que recria o banco a partir de `tabelas.sql` e `scripts/dados-teste.json`.
+- Para mudar o esquema, edite `tabelas.sql` e rode `npm run db:reset`.
+
+## Comandos
+
+| Comando | O que faz |
+| --- | --- |
+| `npm run dev` | Servidor de desenvolvimento |
+| `npm run build` e `npm start` | Versão de produção (exige `SESSION_SECRET`) |
+| `npm run lint` | ESLint |
+| `npm run typecheck` | Checagem de tipos |
+| `npm run db:reset` | Apaga e recria o banco de desenvolvimento |
+
+## Estrutura
+
+- `app/(conta)`: login e cadastro
+- `app/(app)`: páginas que exigem login (início, lista, adicionar, perfil)
+- `components`: o que mais de uma página usa
+- `lib`: sessão, banco, AniList e, em `lib/acoes`, as Server Actions
+
+## Referência de cores
+
+Definidas como variáveis em `app/globals.css`.
+
+| Cor | Hex | Uso |
+| --- | --- | --- |
+| Roxo | `#331155` | Fundo |
+| Roxo claro | `#a777d6` | Faixa de destaque, bordas |
+| Verde | `#9CD74C` | Progresso, página atual, links |
+| Azul claro | `#87CEEB` | Foco do teclado |
+| Rosa | `#BF40BF` | Botões, em um tom um pouco mais escuro (`#BC3EBC`) para o texto branco ficar legível |
+
+## Produção
+
+Variáveis em `.env.example`. Hospedagens sem disco persistente, como a Vercel, não guardam o arquivo SQLite: nelas, aponte `DATABASE_URL` para um banco [Turso](https://turso.tech), que usa o mesmo cliente.

@@ -1,28 +1,26 @@
-# Node.js
-/node_modules/
-/.pnp
-.npm
+# Dependências
+/node_modules
 
-# Disregard .git folders
-.git
+# Next.js
+/.next/
+/out/
+/build
+next-env.d.ts
+*.tsbuildinfo
 
-# Editor files
+# Variáveis de ambiente
+.env*
+!.env.example
+
+# O DB/database.db é versionado de propósito (só dados fictícios).
+# Os arquivos temporários do SQLite não.
+/DB/*-journal
+/DB/*-wal
+/DB/*-shm
+
+# Editor, sistema e logs
 .DS_Store
 .idea
 .vscode/
-
-# Logs and local configuration
-logs
-tmp
 *.log
 *.syncignore
-
-# Compiled output
-/build
-/dist
-
-# Testing
-/coverage
-
-# System files
-.DS_Store

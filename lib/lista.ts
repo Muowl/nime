@@ -1,0 +1,111 @@
+import "server-only";
+import type { Row } from "@libsql/client";
+import { db } from "./db";
+import type { Exemplar, Tipo } from "./exemplar";
+
+// Toda consulta recebe o dono e filtra por ele: ninguém lê nem altera a lista de outra pessoa.
+
+const numeroOuNulo = (v: unknown) => (v === null ? null : Number(v));
+const textoOuNulo = (v: unknown) => (v === null ? null : String(v));
+
+function paraExemplar(r: Row): Exemplar {
+  return {
+    id: Number(r.id),
+    anilistId: numeroOuNulo(r.anilist_id),
+    tipo: String(r.tipo) as Tipo,
+    nome: String(r.nome),
+    nomeOriginal: textoOuNulo(r.nome_original),
+    sinopse: String(r.sinopse),
+    categorias: String(r.categoria).split(", ").filter(Boolean),
+    imagem: textoOuNulo(r.imagem),
+    total: numeroOuNulo(r.episodio_capitulo_total),
+    assistido: Number(r.episodio_capitulo_assistido),
+    notaGeral: numeroOuNulo(r.nota_geral),
+    notaDoUser: numeroOuNulo(r.nota_do_user),
+    notas: String(r.notas_do_user),
+    lancamento: textoOuNulo(r.data_lancamento),
+    editadoEm: `${String(r.data_editado).replace(" ", "T")}Z`,
+  };
+}
+
+export async function listar(usuarioId: number) {
+  const { rows } = await db.execute({
+    sql: "SELECT * FROM exemplar WHERE usuario_id = ? ORDER BY data_editado DESC, id DESC",
+    args: [usuarioId],
+  });
+  return rows.map(paraExemplar);
+}
+
+export async function buscarNaLista(usuarioId: number, id: number) {
+  const { rows } = await db.execute({
+    sql: "SELECT * FROM exemplar WHERE id = ? AND usuario_id = ?",
+    args: [id, usuarioId],
+  });
+  return rows[0] ? paraExemplar(rows[0]) : null;
+}
+
+/** Quais dos títulos da AniList já estão na lista: anilist_id -> id do item. */
+export async function jaNaLista(usuarioId: number, anilistIds: number[]) {
+  if (anilistIds.length === 0) return new Map<number, number>();
+  const { rows } = await db.execute({
+    sql: `SELECT anilist_id, id FROM exemplar
+          WHERE usuario_id = ? AND anilist_id IN (${anilistIds.map(() => "?").join(", ")})`,
+    args: [usuarioId, ...anilistIds],
+  });
+  return new Map(rows.map((r) => [Number(r.anilist_id), Number(r.id)]));
+}
+
+export type Anotacoes = Pick<Exemplar, "assistido" | "notaDoUser" | "notas">;
+export type Ficha = Pick<Exemplar, "tipo" | "nome" | "categorias" | "total">;
+export type Origem = Pick<Exemplar, "anilistId" | "nomeOriginal" | "sinopse" | "imagem" | "notaGeral" | "lancamento">;
+
+export async function inserir(usuarioId: number, e: Ficha & Anotacoes & Partial<Origem>) {
+  const r = await db.execute({
+    sql: `INSERT INTO exemplar (usuario_id, anilist_id, tipo, nome, nome_original, sinopse, categoria, imagem,
+            episodio_capitulo_total, episodio_capitulo_assistido, nota_geral, nota_do_user, notas_do_user, data_lancamento)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+    args: [
+      usuarioId,
+      e.anilistId ?? null,
+      e.tipo,
+      e.nome,
+      e.nomeOriginal ?? null,
+      e.sinopse ?? "",
+      e.categorias.join(", "),
+      e.imagem ?? null,
+      e.total,
+      e.assistido,
+      e.notaGeral ?? null,
+      e.notaDoUser,
+      e.notas,
+      e.lancamento ?? null,
+    ],
+  });
+  return Number(r.lastInsertRowid);
+}
+
+export async function atualizar(usuarioId: number, id: number, e: Ficha & Anotacoes) {
+  const r = await db.execute({
+    sql: `UPDATE exemplar SET tipo = ?, nome = ?, categoria = ?, episodio_capitulo_total = ?,
+            episodio_capitulo_assistido = ?, nota_do_user = ?, notas_do_user = ?, data_editado = CURRENT_TIMESTAMP
+          WHERE id = ? AND usuario_id = ?`,
+    args: [e.tipo, e.nome, e.categorias.join(", "), e.total, e.assistido, e.notaDoUser, e.notas, id, usuarioId],
+  });
+  return r.rowsAffected > 0;
+}
+
+/** Soma no próprio UPDATE, para dois cliques seguidos não se perderem. */
+export async function somarProgresso(usuarioId: number, id: number, passo: 1 | -1) {
+  await db.execute({
+    sql: `UPDATE exemplar
+          SET episodio_capitulo_assistido = episodio_capitulo_assistido + ?1, data_editado = CURRENT_TIMESTAMP
+          WHERE id = ?2 AND usuario_id = ?3
+            AND episodio_capitulo_assistido + ?1 >= 0
+            AND (episodio_capitulo_total IS NULL OR episodio_capitulo_assistido + ?1 <= episodio_capitulo_total)`,
+    args: [passo, id, usuarioId],
+  });
+}
+
+export async function remover(usuarioId: number, id: number) {
+  await db.execute({ sql: "DELETE FROM exemplar WHERE id = ? AND usuario_id = ?", args: [id, usuarioId] });
+}

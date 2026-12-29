@@ -1,0 +1,50 @@
+[
+  {
+    "anilist_id": 154587, "tipo": "Anime", "nome": "Frieren: Beyond Journey’s End", "nome_original": "葬送のフリーレン",
+    "sinopse": "Depois de derrotar o Rei Demônio, a elfa Frieren vê os companheiros envelhecerem enquanto ela quase não muda. Ela volta à estrada para entender as pessoas que deixou passar.",
+    "categoria": "Aventura, Drama, Fantasia",
+    "imagem": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx154587-qQTzQnEJJ3oB.jpg",
+    "total": 28, "assistido": 12, "nota_geral": 9.0, "nota_do_user": 10, "notas_do_user": "Rever o arco do exame com calma.",
+    "data_lancamento": "2023-09-29", "data_editado": "2026-12-20 22:22:02"
+  },
+  {
+    "anilist_id": 105398, "tipo": "Manhwa", "nome": "Solo Leveling", "nome_original": "나 혼자만 레벨업",
+    "sinopse": "O caçador mais fraco da Coreia sobrevive a uma masmorra impossível e passa a ser o único capaz de subir de nível.",
+    "categoria": "Ação, Aventura, Fantasia",
+    "imagem": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx105398-b673Vt5ZSuz3.jpg",
+    "total": 201, "assistido": 141, "nota_geral": 8.4, "nota_do_user": 9, "notas_do_user": "",
+    "data_lancamento": "2018-03-04", "data_editado": "2026-12-18 01:10:40"
+  },
+  {
+    "anilist_id": 86707, "tipo": "Manhua", "nome": "Tales of Demons and Gods", "nome_original": "妖神记",
+    "sinopse": "Nie Li morre em batalha e acorda com treze anos, com todo o conhecimento da vida anterior e uma cidade para salvar.",
+    "categoria": "Ação, Aventura, Fantasia, Romance",
+    "imagem": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx86707-QD3UyAOHUEaT.jpg",
+    "total": null, "assistido": 484, "nota_geral": 7.7, "nota_do_user": null, "notas_do_user": "",
+    "data_lancamento": "2015", "data_editado": "2026-12-11 19:45:00"
+  },
+  {
+    "anilist_id": 21459, "tipo": "Anime", "nome": "My Hero Academia", "nome_original": "僕のヒーローアカデミア",
+    "sinopse": "Num mundo em que quase todos nascem com poderes, Izuku Midoriya nasce sem nenhum e ainda assim quer ser herói.",
+    "categoria": "Ação, Aventura, Comédia",
+    "imagem": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx21459-nYh85uj2Fuwr.jpg",
+    "total": 13, "assistido": 0, "nota_geral": 7.7, "nota_do_user": null, "notas_do_user": "",
+    "data_lancamento": "2016-04-03", "data_editado": "2026-12-05 12:00:00"
+  },
+  {
+    "anilist_id": 30021, "tipo": "Mangá", "nome": "Death Note", "nome_original": "DEATH NOTE",
+    "sinopse": "Um estudante brilhante encontra um caderno que mata qualquer pessoa cujo nome seja escrito nele, e decide julgar o mundo.",
+    "categoria": "Drama, Mistério, Psicológico, Sobrenatural, Suspense",
+    "imagem": "https://s4.anilist.co/file/anilistcdn/media/manga/cover/large/bx30021-FE6kmrfpuKyb.jpg",
+    "total": 108, "assistido": 108, "nota_geral": 8.4, "nota_do_user": 10, "notas_do_user": "",
+    "data_lancamento": "2003-12-01", "data_editado": "2026-11-28 23:05:12"
+  },
+  {
+    "anilist_id": 20920, "tipo": "Anime", "nome": "Is It Wrong to Try to Pick Up Girls in a Dungeon?", "nome_original": "ダンジョンに出会いを求めるのは間違っているだろうか",
+    "sinopse": "Bell Cranel, único aventureiro da deusa Héstia, desce a masmorra de Orario para ficar forte o bastante para alcançar quem admira.",
+    "categoria": "Ação, Aventura, Comédia, Fantasia, Romance",
+    "imagem": "https://s4.anilist.co/file/anilistcdn/media/anime/cover/large/bx20920-MTREwZOG4BAD.jpg",
+    "total": 13, "assistido": 13, "nota_geral": 7.3, "nota_do_user": 7.5, "notas_do_user": "",
+    "data_lancamento": "2015-04-04", "data_editado": "2026-11-02 20:30:00"
+  }
+]

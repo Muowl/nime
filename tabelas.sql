@@ -1,44 +1,34 @@
--- Criação da tabela de Usuários
+-- Esquema do Nime. Depois de alterar, rode: npm run db:reset
+
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username TEXT NOT NULL UNIQUE,
+    username TEXT NOT NULL UNIQUE COLLATE NOCASE,
     nome TEXT NOT NULL,
-    senha TEXT NOT NULL, -- Lembrar de armazenar o hash da senha
-    email TEXT NOT NULL UNIQUE,
-    bio TEXT DEFAULT '' CHECK(length(bio) <= 160),
-    imagem_perfil TEXT DEFAULT '/Imagens/hikaru.jpg', -- Pode armazenar a URL da imagem
-    lista_id INTEGER, -- Chave estrangeira para a lista
-    FOREIGN KEY (lista_id) REFERENCES list(id)
+    senha TEXT NOT NULL, -- hash bcrypt
+    email TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    bio TEXT NOT NULL DEFAULT '' CHECK (length(bio) <= 160),
+    imagem_perfil TEXT NOT NULL DEFAULT 'hikaru.jpg' -- arquivo em public/avatares
 );
 
--- Criação da tabela de Listas
-CREATE TABLE IF NOT EXISTS list (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    usuario_id INTEGER, -- Chave estrangeira para o usuário
-    FOREIGN KEY (usuario_id) REFERENCES users(id)
-);
-
--- Criação da tabela de Exemplares
+-- Cada linha é um item da lista de uma pessoa, com o progresso dela.
 CREATE TABLE IF NOT EXISTS exemplar (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    anilist_id INTEGER, -- nulo quando o item foi cadastrado à mão
+    tipo TEXT NOT NULL CHECK (tipo IN ('Anime', 'Mangá', 'Manhwa', 'Manhua')),
     nome TEXT NOT NULL,
-    sinopse TEXT,
-    categoria TEXT, -- Lista de categorias
-    episodio_capitulo_total INTEGER,
-    episodio_capitulo_assistido INTEGER DEFAULT 0,
-    imagem TEXT, -- URL da imagem
-    nota_geral REAL CHECK(nota_geral >= 0 AND nota_geral <= 10),
-    notas_do_user TEXT, -- Campo extra para notas ou comentários
-    data_lancamento TEXT, -- Data em formato ISO
-    data_editado TEXT DEFAULT CURRENT_TIMESTAMP,
-    visualizar BOOLEAN DEFAULT 1 -- Se está visível ou não
+    nome_original TEXT,
+    sinopse TEXT NOT NULL DEFAULT '',
+    categoria TEXT NOT NULL DEFAULT '', -- separadas por vírgula
+    imagem TEXT, -- URL da capa
+    episodio_capitulo_total INTEGER CHECK (episodio_capitulo_total > 0), -- nulo: ainda em lançamento
+    episodio_capitulo_assistido INTEGER NOT NULL DEFAULT 0 CHECK (episodio_capitulo_assistido >= 0),
+    nota_geral REAL CHECK (nota_geral BETWEEN 0 AND 10), -- média da AniList
+    nota_do_user REAL CHECK (nota_do_user BETWEEN 0 AND 10),
+    notas_do_user TEXT NOT NULL DEFAULT '',
+    data_lancamento TEXT, -- ISO: AAAA, AAAA-MM ou AAAA-MM-DD
+    data_editado TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, -- UTC
+    UNIQUE (usuario_id, anilist_id)
 );
 
--- Criação da tabela intermediária para relacionar listas e exemplares (muitos para muitos)
-CREATE TABLE IF NOT EXISTS list_exemplar (
-    id INTEGER PRIMARY KEY AUTOINCREMENT,
-    list_id INTEGER,
-    exemplar_id INTEGER,
-    FOREIGN KEY (list_id) REFERENCES list(id),
-    FOREIGN KEY (exemplar_id) REFERENCES exemplar(id)
-);
+CREATE INDEX IF NOT EXISTS idx_exemplar_usuario ON exemplar (usuario_id, data_editado DESC);
