@@ -34,7 +34,7 @@ export function FaixaEpisodio({ item }: { item: Exemplar }) {
 
   return (
     <section className="faixa" aria-labelledby="proximo">
-      <div className="mx-auto max-w-6xl min-w-[34rem] px-5 py-10">
+      <div className="min-w-[34rem] px-5 py-10">
         <div className="flex items-start gap-6">
           <Capa nome={item.nome} imagem={item.imagem} prioridade sizes="176px" className="w-44 shrink-0" />
 

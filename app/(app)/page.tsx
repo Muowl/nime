@@ -23,7 +23,7 @@ export default async function PaginaInicio() {
   return (
     <>
       <FaixaEpisodio key={destaque.id} item={destaque} />
-      <div className="mx-auto mt-12 grid max-w-6xl gap-12 px-5">
+      <div className="mt-12 grid gap-12 px-5">
         {outros.length > 0 && (
           <section>
             <h2 className="text-2xl font-bold">Também em andamento</h2>
@@ -70,7 +70,7 @@ export default async function PaginaInicio() {
 function FaixaVazia({ titulo, texto }: { titulo: string; texto: string }) {
   return (
     <section className="faixa">
-      <div className="mx-auto max-w-6xl px-5 py-16">
+      <div className="px-5 py-16">
         <h1 className="max-w-[14ch] font-display text-5xl leading-[1.05]">{titulo}</h1>
         <p className="mt-5 max-w-md text-lg font-medium">{texto}</p>
         <Link href="/adicionar" className="botao mt-8 bg-roxo text-verde hover:bg-claro hover:text-roxo">

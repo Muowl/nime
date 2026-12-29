@@ -2,7 +2,7 @@
 
 export default function Erro({ reset }: { reset: () => void }) {
   return (
-    <div className="mx-auto max-w-xl px-5 py-20">
+    <div className="max-w-xl px-5 py-20">
       <h1 className="font-display text-4xl">Esta tela não carregou</h1>
       <p className="mt-4 text-lilas">Nada da sua lista foi perdido. Tente carregar de novo.</p>
       <button type="button" onClick={reset} className="botao botao-rosa mt-8">

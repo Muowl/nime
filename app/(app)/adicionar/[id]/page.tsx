@@ -21,7 +21,7 @@ export default async function PaginaObra({ params }: PageProps<"/adicionar/[id]"
   const obra = (await obterObra(id)) ?? notFound();
 
   return (
-    <div className="mx-auto flex max-w-6xl min-w-fit items-start gap-10 px-5 pt-10">
+    <div className="flex min-w-fit items-start gap-10 px-5 pt-10">
       <Capa
         nome={obra.nome}
         imagem={obra.imagem}

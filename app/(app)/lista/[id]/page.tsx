@@ -21,7 +21,7 @@ export default async function PaginaItem({ params }: PageProps<"/lista/[id]">) {
   const item = await carregar(params);
 
   return (
-    <article className="mx-auto flex max-w-6xl min-w-fit items-start gap-10 px-5 pt-10">
+    <article className="flex min-w-fit items-start gap-10 px-5 pt-10">
       <Capa
         nome={item.nome}
         imagem={item.imagem}

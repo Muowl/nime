@@ -15,7 +15,7 @@ export default async function PaginaDestaques() {
     .map(({ id, nome, imagem, destaque }) => ({ id, nome, imagem, destaque }));
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-10">
+    <div className="px-5 pt-10">
       <h1 className="font-display text-4xl">Animes em destaque</h1>
       {animes.length === 0 ? (
         <>

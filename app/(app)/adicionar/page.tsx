@@ -23,7 +23,7 @@ export default async function PaginaAdicionar({ searchParams }: PageProps<"/adic
   const midia: Midia = params.midia === "manga" ? "manga" : "anime";
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-10">
+    <div className="px-5 pt-10">
       <h1 className="font-display text-5xl">Adicionar à lista</h1>
 
       <Form action="/adicionar" className="mt-8 max-w-2xl">
