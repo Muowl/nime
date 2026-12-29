@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS exemplar (
     sinopse TEXT NOT NULL DEFAULT '',
     categoria TEXT NOT NULL DEFAULT '', -- separadas por vírgula
     imagem TEXT, -- URL da capa
-    episodio_capitulo_total INTEGER CHECK (episodio_capitulo_total > 0), -- nulo: ainda em lançamento
+    episodio_capitulo_total INTEGER CHECK (episodio_capitulo_total > 0), -- nulo: total desconhecido
     episodio_capitulo_assistido INTEGER NOT NULL DEFAULT 0 CHECK (episodio_capitulo_assistido >= 0),
     nota_geral REAL CHECK (nota_geral BETWEEN 0 AND 10), -- média da AniList
     nota_do_user REAL CHECK (nota_do_user BETWEEN 0 AND 10),
@@ -29,6 +29,8 @@ CREATE TABLE IF NOT EXISTS exemplar (
     data_lancamento TEXT, -- ISO: AAAA, AAAA-MM ou AAAA-MM-DD
     data_editado TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, -- UTC
     destaque INTEGER CHECK (destaque BETWEEN 1 AND 3), -- posição no perfil; nulo: fora dos destaques
+    -- Como estava na AniList ao adicionar; nulo quando o item foi cadastrado à mão.
+    status_obra TEXT CHECK (status_obra IN ('lancando', 'hiato', 'prevista', 'cancelada', 'finalizada')),
     UNIQUE (usuario_id, anilist_id)
 );
 

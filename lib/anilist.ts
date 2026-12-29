@@ -1,5 +1,5 @@
 import "server-only";
-import type { CATEGORIAS, Tipo } from "./exemplar";
+import type { CATEGORIAS, StatusObra, Tipo } from "./exemplar";
 
 // Documentação: https://docs.anilist.co
 
@@ -17,6 +17,7 @@ export type Obra = {
   total: number | null;
   notaGeral: number | null;
   lancamento: string | null;
+  statusObra: StatusObra | null;
 };
 
 const GENEROS: Record<string, (typeof CATEGORIAS)[number]> = {
@@ -40,8 +41,17 @@ const GENEROS: Record<string, (typeof CATEGORIAS)[number]> = {
   Thriller: "Suspense",
 };
 
+const STATUS: Record<string, StatusObra> = {
+  RELEASING: "lancando",
+  HIATUS: "hiato",
+  NOT_YET_RELEASED: "prevista",
+  CANCELLED: "cancelada",
+  FINISHED: "finalizada",
+};
+
+// Sem `version: 2`, a AniList devolve obras em hiato como se estivessem em lançamento.
 const CAMPOS = `
-  id type countryOfOrigin episodes chapters averageScore genres
+  id type countryOfOrigin episodes chapters averageScore genres status(version: 2)
   title { romaji english native }
   coverImage { extraLarge }
   startDate { year month day }
@@ -55,6 +65,7 @@ type Media = {
   chapters: number | null;
   averageScore: number | null;
   genres: string[];
+  status: string | null;
   title: { romaji: string | null; english: string | null; native: string | null };
   coverImage: { extraLarge: string | null } | null;
   startDate: { year: number | null; month: number | null; day: number | null } | null;
@@ -118,6 +129,7 @@ function paraObra(m: Media): Obra {
     total: m.episodes ?? m.chapters,
     notaGeral: m.averageScore === null ? null : m.averageScore / 10,
     lancamento: dataDe(m.startDate),
+    statusObra: STATUS[m.status ?? ""] ?? null,
   };
 }
 

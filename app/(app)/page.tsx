@@ -2,18 +2,22 @@ import Link from "next/link";
 import { Capa } from "@/components/capa";
 import { FaixaEpisodio } from "@/components/faixa-episodio";
 import { Trilha } from "@/components/trilha";
-import { situacao, textoProgresso, vocabulario } from "@/lib/exemplar";
+import { aindaNaoLancada, situacao, textoProgresso, vocabulario } from "@/lib/exemplar";
 import { listar } from "@/lib/lista";
 import { exigirUsuario } from "@/lib/sessao";
 
 export default async function PaginaInicio() {
   const usuario = await exigirUsuario();
   const itens = await listar(usuario.id);
-  const [destaque] = itens;
+  // O mais recente que ainda tem o que marcar. Uma estreia futura só aparece se não houver outra coisa.
+  const abertos = itens.filter((i) => situacao(i) !== "concluido");
+  const destaque = abertos.find((i) => !aindaNaoLancada(i)) ?? abertos[0];
 
   if (!destaque) {
-    return (
+    return itens.length === 0 ? (
       <FaixaVazia titulo="Sua lista começa aqui" texto="Adicione o que você está vendo ou lendo e marque onde parou." />
+    ) : (
+      <FaixaVazia titulo="Você está em dia" texto="Tudo na sua lista foi concluído. Escolha o próximo." />
     );
   }
 

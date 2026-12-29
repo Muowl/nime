@@ -1,7 +1,7 @@
 import "server-only";
 import type { Row } from "@libsql/client";
 import { db } from "./db";
-import type { Exemplar, Tipo } from "./exemplar";
+import type { Exemplar, StatusObra, Tipo } from "./exemplar";
 
 // Toda consulta recebe o dono e filtra por ele: ninguém lê nem altera a lista de outra pessoa.
 
@@ -24,6 +24,7 @@ function paraExemplar(r: Row): Exemplar {
     notaDoUser: numeroOuNulo(r.nota_do_user),
     notas: String(r.notas_do_user),
     lancamento: textoOuNulo(r.data_lancamento),
+    statusObra: textoOuNulo(r.status_obra) as StatusObra | null,
     editadoEm: `${String(r.data_editado).replace(" ", "T")}Z`,
     destaque: numeroOuNulo(r.destaque),
   };
@@ -58,13 +59,17 @@ export async function jaNaLista(usuarioId: number, anilistIds: number[]) {
 
 export type Anotacoes = Pick<Exemplar, "assistido" | "notaDoUser" | "notas">;
 export type Ficha = Pick<Exemplar, "tipo" | "nome" | "categorias" | "total">;
-export type Origem = Pick<Exemplar, "anilistId" | "nomeOriginal" | "sinopse" | "imagem" | "notaGeral" | "lancamento">;
+export type Origem = Pick<
+  Exemplar,
+  "anilistId" | "nomeOriginal" | "sinopse" | "imagem" | "notaGeral" | "lancamento" | "statusObra"
+>;
 
 export async function inserir(usuarioId: number, e: Ficha & Anotacoes & Partial<Origem>) {
   const r = await db.execute({
     sql: `INSERT INTO exemplar (usuario_id, anilist_id, tipo, nome, nome_original, sinopse, categoria, imagem,
-            episodio_capitulo_total, episodio_capitulo_assistido, nota_geral, nota_do_user, notas_do_user, data_lancamento)
-          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            episodio_capitulo_total, episodio_capitulo_assistido, nota_geral, nota_do_user, notas_do_user, data_lancamento,
+            status_obra)
+          VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     args: [
       usuarioId,
       e.anilistId ?? null,
@@ -80,6 +85,7 @@ export async function inserir(usuarioId: number, e: Ficha & Anotacoes & Partial<
       e.notaDoUser,
       e.notas,
       e.lancamento ?? null,
+      e.statusObra ?? null,
     ],
   });
   return Number(r.lastInsertRowid);

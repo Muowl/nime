@@ -36,11 +36,11 @@ await db.batch(
 await db.batch(
   exemplares.map((e) => ({
     sql: `INSERT INTO exemplar (usuario_id, anilist_id, tipo, nome, nome_original, sinopse, categoria, imagem,
-            episodio_capitulo_total, episodio_capitulo_assistido, nota_geral, nota_do_user, notas_do_user, data_lancamento, data_editado)
-          VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
+            episodio_capitulo_total, episodio_capitulo_assistido, nota_geral, nota_do_user, notas_do_user, data_lancamento, status_obra, data_editado)
+          VALUES (1, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)`,
     args: [
       e.anilist_id, e.tipo, e.nome, e.nome_original, e.sinopse, e.categoria, e.imagem, e.total, e.assistido,
-      e.nota_geral, e.nota_do_user, e.notas_do_user, e.data_lancamento, e.data_editado,
+      e.nota_geral, e.nota_do_user, e.notas_do_user, e.data_lancamento, e.status_obra, e.data_editado,
     ],
   })),
   "write",

@@ -11,10 +11,11 @@ export function Trilha({
   total: number | null;
   className?: string;
 }) {
+  // Sem total não há proporção a mostrar: as listras dizem que há progresso, sem sugerir quanto falta.
   if (total === null) {
     return (
       <div aria-hidden className={`h-3 bg-(--trilha-vazia) ${className}`}>
-        {assistido > 0 && <div className="h-full w-full bg-linear-to-r from-current from-75% to-current/25" />}
+        {assistido > 0 && <div className="h-full bg-[repeating-linear-gradient(-45deg,currentColor_0_5px,transparent_5px_10px)]" />}
       </div>
     );
   }

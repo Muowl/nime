@@ -24,6 +24,9 @@ export const CATEGORIAS = [
   "Terror",
 ] as const;
 
+/** Em que pé está a publicação da obra, segundo a AniList. */
+export type StatusObra = "lancando" | "hiato" | "prevista" | "cancelada" | "finalizada";
+
 export type Exemplar = {
   id: number;
   anilistId: number | null;
@@ -39,6 +42,8 @@ export type Exemplar = {
   notaDoUser: number | null;
   notas: string;
   lancamento: string | null;
+  /** Nulo quando o item foi cadastrado à mão. */
+  statusObra: StatusObra | null;
   editadoEm: string;
   /** Posição entre os destaques do perfil, a partir de 1. */
   destaque: number | null;
@@ -69,10 +74,32 @@ export function vocabulario(tipo: Tipo) {
     : { unidade: "capítulo", unidades: "capítulos", feito: "lido", feitos: "lidos" };
 }
 
-export function textoProgresso({ tipo, assistido, total }: Progresso & { tipo: Tipo }) {
-  const { feito, feitos } = vocabulario(tipo);
+type Publicacao = Pick<Exemplar, "anilistId" | "statusObra" | "lancamento" | "assistido">;
+
+/**
+ * O status é o de quando o título foi adicionado, então uma estreia prevista só vale até a data dela.
+ * Datas incompletas (só o ano, por exemplo) deixam de valer assim que o período começa.
+ */
+export function aindaNaoLancada({ statusObra, lancamento, assistido }: Publicacao) {
+  if (statusObra !== "prevista" || assistido > 0) return false;
+  return lancamento === null || lancamento > new Date().toISOString().slice(0, lancamento.length);
+}
+
+/** O que explica a falta do total, ou nulo quando não dá para afirmar nada. */
+function rotuloDaObra(item: Publicacao) {
+  // No cadastro à mão, o formulário pede para deixar o total em branco só se ainda está em lançamento.
+  if (item.anilistId === null || item.statusObra === "lancando") return "em lançamento";
+  if (item.statusObra === "hiato") return "em hiato";
+  if (item.statusObra === "cancelada") return "cancelado";
+  return aindaNaoLancada(item) ? "ainda não lançado" : null;
+}
+
+export function textoProgresso(item: Publicacao & Progresso & { tipo: Tipo }) {
+  const { assistido, total } = item;
+  const { feito, feitos } = vocabulario(item.tipo);
   if (total !== null) return `${assistido} de ${total} ${feitos}`;
-  return `${assistido} ${assistido === 1 ? feito : feitos} · em lançamento`;
+  const rotulo = rotuloDaObra(item);
+  return `${assistido} ${assistido === 1 ? feito : feitos}${rotulo ? ` · ${rotulo}` : ""}`;
 }
 
 /** Idioma do título original, para o leitor de tela e a fonte certa. */
