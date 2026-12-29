@@ -4,8 +4,8 @@ import { LinkPerfil, Navegacao } from "./navegacao";
 
 export function Cabecalho({ usuario }: { usuario: Usuario }) {
   return (
-    <header className="mx-auto flex h-16 max-w-6xl items-center gap-3 px-5 sm:gap-8">
-      <Link href="/" className="font-display text-2xl" aria-label="Nime, início">
+    <header className="mx-auto flex h-16 max-w-6xl min-w-fit items-center gap-4 px-5">
+      <Link href="/" className="shrink-0 font-display text-2xl whitespace-nowrap" aria-label="Nime, início">
         nime
       </Link>
       <Navegacao />

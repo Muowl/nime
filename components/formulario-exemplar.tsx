@@ -86,7 +86,7 @@ function Campos({ valores, obra }: { valores: ValoresExemplar; obra: Props["obra
         </>
       )}
 
-      <div className="grid gap-6 sm:grid-cols-2">
+      <div className="grid grid-cols-[repeat(auto-fit,minmax(13rem,1fr))] gap-6">
         <Campo
           rotulo={`${unidades[0].toUpperCase()}${unidades.slice(1)} ${feitos}`}
           dica={obra?.total ? `São ${obra.total} no total.` : undefined}

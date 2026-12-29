@@ -23,8 +23,8 @@ export default async function PaginaAdicionar({ searchParams }: PageProps<"/adic
   const midia: Midia = params.midia === "manga" ? "manga" : "anime";
 
   return (
-    <div className="mx-auto max-w-6xl px-5 pt-8 lg:pt-12">
-      <h1 className="font-display text-4xl sm:text-5xl">Adicionar à lista</h1>
+    <div className="mx-auto max-w-6xl px-5 pt-10">
+      <h1 className="font-display text-5xl">Adicionar à lista</h1>
 
       <Form action="/adicionar" className="mt-8 max-w-2xl">
         <div className="flex gap-3">
@@ -97,7 +97,7 @@ async function Resultados({ usuarioId, termo, midia }: { usuarioId: number; term
   );
 
   return (
-    <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-3 lg:grid-cols-6">
+    <ul className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-x-5 gap-y-8">
       {obras.map((obra) => {
         const itemId = naLista.get(obra.anilistId);
         const { unidade, unidades } = vocabulario(obra.tipo);

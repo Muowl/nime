@@ -15,10 +15,10 @@ export default async function PaginaPerfil() {
   const destaques = itens.filter((i) => i.destaque !== null).sort((a, b) => a.destaque! - b.destaque!);
 
   return (
-    <div className="mx-auto grid max-w-6xl items-start gap-x-12 gap-y-8 px-5 pt-8 sm:grid-cols-[auto_minmax(0,1fr)] lg:pt-12">
+    <div className="mx-auto flex max-w-6xl min-w-fit items-start gap-10 px-5 pt-10">
       <SeletorAvatar avatar={usuario.avatar} />
-      <div>
-        <h1 className="font-display text-4xl sm:text-5xl">{usuario.nome}</h1>
+      <div className="min-w-[18rem] flex-1">
+        <h1 className="font-display text-5xl">{usuario.nome}</h1>
         <p className="mt-2 text-lg text-lilas">@{usuario.username}</p>
         {usuario.bio && <p className="mt-5 max-w-prose text-lg">{usuario.bio}</p>}
         <p className="mt-5 text-lilas">{usuario.email}</p>
@@ -37,17 +37,17 @@ export default async function PaginaPerfil() {
             )}
           </div>
           {destaques.length > 0 ? (
-            <ul className="mt-3 grid grid-cols-3 gap-3 sm:gap-5">
+            <ul className="mt-3 grid grid-cols-3 gap-4">
               {destaques.map((item) => (
                 <li key={item.id}>
                   <Link href={`/lista/${item.id}`} className="group block">
                     <Capa
                       nome={item.nome}
                       imagem={item.imagem}
-                      sizes="(min-width: 640px) 180px, 33vw"
+                      sizes="180px"
                       className="w-full"
                     />
-                    <span className="mt-2 line-clamp-2 text-sm font-semibold group-hover:underline sm:text-base">
+                    <span className="mt-2 line-clamp-2 text-base font-semibold group-hover:underline">
                       {item.nome}
                     </span>
                   </Link>

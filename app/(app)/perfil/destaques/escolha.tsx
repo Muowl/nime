@@ -24,7 +24,7 @@ export function EscolhaDestaques({ animes }: { animes: Pick<Exemplar, "id" | "no
     <>
       <fieldset className="mt-8">
         <legend className="sr-only">Animes da sua lista</legend>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(7.5rem,1fr))] gap-x-4 gap-y-6 sm:grid-cols-[repeat(auto-fill,minmax(9rem,1fr))]">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(9rem,1fr))] gap-x-4 gap-y-6">
           {animes.map(({ id, nome, imagem }) => {
             const posicao = escolhidos.indexOf(id) + 1;
             return (

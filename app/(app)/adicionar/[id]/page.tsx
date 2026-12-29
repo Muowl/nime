@@ -21,16 +21,16 @@ export default async function PaginaObra({ params }: PageProps<"/adicionar/[id]"
   const obra = (await obterObra(id)) ?? notFound();
 
   return (
-    <div className="mx-auto grid max-w-6xl gap-x-12 gap-y-8 px-5 pt-8 md:grid-cols-[15rem_minmax(0,1fr)] lg:grid-cols-[19rem_minmax(0,1fr)] lg:pt-12">
+    <div className="mx-auto flex max-w-6xl min-w-fit items-start gap-10 px-5 pt-10">
       <Capa
         nome={obra.nome}
         imagem={obra.imagem}
         prioridade
-        sizes="(min-width: 1024px) 304px, (min-width: 768px) 240px, 160px"
-        className="w-40 self-start md:w-full"
+        sizes="224px"
+        className="w-56 shrink-0"
       />
-      <div>
-        <h1 className="font-display text-3xl leading-tight sm:text-4xl">{obra.nome}</h1>
+      <div className="min-w-[18rem] flex-1">
+        <h1 className="font-display text-4xl leading-tight">{obra.nome}</h1>
         {obra.nomeOriginal && obra.nomeOriginal !== obra.nome && (
           <p lang={IDIOMA[obra.tipo]} className="mt-2 text-lg text-lilas">
             {obra.nomeOriginal}

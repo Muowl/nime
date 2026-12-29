@@ -67,20 +67,20 @@ export function ListaFiltravel({ itens }: { itens: Exemplar[] }) {
 
   return (
     <>
-      <search className="mt-8 grid grid-cols-2 gap-3 lg:grid-cols-[minmax(0,1fr)_auto_auto_auto]">
+      <search className="mt-8 flex min-w-fit items-center gap-3">
         <input
           type="search"
           aria-label="Procurar na lista"
           placeholder="Procurar pelo nome"
           value={filtros.busca}
           onChange={(e) => filtrar({ busca: e.target.value })}
-          className="campo col-span-2 lg:col-span-1"
+          className="campo min-w-40 flex-1"
         />
         <select
           aria-label="Tipo"
           value={filtros.tipo}
           onChange={(e) => filtrar({ tipo: e.target.value })}
-          className="campo"
+          className="campo w-auto shrink-0"
         >
           <option value="">Tipos</option>
           {TIPOS.map((t) => (
@@ -91,7 +91,7 @@ export function ListaFiltravel({ itens }: { itens: Exemplar[] }) {
           aria-label="Categoria"
           value={filtros.categoria}
           onChange={(e) => filtrar({ categoria: e.target.value })}
-          className="campo"
+          className="campo w-auto shrink-0"
         >
           <option value="">Categorias</option>
           {categorias.map((c) => (
@@ -102,7 +102,7 @@ export function ListaFiltravel({ itens }: { itens: Exemplar[] }) {
           aria-label="Ordenar por"
           value={filtros.ordem || "recentes"}
           onChange={(e) => filtrar({ ordem: e.target.value === "recentes" ? "" : e.target.value })}
-          className="campo col-span-2 lg:col-span-1"
+          className="campo w-auto shrink-0"
         >
           {Object.entries(ORDENS).map(([valor, nome]) => (
             <option key={valor} value={valor}>
@@ -112,7 +112,7 @@ export function ListaFiltravel({ itens }: { itens: Exemplar[] }) {
         </select>
       </search>
 
-      <div role="group" aria-label="Situação" className="mt-4 flex flex-wrap gap-2">
+      <div role="group" aria-label="Situação" className="mt-4 flex min-w-fit items-center gap-2">
         {situacoes.map(([valor, nome]) => {
           const quantos = valor ? semSituacao.filter((i) => situacao(i) === valor).length : semSituacao.length;
           return (
@@ -121,7 +121,7 @@ export function ListaFiltravel({ itens }: { itens: Exemplar[] }) {
               type="button"
               aria-pressed={filtros.situacao === valor}
               onClick={() => filtrar({ situacao: valor })}
-              className="min-h-11 rounded-md px-4 font-semibold text-lilas transition-colors hover:bg-roxo-medio aria-pressed:bg-roxo-claro aria-pressed:text-roxo"
+              className="min-h-11 shrink-0 rounded-md px-4 font-semibold whitespace-nowrap text-lilas transition-colors hover:bg-roxo-medio aria-pressed:bg-roxo-claro aria-pressed:text-roxo"
             >
               {nome} <span className="font-normal tabular-nums">{quantos}</span>
             </button>
@@ -163,25 +163,27 @@ function Linha({ item }: { item: Exemplar }) {
   const { unidade, feito } = vocabulario(item.tipo);
 
   return (
-    <li className="grid grid-cols-[3.5rem_minmax(0,1fr)_auto] items-center gap-x-4 gap-y-3 py-4 lg:grid-cols-[3.5rem_minmax(0,1fr)_15rem_5.5rem_9rem] lg:gap-x-6">
-      <Capa nome={item.nome} imagem={item.imagem} sizes="56px" className="w-14" />
-      <div className="min-w-0">
-        <Link href={`/lista/${item.id}`} className="font-semibold underline-offset-4 hover:underline lg:text-lg">
-          {item.nome}
-        </Link>
-        <p className="text-sm text-lilas">
-          {item.tipo}
-          {item.categorias.length > 0 && `: ${item.categorias.slice(0, 3).join(", ").toLowerCase()}`}
-        </p>
-        <p className="mt-0.5 hidden text-sm text-lilas lg:block">Atualizado em {DATA.format(new Date(item.editadoEm))}</p>
+    <li className="flex min-w-fit items-center gap-4 py-4">
+      <div className="flex min-w-[12rem] flex-1 items-center gap-3">
+        <Capa nome={item.nome} imagem={item.imagem} sizes="56px" className="w-14" />
+        <div className="min-w-0">
+          <Link href={`/lista/${item.id}`} className="text-lg font-semibold underline-offset-4 hover:underline">
+            {item.nome}
+          </Link>
+          <p className="text-sm text-lilas">
+            {item.tipo}
+            {item.categorias.length > 0 && `: ${item.categorias.slice(0, 3).join(", ").toLowerCase()}`}
+          </p>
+          <p className="mt-0.5 text-sm text-lilas">Atualizado em {DATA.format(new Date(item.editadoEm))}</p>
+        </div>
       </div>
 
-      <div className="col-span-2 col-start-2 row-start-2 lg:col-span-1 lg:col-start-auto lg:row-start-auto">
+      <div className="w-44 shrink-0">
         <Trilha assistido={assistido} total={item.total} className="mb-1.5 text-verde" />
         <p className="text-sm font-medium tabular-nums">{textoProgresso({ ...item, assistido })}</p>
       </div>
 
-      <p className="hidden text-lilas lg:block">
+      <p className="w-16 shrink-0 text-lilas">
         {item.notaDoUser !== null && (
           <>
             Nota <strong className="text-claro">{formatarNota(item.notaDoUser)}</strong>
@@ -189,7 +191,7 @@ function Linha({ item }: { item: Exemplar }) {
         )}
       </p>
 
-      <div className="flex justify-end gap-2">
+      <div className="flex w-34 shrink-0 justify-end gap-2">
         {!concluido && (
           <button
             type="button"
@@ -203,7 +205,7 @@ function Linha({ item }: { item: Exemplar }) {
         <Link
           href={`/lista/${item.id}/editar`}
           aria-label={`Editar ${item.nome}`}
-          className="botao botao-contorno hidden px-4 sm:inline-flex"
+          className="botao botao-contorno inline-flex px-4"
         >
           Editar
         </Link>

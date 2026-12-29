@@ -39,7 +39,7 @@ export function SeletorAvatar({ avatar }: { avatar: string }) {
         onClick={abrir}
         aria-label="Trocar foto de perfil"
         title="Trocar foto de perfil"
-        className="group relative size-36 shrink-0 rounded-full sm:size-52"
+        className="group relative size-44 shrink-0 rounded-full"
       >
         <Image
           src={urlAvatar(avatarAtual)}
@@ -64,9 +64,9 @@ export function SeletorAvatar({ avatar }: { avatar: string }) {
         </span>
         <span
           aria-hidden
-          className="absolute right-1.5 bottom-1.5 flex size-9 items-center justify-center rounded-full border-2 border-roxo-claro bg-roxo-medio text-claro transition-colors group-hover:border-verde group-hover:bg-roxo group-hover:text-verde sm:right-2 sm:bottom-2 sm:size-10"
+          className="absolute right-2 bottom-2 flex size-10 items-center justify-center rounded-full border-2 border-roxo-claro bg-roxo-medio text-claro transition-colors group-hover:border-verde group-hover:bg-roxo group-hover:text-verde"
         >
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-4 sm:size-5">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-5">
             <path
               strokeLinecap="round"
               strokeLinejoin="round"
