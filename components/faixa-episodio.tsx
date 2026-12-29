@@ -96,7 +96,7 @@ export function FaixaEpisodio({ item }: { item: Exemplar }) {
               type="button"
               aria-expanded={fichaAberta}
               onClick={() => setFichaAberta((aberta) => !aberta)}
-              className="inline-flex min-h-10 items-center gap-2 rounded-md bg-roxo/15 px-3.5 py-1.5 font-semibold text-roxo transition-colors hover:bg-roxo hover:text-claro"
+              className="inline-flex min-h-10 items-center gap-2 rounded-md border-2 border-roxo/40 px-3.5 py-1.5 font-semibold text-roxo transition-colors hover:bg-roxo hover:text-claro"
             >
               <span>{fichaAberta ? "Ocultar ficha rápida" : "Ver ficha rápida"}</span>
               <svg
@@ -138,7 +138,7 @@ function FichaRapida({ item }: { item: Exemplar }) {
         {item.notaGeral !== null && (
           <span
             title="Média na AniList"
-            className="inline-flex items-center gap-1 rounded-sm bg-roxo/15 px-2 py-0.5 text-sm font-semibold tabular-nums text-roxo"
+            className="inline-flex items-center gap-1 rounded-sm px-2 py-0.5 text-sm font-semibold tabular-nums text-roxo ring-1 ring-roxo/40 ring-inset"
           >
             <svg viewBox="0 0 16 16" aria-hidden className="size-3.5 fill-roxo">
               <path d="M8 1.5l2 4.1 4.5.65-3.25 3.17.77 4.48L8 11.78 3.98 13.9l.77-4.48L1.5 6.25l4.5-.65z" />
@@ -153,7 +153,7 @@ function FichaRapida({ item }: { item: Exemplar }) {
           {item.categorias.map((categoria) => (
             <li
               key={categoria}
-              className="rounded-sm bg-roxo/15 px-2 py-0.5 text-sm font-medium text-roxo"
+              className="rounded-sm px-2 py-0.5 text-sm font-medium text-roxo ring-1 ring-roxo/40 ring-inset"
             >
               {categoria}
             </li>
@@ -162,7 +162,7 @@ function FichaRapida({ item }: { item: Exemplar }) {
       )}
 
       {item.notas && (
-        <div className="rounded-sm border-l-3 border-roxo bg-roxo/10 px-3 py-2">
+        <div className="border-l-3 border-roxo px-3 py-1">
           <p className="text-xs font-bold tracking-wide uppercase">Suas anotações</p>
           <p className="mt-0.5 text-sm leading-snug whitespace-pre-line">{item.notas}</p>
         </div>
