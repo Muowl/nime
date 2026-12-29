@@ -4,7 +4,7 @@ import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { AniListIndisponivel, obterObra } from "../anilist";
 import { violouUnicidade } from "../db";
-import { CATEGORIAS, TIPOS, type Tipo } from "../exemplar";
+import { CATEGORIAS, MAXIMO_DE_DESTAQUES, TIPOS, type Tipo } from "../exemplar";
 import * as lista from "../lista";
 import { exigirUsuario } from "../sessao";
 
@@ -123,6 +123,16 @@ export async function mudarProgresso(id: number, passo: 1 | -1) {
   const usuario = await exigirUsuario();
   await lista.somarProgresso(usuario.id, Number(id), passo === -1 ? -1 : 1);
   revalidatePath("/", "layout");
+}
+
+export async function salvarDestaques(ids: number[]) {
+  const usuario = await exigirUsuario();
+  const unicos = [...new Set(ids.map(Number))];
+  // A tela já impede; isto barra quem chamar a ação por fora.
+  if (unicos.length > MAXIMO_DE_DESTAQUES) throw new Error(`O perfil aceita até ${MAXIMO_DE_DESTAQUES} destaques.`);
+  await lista.definirDestaques(usuario.id, unicos);
+  revalidatePath("/", "layout");
+  redirect("/perfil");
 }
 
 export async function remover(id: number) {

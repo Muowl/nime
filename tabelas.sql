@@ -28,7 +28,11 @@ CREATE TABLE IF NOT EXISTS exemplar (
     notas_do_user TEXT NOT NULL DEFAULT '',
     data_lancamento TEXT, -- ISO: AAAA, AAAA-MM ou AAAA-MM-DD
     data_editado TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP, -- UTC
+    destaque INTEGER CHECK (destaque BETWEEN 1 AND 3), -- posição no perfil; nulo: fora dos destaques
     UNIQUE (usuario_id, anilist_id)
 );
 
 CREATE INDEX IF NOT EXISTS idx_exemplar_usuario ON exemplar (usuario_id, data_editado DESC);
+
+-- Uma posição por item: com o CHECK acima, ninguém passa de três destaques.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_exemplar_destaque ON exemplar (usuario_id, destaque);

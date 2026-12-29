@@ -25,6 +25,7 @@ function paraExemplar(r: Row): Exemplar {
     notas: String(r.notas_do_user),
     lancamento: textoOuNulo(r.data_lancamento),
     editadoEm: `${String(r.data_editado).replace(" ", "T")}Z`,
+    destaque: numeroOuNulo(r.destaque),
   };
 }
 
@@ -84,12 +85,25 @@ export async function inserir(usuarioId: number, e: Ficha & Anotacoes & Partial<
   return Number(r.lastInsertRowid);
 }
 
+/** Só anime pode ser destaque: se o tipo mudar, o item sai do perfil. */
 export async function atualizar(usuarioId: number, id: number, e: Ficha & Anotacoes) {
   const r = await db.execute({
     sql: `UPDATE exemplar SET tipo = ?, nome = ?, categoria = ?, episodio_capitulo_total = ?,
-            episodio_capitulo_assistido = ?, nota_do_user = ?, notas_do_user = ?, data_editado = CURRENT_TIMESTAMP
+            episodio_capitulo_assistido = ?, nota_do_user = ?, notas_do_user = ?, data_editado = CURRENT_TIMESTAMP,
+            destaque = CASE WHEN ? = 'Anime' THEN destaque END
           WHERE id = ? AND usuario_id = ?`,
-    args: [e.tipo, e.nome, e.categorias.join(", "), e.total, e.assistido, e.notaDoUser, e.notas, id, usuarioId],
+    args: [
+      e.tipo,
+      e.nome,
+      e.categorias.join(", "),
+      e.total,
+      e.assistido,
+      e.notaDoUser,
+      e.notas,
+      e.tipo,
+      id,
+      usuarioId,
+    ],
   });
   return r.rowsAffected > 0;
 }
@@ -104,6 +118,20 @@ export async function somarProgresso(usuarioId: number, id: number, passo: 1 | -
             AND (episodio_capitulo_total IS NULL OR episodio_capitulo_assistido + ?1 <= episodio_capitulo_total)`,
     args: [passo, id, usuarioId],
   });
+}
+
+/** Troca os destaques do perfil pelos animes de `ids`, nessa ordem. */
+export async function definirDestaques(usuarioId: number, ids: number[]) {
+  await db.batch(
+    [
+      { sql: "UPDATE exemplar SET destaque = NULL WHERE usuario_id = ? AND destaque IS NOT NULL", args: [usuarioId] },
+      ...ids.map((id, i) => ({
+        sql: "UPDATE exemplar SET destaque = ? WHERE id = ? AND usuario_id = ? AND tipo = 'Anime'",
+        args: [i + 1, id, usuarioId],
+      })),
+    ],
+    "write",
+  );
 }
 
 export async function remover(usuarioId: number, id: number) {

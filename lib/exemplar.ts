@@ -40,7 +40,12 @@ export type Exemplar = {
   notas: string;
   lancamento: string | null;
   editadoEm: string;
+  /** Posição entre os destaques do perfil, a partir de 1. */
+  destaque: number | null;
 };
+
+/** O banco também limita: ver `destaque` em tabelas.sql. */
+export const MAXIMO_DE_DESTAQUES = 3;
 
 export type Situacao = "andamento" | "fila" | "concluido";
 
