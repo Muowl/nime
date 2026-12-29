@@ -18,6 +18,8 @@ const usuarios = [
 const exemplares = JSON.parse(await readFile(new URL("dados-teste.json", import.meta.url), "utf8"));
 
 await rm(caminhoBanco, { force: true });
+// As sessões apontam para os ids das contas antigas, então saem junto.
+await rm(new URL("DB/sessoes.db", raiz), { force: true });
 const db = createClient({ url: `file:${caminhoBanco}` });
 await db.executeMultiple(await readFile(new URL("tabelas.sql", raiz), "utf8"));
 

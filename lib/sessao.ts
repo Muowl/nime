@@ -1,9 +1,9 @@
 import "server-only";
+import { createHash, randomBytes } from "node:crypto";
 import { cache } from "react";
 import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
-import { SignJWT, jwtVerify } from "jose";
-import { db } from "./db";
+import { db, dbSessoes } from "./db";
 
 const COOKIE = "nime_sessao";
 const DIA = 60 * 60 * 24;
@@ -17,22 +17,43 @@ export type Usuario = {
   avatar: string;
 };
 
-function chave() {
-  const segredo = process.env.SESSION_SECRET;
-  if (!segredo && process.env.NODE_ENV === "production") {
-    throw new Error("Defina SESSION_SECRET no ambiente (veja .env.example).");
-  }
-  return new TextEncoder().encode(segredo || "somente-para-desenvolvimento-local");
+let tabela: Promise<unknown> | undefined;
+
+/** Cria a tabela na primeira vez, porque o arquivo de sessões não vem no repositório. */
+function garantirTabela() {
+  return (tabela ??= dbSessoes
+    .execute(
+      `CREATE TABLE IF NOT EXISTS sessoes (
+        hash TEXT PRIMARY KEY,
+        usuario_id INTEGER NOT NULL,
+        expira_em INTEGER NOT NULL -- segundos desde 1970
+      )`,
+    )
+    .catch((erro) => {
+      tabela = undefined; // tenta de novo na próxima
+      throw erro;
+    }));
 }
+
+/** O banco guarda só o hash: quem ler a tabela não consegue montar um cookie válido. */
+const hashDe = (token: string) => createHash("sha256").update(token).digest("hex");
 
 /** Sem "lembrar", o cookie some ao fechar o navegador e vale no máximo um dia. */
 export async function criarSessao(usuarioId: number, lembrar: boolean) {
   const duracao = lembrar ? 30 * DIA : DIA;
-  const token = await new SignJWT()
-    .setProtectedHeader({ alg: "HS256" })
-    .setSubject(String(usuarioId))
-    .setExpirationTime(`${duracao}s`)
-    .sign(chave());
+  const token = randomBytes(32).toString("base64url");
+
+  await garantirTabela();
+  await dbSessoes.batch(
+    [
+      "DELETE FROM sessoes WHERE expira_em <= unixepoch()",
+      {
+        sql: "INSERT INTO sessoes (hash, usuario_id, expira_em) VALUES (?, ?, unixepoch() + ?)",
+        args: [hashDe(token), usuarioId, duracao],
+      },
+    ],
+    "write",
+  );
 
   (await cookies()).set(COOKIE, token, {
     httpOnly: true,
@@ -43,20 +64,26 @@ export async function criarSessao(usuarioId: number, lembrar: boolean) {
   });
 }
 
+/** Apaga a sessão no servidor também, para uma cópia do cookie parar de valer na hora. */
 export async function encerrarSessao() {
-  (await cookies()).delete(COOKIE);
+  const jar = await cookies();
+  const token = jar.get(COOKIE)?.value;
+  if (token) {
+    await garantirTabela();
+    await dbSessoes.execute({ sql: "DELETE FROM sessoes WHERE hash = ?", args: [hashDe(token)] });
+  }
+  jar.delete(COOKIE);
 }
 
 async function idDaSessao() {
   const token = (await cookies()).get(COOKIE)?.value;
   if (!token) return null;
-  const segredo = chave();
-  try {
-    const { payload } = await jwtVerify(token, segredo, { algorithms: ["HS256"] });
-    return Number(payload.sub);
-  } catch {
-    return null; // expirado ou adulterado
-  }
+  await garantirTabela();
+  const { rows } = await dbSessoes.execute({
+    sql: "SELECT usuario_id FROM sessoes WHERE hash = ? AND expira_em > unixepoch()",
+    args: [hashDe(token)],
+  });
+  return rows[0] ? Number(rows[0].usuario_id) : null;
 }
 
 export const usuarioAtual = cache(async (): Promise<Usuario | null> => {

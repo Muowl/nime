@@ -24,6 +24,7 @@ O `DB/database.db` é versionado, para todo mundo desenvolver com os mesmos dado
 - **Só dados fictícios.** O que entra nele e vai para um commit fica no histórico do Git. Não cadastre e-mail nem senha de verdade.
 - Usar o app altera o arquivo. Se a mudança não era para ser compartilhada, descarte com `git restore DB/database.db`.
 - É um arquivo binário, então o Git não mescla duas versões. Em conflito, rode `npm run db:reset`, que recria o banco a partir de `tabelas.sql` e `scripts/dados-teste.json`.
+- As sessões de login ficam em `DB/sessoes.db`, que é criado sozinho e não vai para o Git.
 - Para mudar o esquema, edite `tabelas.sql` e rode `npm run db:reset`.
 
 ## Comandos
@@ -31,7 +32,7 @@ O `DB/database.db` é versionado, para todo mundo desenvolver com os mesmos dado
 | Comando | O que faz |
 | --- | --- |
 | `npm run dev` | Servidor de desenvolvimento |
-| `npm run build` e `npm start` | Versão de produção (exige `SESSION_SECRET`) |
+| `npm run build` e `npm start` | Versão de produção |
 | `npm run lint` | ESLint |
 | `npm run typecheck` | Checagem de tipos |
 | `npm run db:reset` | Apaga e recria o banco de desenvolvimento |

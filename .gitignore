@@ -13,7 +13,8 @@ next-env.d.ts
 !.env.example
 
 # O DB/database.db é versionado de propósito (só dados fictícios).
-# Os arquivos temporários do SQLite não.
+# As sessões de login e os arquivos temporários do SQLite não.
+/DB/sessoes.db
 /DB/*-journal
 /DB/*-wal
 /DB/*-shm
