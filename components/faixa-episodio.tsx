@@ -34,20 +34,27 @@ export function FaixaEpisodio({ item }: { item: Exemplar }) {
 
   return (
     <section className="faixa" aria-labelledby="proximo">
-      <div className="min-w-[34rem] px-5 py-10">
-        <div className="flex items-start gap-6">
-          <Capa nome={item.nome} imagem={item.imagem} prioridade sizes="176px" className="w-44 shrink-0" />
+      <div className="px-5 py-10">
+        {/* No celular, capa e número dividem a primeira linha e o resto desce; a partir de md, tudo em colunas. */}
+        <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-x-5 md:flex md:items-start md:gap-6">
+          <Capa
+            nome={item.nome}
+            imagem={item.imagem}
+            prioridade
+            sizes="(min-width: 768px) 176px, 112px"
+            className="w-full md:w-44"
+          />
 
-          <div className="flex shrink-0 items-start gap-5">
-            <div className="w-60">
-              <h1 id="proximo" className="font-display leading-none">
+          <div className="contents md:flex md:shrink-0 md:items-start md:gap-5">
+            <div className="contents md:block md:w-60">
+              <h1 id="proximo" className="self-end font-display leading-none">
                 <span className="block text-2xl">{unidade[0].toUpperCase() + unidade.slice(1)}</span>{" "}
                 <span key={proximo} className={`-ml-[0.03em] block animate-corte leading-[0.95] ${tamanho}`}>
                   {proximo}
                 </span>
               </h1>
 
-              <div className="mt-4">
+              <div className="col-span-2 mt-6 md:mt-4">
                 <p className="text-2xl font-bold text-balance">
                   <Link href={`/lista/${item.id}`} className="underline-offset-4 hover:underline">
                     {item.nome}
@@ -69,7 +76,7 @@ export function FaixaEpisodio({ item }: { item: Exemplar }) {
             {item.nomeOriginal && (
               <p
                 lang={IDIOMA[item.tipo]}
-                className="max-h-[16.5rem] shrink-0 font-display text-4xl leading-none font-bold [font-synthesis:none] [writing-mode:vertical-rl]"
+                className="hidden max-h-[16.5rem] shrink-0 font-display text-4xl leading-none font-bold [font-synthesis:none] [writing-mode:vertical-rl] md:block"
               >
                 {item.nomeOriginal}
               </p>

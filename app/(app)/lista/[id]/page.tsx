@@ -21,16 +21,16 @@ export default async function PaginaItem({ params }: PageProps<"/lista/[id]">) {
   const item = await carregar(params);
 
   return (
-    <article className="flex min-w-fit items-start gap-10 px-5 pt-10">
+    <article className="flex flex-col gap-8 px-5 pt-10 sm:flex-row sm:items-start sm:gap-10">
       <Capa
         nome={item.nome}
         imagem={item.imagem}
         prioridade
-        sizes="224px"
-        className="w-56 shrink-0"
+        sizes="(min-width: 640px) 224px, 160px"
+        className="w-40 sm:w-56"
       />
 
-      <div className="min-w-[18rem] flex-1">
+      <div className="min-w-0 sm:flex-1">
         <h1 className="font-display text-4xl leading-tight">{item.nome}</h1>
         {item.nomeOriginal && item.nomeOriginal !== item.nome && (
           <p lang={IDIOMA[item.tipo]} className="mt-2 text-lg text-lilas">

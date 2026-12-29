@@ -15,9 +15,9 @@ export default async function PaginaPerfil() {
   const destaques = itens.filter((i) => i.destaque !== null).sort((a, b) => a.destaque! - b.destaque!);
 
   return (
-    <div className="flex min-w-fit items-start gap-10 px-5 pt-10">
+    <div className="flex flex-col gap-8 px-5 pt-10 sm:flex-row sm:items-start sm:gap-10">
       <SeletorAvatar avatar={usuario.avatar} />
-      <div className="min-w-[18rem] flex-1">
+      <div className="min-w-0 sm:flex-1">
         <h1 className="font-display text-5xl">{usuario.nome}</h1>
         <p className="mt-2 text-lg text-lilas">@{usuario.username}</p>
         {usuario.bio && <p className="mt-5 max-w-prose text-lg">{usuario.bio}</p>}

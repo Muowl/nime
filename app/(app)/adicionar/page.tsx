@@ -97,7 +97,7 @@ async function Resultados({ usuarioId, termo, midia }: { usuarioId: number; term
   );
 
   return (
-    <ul className="mt-10 grid grid-cols-[repeat(auto-fill,minmax(10rem,1fr))] gap-x-5 gap-y-8">
+    <ul className="mt-10 grid grid-cols-2 gap-x-5 gap-y-8 sm:grid-cols-[repeat(auto-fill,minmax(10rem,1fr))]">
       {obras.map((obra) => {
         const itemId = naLista.get(obra.anilistId);
         const { unidade, unidades } = vocabulario(obra.tipo);

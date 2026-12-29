@@ -6,10 +6,8 @@ export default async function LayoutApp({ children }: { children: React.ReactNod
   const usuario = await exigirUsuario();
   return (
     <Avisos>
-      <div className="min-w-fit">
-        <Cabecalho usuario={usuario} />
-        <main className="pb-24">{children}</main>
-      </div>
+      <Cabecalho usuario={usuario} />
+      <main className="pb-24">{children}</main>
     </Avisos>
   );
 }

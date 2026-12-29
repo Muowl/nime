@@ -49,7 +49,7 @@
     scrollbar-color: var(--color-roxo-claro) var(--color-roxo);
   }
   body {
-    @apply bg-roxo font-sans text-claro antialiased;
+    @apply bg-roxo font-sans wrap-break-word text-claro antialiased;
   }
   h1,
   h2 {
