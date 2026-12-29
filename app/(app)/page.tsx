@@ -9,20 +9,16 @@ import { exigirUsuario } from "@/lib/sessao";
 export default async function PaginaInicio() {
   const usuario = await exigirUsuario();
   const itens = await listar(usuario.id);
-  const andamento = itens.filter((i) => situacao(i) === "andamento");
-  const fila = itens.filter((i) => situacao(i) === "fila");
-  const [destaque] = andamento.length ? andamento : fila;
+  const [destaque] = itens;
 
   if (!destaque) {
-    return itens.length === 0 ? (
+    return (
       <FaixaVazia titulo="Sua lista começa aqui" texto="Adicione o que você está vendo ou lendo e marque onde parou." />
-    ) : (
-      <FaixaVazia titulo="Você está em dia" texto="Tudo na sua lista foi concluído. Escolha o próximo." />
     );
   }
 
-  const outros = andamento.slice(1, 6);
-  const naFila = fila.filter((i) => i.id !== destaque.id).slice(0, 5);
+  const outros = itens.filter((i) => i.id !== destaque.id && situacao(i) === "andamento").slice(0, 5);
+  const naFila = itens.filter((i) => i.id !== destaque.id && situacao(i) === "fila").slice(0, 5);
 
   return (
     <>
