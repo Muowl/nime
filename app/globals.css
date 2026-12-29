@@ -86,6 +86,7 @@
   /* Select e seu menu suspenso na paleta do Nime. */
   select.campo {
     cursor: pointer;
+    transition: none;
   }
   select.campo option {
     background-color: var(--color-roxo-medio);
@@ -110,9 +111,7 @@
     select.campo::picker-icon {
       margin-left: auto;
       color: var(--color-lilas);
-      transition:
-        rotate 150ms ease,
-        color 150ms ease;
+      transition: none;
     }
     select.campo:hover::picker-icon {
       color: var(--color-claro);
@@ -130,8 +129,9 @@
       border-radius: 0.375rem;
       background-color: var(--color-roxo-medio);
       color: var(--color-claro);
-      box-shadow: 0 12px 28px -4px rgb(0 0 0 / 0.55);
+      box-shadow: 0 8px 16px -2px rgb(0 0 0 / 0.45);
       scrollbar-color: var(--color-roxo-claro) var(--color-roxo-medio);
+      transition: none;
     }
     select.campo option {
       display: flex;
@@ -142,9 +142,7 @@
       background-color: transparent;
       color: var(--color-claro);
       cursor: pointer;
-      transition:
-        background-color 120ms ease,
-        color 120ms ease;
+      transition: none;
     }
     select.campo option:hover {
       background-color: var(--color-roxo);

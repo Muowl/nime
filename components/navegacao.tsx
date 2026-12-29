@@ -1,7 +1,9 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { urlAvatar } from "@/lib/avatares";
 
 const LINKS = [
   { href: "/", nome: "Início" },
@@ -9,10 +11,13 @@ const LINKS = [
   { href: "/adicionar", nome: "Adicionar" },
 ];
 
+const ESTILO_ABA =
+  "flex min-h-11 items-center rounded-md font-semibold text-lilas transition-colors hover:bg-roxo-medio aria-[current=page]:bg-roxo-claro aria-[current=page]:text-roxo aria-[current=page]:hover:bg-roxo-claro";
+
 export function Navegacao() {
   const caminho = usePathname();
   return (
-    <nav aria-label="Principal" className="flex gap-1 sm:gap-3">
+    <nav aria-label="Principal" className="flex items-center gap-1 sm:gap-2">
       {LINKS.map(({ href, nome }) => {
         const atual = href === "/" ? caminho === "/" : caminho.startsWith(href);
         return (
@@ -20,12 +25,34 @@ export function Navegacao() {
             key={href}
             href={href}
             aria-current={atual ? "page" : undefined}
-            className="flex min-h-11 items-center px-2 font-semibold text-lilas transition-colors hover:text-claro aria-[current=page]:text-verde"
+            className={`${ESTILO_ABA} px-3 sm:px-4`}
           >
             {nome}
           </Link>
         );
       })}
     </nav>
+  );
+}
+
+export function LinkPerfil({ nome, avatar }: { nome: string; avatar: string }) {
+  const caminho = usePathname();
+  const atual = caminho.startsWith("/perfil");
+
+  return (
+    <Link
+      href="/perfil"
+      aria-current={atual ? "page" : undefined}
+      className={`${ESTILO_ABA} ml-auto gap-2.5 px-1.5 py-1 sm:pr-2 sm:pl-4`}
+    >
+      <span className="hidden sm:inline">{nome.split(" ")[0]}</span>
+      <Image
+        src={urlAvatar(avatar)}
+        alt="Seu perfil"
+        width={36}
+        height={36}
+        className="size-9 rounded-full object-cover"
+      />
+    </Link>
   );
 }

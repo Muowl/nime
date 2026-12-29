@@ -1,8 +1,6 @@
-import Image from "next/image";
 import Link from "next/link";
-import { urlAvatar } from "@/lib/avatares";
 import type { Usuario } from "@/lib/sessao";
-import { Navegacao } from "./navegacao";
+import { LinkPerfil, Navegacao } from "./navegacao";
 
 export function Cabecalho({ usuario }: { usuario: Usuario }) {
   return (
@@ -11,16 +9,7 @@ export function Cabecalho({ usuario }: { usuario: Usuario }) {
         nime
       </Link>
       <Navegacao />
-      <Link href="/perfil" className="group ml-auto flex min-h-11 items-center gap-3 font-semibold">
-        <span className="hidden group-hover:underline sm:inline">{usuario.nome.split(" ")[0]}</span>
-        <Image
-          src={urlAvatar(usuario.avatar)}
-          alt="Seu perfil"
-          width={36}
-          height={36}
-          className="size-9 rounded-full object-cover"
-        />
-      </Link>
+      <LinkPerfil nome={usuario.nome} avatar={usuario.avatar} />
     </header>
   );
 }

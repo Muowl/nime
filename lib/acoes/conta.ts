@@ -103,3 +103,14 @@ export async function salvarPerfil(_: EstadoConta, form: FormData): Promise<Esta
   revalidatePath("/", "layout");
   redirect("/perfil");
 }
+
+export async function trocarAvatar(avatar: string) {
+  const usuario = await exigirUsuario();
+  if (!AVATARES.some((a) => a.arquivo === avatar)) return;
+
+  await db.execute({
+    sql: "UPDATE users SET imagem_perfil = ? WHERE id = ?",
+    args: [avatar, usuario.id],
+  });
+  revalidatePath("/", "layout");
+}

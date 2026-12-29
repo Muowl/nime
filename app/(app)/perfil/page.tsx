@@ -1,11 +1,10 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { sair } from "@/lib/acoes/conta";
-import { urlAvatar } from "@/lib/avatares";
 import { situacao, SITUACOES, type Situacao } from "@/lib/exemplar";
 import { listar } from "@/lib/lista";
 import { exigirUsuario } from "@/lib/sessao";
+import { SeletorAvatar } from "./seletor-avatar";
 
 export const metadata: Metadata = { title: "Perfil" };
 
@@ -15,14 +14,7 @@ export default async function PaginaPerfil() {
 
   return (
     <div className="mx-auto grid max-w-6xl items-start gap-x-12 gap-y-8 px-5 pt-8 sm:grid-cols-[auto_minmax(0,1fr)] lg:pt-12">
-      <Image
-        src={urlAvatar(usuario.avatar)}
-        alt=""
-        width={208}
-        height={208}
-        preload
-        className="size-36 rounded-full object-cover sm:size-52"
-      />
+      <SeletorAvatar avatar={usuario.avatar} />
       <div>
         <h1 className="font-display text-4xl sm:text-5xl">{usuario.nome}</h1>
         <p className="mt-2 text-lg text-lilas">@{usuario.username}</p>

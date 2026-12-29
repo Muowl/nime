@@ -32,7 +32,7 @@ const COMPARAR: Record<Exclude<Ordem, "recentes">, (a: Exemplar, b: Exemplar) =>
 };
 
 export function ListaFiltravel({ itens }: { itens: Exemplar[] }) {
-  // Os filtros também ficam no endereço, para sobreviver ao voltar do navegador.
+  // Lê filtros iniciais do endereço (ex.: links vindos do perfil), sem alterar a URL ao filtrar.
   const params = useSearchParams();
   const [filtros, setFiltros] = useState(() => ({
     busca: params.get("busca") ?? "",
@@ -48,10 +48,7 @@ export function ListaFiltravel({ itens }: { itens: Exemplar[] }) {
   const porChegada = (a: Exemplar, b: Exemplar) => (posicao.get(a.id) ?? -1) - (posicao.get(b.id) ?? -1);
 
   function filtrar(mudanca: Partial<typeof filtros>) {
-    const novos = { ...filtros, ...mudanca };
-    setFiltros(novos);
-    const query = new URLSearchParams(Object.entries(novos).filter(([, v]) => v));
-    window.history.replaceState(null, "", query.size ? `?${query}` : window.location.pathname);
+    setFiltros((atual) => ({ ...atual, ...mudanca }));
   }
 
   const busca = semAcento(filtros.busca.trim());
