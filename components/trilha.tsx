@@ -11,7 +11,13 @@ export function Trilha({
   total: number | null;
   className?: string;
 }) {
-  if (total === null) return null;
+  if (total === null) {
+    return (
+      <div aria-hidden className={`h-3 bg-(--trilha-vazia) ${className}`}>
+        {assistido > 0 && <div className="h-full w-full bg-linear-to-r from-current from-75% to-current/25" />}
+      </div>
+    );
+  }
 
   if (total > MAXIMO_DE_CELULAS) {
     return (

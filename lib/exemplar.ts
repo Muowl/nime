@@ -72,7 +72,7 @@ export function vocabulario(tipo: Tipo) {
 export function textoProgresso({ tipo, assistido, total }: Progresso & { tipo: Tipo }) {
   const { feito, feitos } = vocabulario(tipo);
   if (total !== null) return `${assistido} de ${total} ${feitos}`;
-  return `${assistido} ${assistido === 1 ? feito : feitos}`;
+  return `${assistido} ${assistido === 1 ? feito : feitos} · em lançamento`;
 }
 
 /** Idioma do título original, para o leitor de tela e a fonte certa. */

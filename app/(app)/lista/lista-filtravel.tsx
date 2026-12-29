@@ -178,9 +178,9 @@ function Linha({ item }: { item: Exemplar }) {
         </div>
       </div>
 
-      <div className="w-44 shrink-0">
+      <div className="w-48 shrink-0">
         <Trilha assistido={assistido} total={item.total} className="mb-1.5 text-verde" />
-        <p className="text-sm font-medium tabular-nums">{textoProgresso({ ...item, assistido })}</p>
+        <p className="text-sm font-medium whitespace-nowrap tabular-nums">{textoProgresso({ ...item, assistido })}</p>
       </div>
 
       <p className="w-16 shrink-0 text-lilas">
