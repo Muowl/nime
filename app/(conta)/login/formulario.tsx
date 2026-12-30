@@ -10,7 +10,7 @@ export function FormularioLogin() {
   return (
     <form action={acao} className="space-y-5">
       <Campo
-        rotulo="E-mail ou usuário"
+        rotulo="E-mail ou @"
         name="login"
         autoComplete="username"
         autoCapitalize="none"

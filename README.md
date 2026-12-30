@@ -41,6 +41,7 @@ O `DB/database.db` é versionado, para todo mundo desenvolver com os mesmos dado
 
 - `app/(conta)`: login e cadastro
 - `app/(app)`: páginas que exigem login (início, lista, adicionar, perfil)
+- `app/api/arroba`: diz se um @ está livre, para o cadastro e a edição do perfil
 - `components`: o que mais de uma página usa
 - `lib`: sessão, banco, AniList e, em `lib/acoes`, as Server Actions
 

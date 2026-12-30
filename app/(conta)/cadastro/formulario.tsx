@@ -2,6 +2,7 @@
 
 import { useActionState } from "react";
 import { Campo } from "@/components/campo";
+import { CampoArroba } from "@/components/campo-arroba";
 import { ErroFormulario } from "@/components/erro-formulario";
 import { cadastrar } from "@/lib/acoes/conta";
 
@@ -11,15 +12,7 @@ export function FormularioCadastro() {
   return (
     <form action={acao} className="space-y-5">
       <Campo rotulo="Nome" name="nome" autoComplete="name" maxLength={80} defaultValue={v?.nome} required />
-      <Campo
-        rotulo="Nome de usuário"
-        name="username"
-        autoComplete="username"
-        autoCapitalize="none"
-        maxLength={24}
-        defaultValue={v?.username}
-        required
-      />
+      <CampoArroba inicial={v?.username} />
       <Campo rotulo="E-mail" name="email" type="email" autoComplete="email" defaultValue={v?.email} required />
       <Campo
         rotulo="Senha"

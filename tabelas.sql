@@ -2,7 +2,7 @@
 
 CREATE TABLE IF NOT EXISTS users (
     id INTEGER PRIMARY KEY AUTOINCREMENT,
-    username TEXT NOT NULL UNIQUE COLLATE NOCASE,
+    username TEXT NOT NULL UNIQUE COLLATE NOCASE, -- o arroba, sem o "@"; regras em lib/arroba.ts
     nome TEXT NOT NULL,
     senha TEXT NOT NULL, -- hash bcrypt
     email TEXT NOT NULL UNIQUE COLLATE NOCASE,

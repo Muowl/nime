@@ -3,6 +3,7 @@
 import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
+import { erroDeArroba, limparArroba } from "../arroba";
 import { AVATARES } from "../avatares";
 import { db, violouUnicidade } from "../db";
 import { criarSessao, encerrarSessao, exigirUsuario } from "../sessao";
@@ -17,14 +18,13 @@ const texto = (form: FormData, campo: string) => String(form.get(campo) ?? "").t
 
 function erroDeIdentidade({ nome, username, email }: { nome: string; username: string; email: string }) {
   if (!nome || nome.length > 80) return "Escreva seu nome, com até 80 caracteres.";
-  if (!/^[a-zA-Z0-9_.]{3,24}$/.test(username)) {
-    return "O nome de usuário precisa ter de 3 a 24 letras, números, pontos ou sublinhados.";
-  }
+  const erro = erroDeArroba(username);
+  if (erro) return erro;
   if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) return "Confira o e-mail: ele precisa ser como nome@site.com.";
 }
 
 function erroDeDuplicidade(erro: unknown) {
-  if (violouUnicidade(erro, "users.username")) return "Esse nome de usuário já está em uso. Escolha outro.";
+  if (violouUnicidade(erro, "users.username")) return "Esse @ já está em uso. Escolha outro.";
   if (violouUnicidade(erro, "users.email")) return "Já existe uma conta com esse e-mail.";
   throw erro;
 }
@@ -34,12 +34,12 @@ export async function entrar(_: EstadoConta, form: FormData): Promise<EstadoCont
   const senha = String(form.get("senha") ?? "");
 
   const { rows } = await db.execute({
-    sql: "SELECT id, senha FROM users WHERE email = ?1 OR username = ?1",
-    args: [login],
+    sql: "SELECT id, senha FROM users WHERE email = ?1 OR username = ?2",
+    args: [login, limparArroba(login)],
   });
   const conta = rows[0];
   if (!conta || !(await bcrypt.compare(senha, String(conta.senha)))) {
-    return { erro: "E-mail, usuário ou senha incorretos.", valores: { login } };
+    return { erro: "E-mail, @ ou senha incorretos.", valores: { login } };
   }
 
   await criarSessao(Number(conta.id), form.get("lembrar") === "on");
@@ -47,7 +47,11 @@ export async function entrar(_: EstadoConta, form: FormData): Promise<EstadoCont
 }
 
 export async function cadastrar(_: EstadoConta, form: FormData): Promise<EstadoConta> {
-  const valores = { nome: texto(form, "nome"), username: texto(form, "username"), email: texto(form, "email") };
+  const valores = {
+    nome: texto(form, "nome"),
+    username: limparArroba(texto(form, "username")),
+    email: texto(form, "email"),
+  };
   const senha = String(form.get("senha") ?? "");
 
   const erro = erroDeIdentidade(valores);
@@ -80,7 +84,7 @@ export async function salvarPerfil(_: EstadoConta, form: FormData): Promise<Esta
   const usuario = await exigirUsuario();
   const valores = {
     nome: texto(form, "nome"),
-    username: texto(form, "username"),
+    username: limparArroba(texto(form, "username")),
     email: texto(form, "email"),
     bio: texto(form, "bio"),
     avatar: texto(form, "avatar"),

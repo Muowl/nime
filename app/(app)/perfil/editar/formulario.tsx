@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useActionState } from "react";
 import { Campo } from "@/components/campo";
+import { CampoArroba } from "@/components/campo-arroba";
 import { ErroFormulario } from "@/components/erro-formulario";
 import { salvarPerfil } from "@/lib/acoes/conta";
 import { AVATARES, urlAvatar } from "@/lib/avatares";
@@ -43,15 +44,7 @@ export function FormularioPerfil({ usuario }: { usuario: Usuario }) {
         </div>
       </fieldset>
       <Campo rotulo="Nome" name="nome" autoComplete="name" maxLength={80} defaultValue={v.nome} required />
-      <Campo
-        rotulo="Nome de usuário"
-        name="username"
-        autoComplete="username"
-        autoCapitalize="none"
-        maxLength={24}
-        defaultValue={v.username}
-        required
-      />
+      <CampoArroba inicial={v.username} atual={usuario.username} />
       <Campo rotulo="E-mail" name="email" type="email" autoComplete="email" defaultValue={v.email} required />
       <Campo rotulo="Bio" dica="Até 160 caracteres.">
         <textarea name="bio" rows={3} maxLength={160} defaultValue={v.bio} className="campo" />
