@@ -84,6 +84,9 @@ export default async function PaginaPerfil() {
           <Link href="/perfil/editar" className="botao botao-rosa">
             Editar perfil
           </Link>
+          <Link href="/pessoas" className="botao botao-contorno">
+            Buscar pessoas
+          </Link>
           <form action={sair}>
             <button className="botao botao-contorno">Sair</button>
           </form>

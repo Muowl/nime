@@ -2,12 +2,12 @@ import type { Metadata } from "next";
 import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
+import { BotaoBuscar } from "@/components/botao-buscar";
 import { Capa } from "@/components/capa";
 import { AniListIndisponivel, pesquisar, type Midia, type Obra } from "@/lib/anilist";
 import { formatarNota, vocabulario } from "@/lib/exemplar";
 import { jaNaLista } from "@/lib/lista";
 import { exigirUsuario } from "@/lib/sessao";
-import { BotaoBuscar } from "./botao-buscar";
 
 export const metadata: Metadata = { title: "Adicionar" };
 

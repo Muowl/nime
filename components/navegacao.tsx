@@ -5,10 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { urlAvatar } from "@/lib/avatares";
 
-const LINKS = [
+const LINKS: { href: string; nome: string; soEmTelaLarga?: boolean }[] = [
   { href: "/", nome: "Início" },
   { href: "/lista", nome: "Lista" },
   { href: "/adicionar", nome: "Adicionar" },
+  // No celular não cabe um quarto item: lá o caminho é o botão do perfil.
+  { href: "/pessoas", nome: "Pessoas", soEmTelaLarga: true },
 ];
 
 const ESTILO_ABA =
@@ -18,14 +20,14 @@ export function Navegacao() {
   const caminho = usePathname();
   return (
     <nav aria-label="Principal" className="flex items-center sm:gap-2">
-      {LINKS.map(({ href, nome }) => {
+      {LINKS.map(({ href, nome, soEmTelaLarga }) => {
         const atual = href === "/" ? caminho === "/" : caminho.startsWith(href);
         return (
           <Link
             key={href}
             href={href}
             aria-current={atual ? "page" : undefined}
-            className={`${ESTILO_ABA} px-1.5 min-[22rem]:px-2 sm:px-4`}
+            className={`${ESTILO_ABA} px-1.5 min-[22rem]:px-2 sm:px-4 ${soEmTelaLarga ? "max-sm:hidden" : ""}`}
           >
             {nome}
           </Link>
