@@ -1,8 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { ListaFiltravel } from "@/components/lista-filtravel";
 import { listar } from "@/lib/lista";
 import { exigirUsuario } from "@/lib/sessao";
-import { ListaFiltravel } from "./lista-filtravel";
 
 export const metadata: Metadata = { title: "Lista" };
 

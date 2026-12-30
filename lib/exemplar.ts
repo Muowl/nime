@@ -49,6 +49,9 @@ export type Exemplar = {
   destaque: number | null;
 };
 
+/** Um item da lista sem as anotações, que são só de quem escreveu. */
+export type ExemplarVisivel = Omit<Exemplar, "notas">;
+
 /** O banco também limita: ver `destaque` em tabelas.sql. */
 export const MAXIMO_DE_DESTAQUES = 3;
 

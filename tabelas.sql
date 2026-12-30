@@ -38,3 +38,16 @@ CREATE INDEX IF NOT EXISTS idx_exemplar_usuario ON exemplar (usuario_id, data_ed
 
 -- Uma posição por item: com o CHECK acima, ninguém passa de três destaques.
 CREATE UNIQUE INDEX IF NOT EXISTS idx_exemplar_destaque ON exemplar (usuario_id, destaque);
+
+-- Um pedido de amizade, que vira amizade quando quem recebeu aceita. Recusar ou desfazer apaga a linha.
+CREATE TABLE IF NOT EXISTS amizade (
+    de_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, -- quem pediu
+    para_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE, -- quem recebeu
+    aceita INTEGER NOT NULL DEFAULT 0 CHECK (aceita IN (0, 1)),
+    PRIMARY KEY (de_id, para_id),
+    CHECK (de_id <> para_id)
+);
+
+-- Uma linha por par, não importa quem pediu: dois pedidos cruzados não viram duas amizades.
+CREATE UNIQUE INDEX IF NOT EXISTS idx_amizade_par ON amizade (min(de_id, para_id), max(de_id, para_id));
+CREATE INDEX IF NOT EXISTS idx_amizade_para ON amizade (para_id, aceita);

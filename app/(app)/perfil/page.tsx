@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Capa } from "@/components/capa";
+import { ContadorPedidos } from "@/components/contador-pedidos";
 import { sair } from "@/lib/acoes/conta";
 import { MAXIMO_DE_DESTAQUES, situacao, SITUACOES, type Situacao } from "@/lib/exemplar";
 import { listar } from "@/lib/lista";
+import { contarPedidos } from "@/lib/pessoas";
 import { exigirUsuario } from "@/lib/sessao";
 import { SeletorAvatar } from "./seletor-avatar";
 
@@ -11,7 +13,7 @@ export const metadata: Metadata = { title: "Perfil" };
 
 export default async function PaginaPerfil() {
   const usuario = await exigirUsuario();
-  const itens = await listar(usuario.id);
+  const [itens, pedidos] = await Promise.all([listar(usuario.id), contarPedidos(usuario.id)]);
   const destaques = itens.filter((i) => i.destaque !== null).sort((a, b) => a.destaque! - b.destaque!);
 
   return (
@@ -85,7 +87,8 @@ export default async function PaginaPerfil() {
             Editar perfil
           </Link>
           <Link href="/pessoas" className="botao botao-contorno">
-            Buscar pessoas
+            Pessoas
+            <ContadorPedidos total={pedidos} />
           </Link>
           <form action={sair}>
             <button className="botao botao-contorno">Sair</button>

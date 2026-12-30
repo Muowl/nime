@@ -1,9 +1,9 @@
 import "server-only";
 import type { Row } from "@libsql/client";
 import { db } from "./db";
-import type { Exemplar, StatusObra, Tipo } from "./exemplar";
+import type { Exemplar, ExemplarVisivel, StatusObra, Tipo } from "./exemplar";
 
-// Toda consulta recebe o dono e filtra por ele: ninguém lê nem altera a lista de outra pessoa.
+// Toda consulta recebe o dono e filtra por ele. Só listarDeAmigo lê a lista de outra pessoa, e nenhuma a altera.
 
 const numeroOuNulo = (v: unknown) => (v === null ? null : Number(v));
 const textoOuNulo = (v: unknown) => (v === null ? null : String(v));
@@ -36,6 +36,24 @@ export async function listar(usuarioId: number) {
     args: [usuarioId],
   });
   return rows.map(paraExemplar);
+}
+
+/** A lista de um amigo, sem as anotações. Quem confere a amizade é a consulta: sem ela, não vem nada. */
+export async function listarDeAmigo(euId: number, amigoId: number): Promise<ExemplarVisivel[]> {
+  const { rows } = await db.execute({
+    sql: `SELECT * FROM exemplar
+          WHERE usuario_id = ?2 AND EXISTS (
+            SELECT 1 FROM amizade
+            WHERE aceita = 1 AND ((de_id = ?1 AND para_id = ?2) OR (de_id = ?2 AND para_id = ?1))
+          )
+          ORDER BY data_editado DESC, id DESC`,
+    args: [euId, amigoId],
+  });
+  return rows.map((r) => {
+    const item: ExemplarVisivel & { notas?: string } = paraExemplar(r);
+    delete item.notas;
+    return item;
+  });
 }
 
 export async function buscarNaLista(usuarioId: number, id: number) {
