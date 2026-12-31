@@ -16,7 +16,7 @@ export function ListaPessoas({ pessoas }: { pessoas: Pessoa[] }) {
               alt=""
               width={56}
               height={56}
-              className="size-14 shrink-0 rounded-full object-cover"
+              className="size-14 shrink-0 rounded-full object-cover object-rosto"
             />
             <span className="min-w-0">
               <span className="block font-semibold underline-offset-4 group-hover:underline">{pessoa.nome}</span>

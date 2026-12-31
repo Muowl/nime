@@ -23,8 +23,8 @@ export function BotaoFavoritar({
   function alternar() {
     iniciar(async () => {
       if (favorito) {
-        await removerPersonagemFavorito(anilistId);
-        avisar(`${nome} removido dos favoritos.`);
+        const { perdeuFoto } = await removerPersonagemFavorito(anilistId);
+        avisar(`${nome} removido dos favoritos.${perdeuFoto ? " Sua foto de perfil voltou à padrão." : ""}`);
         return;
       }
       const res = await adicionarPersonagemFavorito(anilistId);

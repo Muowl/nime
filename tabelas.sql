@@ -7,7 +7,7 @@ CREATE TABLE IF NOT EXISTS users (
     senha TEXT NOT NULL, -- hash bcrypt
     email TEXT NOT NULL UNIQUE COLLATE NOCASE,
     bio TEXT NOT NULL DEFAULT '' CHECK (length(bio) <= 160),
-    imagem_perfil TEXT NOT NULL DEFAULT 'hikaru.jpg' -- arquivo em public/avatares
+    imagem_perfil TEXT NOT NULL DEFAULT 'hikaru.jpg' -- arquivo em public/avatares ou URL da imagem de um personagem favorito
 );
 
 -- Cada linha é um item da lista de uma pessoa, com o progresso dela.

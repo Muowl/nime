@@ -39,7 +39,7 @@ export default async function PaginaPessoa({ params }: PageProps<"/pessoas/[arro
           alt=""
           width={176}
           height={176}
-          className="size-44 shrink-0 rounded-full object-cover"
+          className="size-44 shrink-0 rounded-full object-cover object-rosto"
         />
         <div className="min-w-0">
           <h1 className="font-display text-5xl">{pessoa.nome}</h1>

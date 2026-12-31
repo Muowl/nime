@@ -7,10 +7,10 @@ import { Campo } from "@/components/campo";
 import { CampoArroba } from "@/components/campo-arroba";
 import { ErroFormulario } from "@/components/erro-formulario";
 import { salvarPerfil } from "@/lib/acoes/conta";
-import { AVATARES, urlAvatar } from "@/lib/avatares";
+import { AVATARES, urlAvatar, type Avatar } from "@/lib/avatares";
 import type { Usuario } from "@/lib/sessao";
 
-export function FormularioPerfil({ usuario }: { usuario: Usuario }) {
+export function FormularioPerfil({ usuario, favoritos }: { usuario: Usuario; favoritos: Avatar[] }) {
   const [estado, acao, enviando] = useActionState(salvarPerfil, null);
   const v = estado?.valores ?? usuario;
 
@@ -18,30 +18,26 @@ export function FormularioPerfil({ usuario }: { usuario: Usuario }) {
     <form action={acao} className="max-w-2xl space-y-6">
       <fieldset key={v.avatar}>
         <legend className="mb-3 font-semibold">Imagem</legend>
-        <div className="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-3">
-          {AVATARES.map(({ arquivo, nome }) => (
-            <label
-              key={arquivo}
-              title={nome}
-              className="rounded-full border-4 border-transparent transition-colors has-checked:border-verde has-focus-visible:outline-3 has-focus-visible:outline-azul hover:border-roxo-claro has-checked:hover:border-verde"
+        {favoritos.length > 0 && (
+          <>
+            <p className="mb-2 text-sm text-lilas">Seus personagens favoritos</p>
+            <OpcoesDeFoto avatares={favoritos} atual={v.avatar} />
+            <p className="mt-5 mb-2 text-sm text-lilas">Imagens do Nime</p>
+          </>
+        )}
+        <OpcoesDeFoto avatares={AVATARES} atual={v.avatar} />
+        {favoritos.length === 0 && (
+          <p className="mt-3 text-sm text-lilas">
+            Os seus{" "}
+            <Link
+              href="/perfil/personagens"
+              className="font-semibold text-verde underline-offset-4 hover:underline"
             >
-              <input
-                type="radio"
-                name="avatar"
-                value={arquivo}
-                defaultChecked={v.avatar === arquivo}
-                className="sr-only"
-              />
-              <Image
-                src={urlAvatar(arquivo)}
-                alt={nome}
-                width={96}
-                height={96}
-                className="aspect-square w-full rounded-full object-cover"
-              />
-            </label>
-          ))}
-        </div>
+              personagens favoritos
+            </Link>{" "}
+            também podem ser a sua foto.
+          </p>
+        )}
       </fieldset>
       <Campo rotulo="Nome" name="nome" autoComplete="name" maxLength={80} defaultValue={v.nome} required />
       <CampoArroba inicial={v.username} atual={usuario.username} />
@@ -59,5 +55,28 @@ export function FormularioPerfil({ usuario }: { usuario: Usuario }) {
         </Link>
       </div>
     </form>
+  );
+}
+
+function OpcoesDeFoto({ avatares, atual }: { avatares: readonly Avatar[]; atual: string }) {
+  return (
+    <div className="grid grid-cols-[repeat(auto-fill,minmax(4.5rem,1fr))] gap-3">
+      {avatares.map(({ arquivo, nome }) => (
+        <label
+          key={arquivo}
+          title={nome}
+          className="rounded-full border-4 border-transparent transition-colors has-checked:border-verde has-focus-visible:outline-3 has-focus-visible:outline-azul hover:border-roxo-claro has-checked:hover:border-verde"
+        >
+          <input type="radio" name="avatar" value={arquivo} defaultChecked={atual === arquivo} className="sr-only" />
+          <Image
+            src={urlAvatar(arquivo)}
+            alt={nome}
+            width={96}
+            height={96}
+            className="aspect-square w-full rounded-full object-cover object-rosto"
+          />
+        </label>
+      ))}
+    </div>
   );
 }

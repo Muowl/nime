@@ -5,7 +5,7 @@ import { Capa } from "@/components/capa";
 import { ContadorPedidos } from "@/components/contador-pedidos";
 import { EstatisticasPerfil } from "@/components/estatisticas-perfil";
 import { sair } from "@/lib/acoes/conta";
-import { urlAvatar } from "@/lib/avatares";
+import { avataresDosFavoritos, urlAvatar } from "@/lib/avatares";
 import { MAXIMO_DE_DESTAQUES } from "@/lib/exemplar";
 import { listar } from "@/lib/lista";
 import { listarPersonagens, MAXIMO_DE_PERSONAGENS } from "@/lib/personagens";
@@ -32,7 +32,7 @@ export default async function PaginaPerfil() {
         {/* Coluna lateral esquerda (estilo MyAnimeList): avatar, identidade, atalhos e amigos */}
         <aside className="space-y-6 rounded-md border border-roxo-claro/25 bg-roxo-medio/50 p-5">
           <div className="flex flex-col items-center text-center">
-            <SeletorAvatar avatar={usuario.avatar} />
+            <SeletorAvatar avatar={usuario.avatar} favoritos={avataresDosFavoritos(personagens)} />
             <h1 className="mt-4 font-display text-3xl leading-tight">{usuario.nome}</h1>
             <p className="mt-1 text-base text-lilas">@{usuario.username}</p>
             <p className="mt-2 break-all text-sm text-lilas/85">{usuario.email}</p>
@@ -85,7 +85,7 @@ export default async function PaginaPerfil() {
                         alt={amigo.nome}
                         width={56}
                         height={56}
-                        className="aspect-square w-full rounded-full border-2 border-transparent object-cover transition-colors group-hover:border-verde"
+                        className="aspect-square w-full rounded-full border-2 border-transparent object-cover object-rosto transition-colors group-hover:border-verde"
                       />
                     </Link>
                   </li>

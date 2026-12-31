@@ -1,5 +1,6 @@
 import "server-only";
 import type { Row } from "@libsql/client";
+import { AVATAR_PADRAO } from "./avatares";
 import { db, violouUnicidade } from "./db";
 
 export const MAXIMO_DE_PERSONAGENS = 6;
@@ -74,10 +75,22 @@ export async function adicionarPersonagem(
   return "ok";
 }
 
+/** Se o personagem era a foto de perfil, ela volta à padrão. Diz se isso aconteceu. */
 export async function removerPersonagem(usuarioId: number, anilistId: number) {
   await garantirTabela();
-  await db.execute({
-    sql: "DELETE FROM personagem_favorito WHERE usuario_id = ? AND anilist_id = ?",
-    args: [usuarioId, anilistId],
-  });
+  const [foto] = await db.batch(
+    [
+      {
+        sql: `UPDATE users SET imagem_perfil = ?3 WHERE id = ?1 AND imagem_perfil =
+                (SELECT imagem FROM personagem_favorito WHERE usuario_id = ?1 AND anilist_id = ?2)`,
+        args: [usuarioId, anilistId, AVATAR_PADRAO],
+      },
+      {
+        sql: "DELETE FROM personagem_favorito WHERE usuario_id = ? AND anilist_id = ?",
+        args: [usuarioId, anilistId],
+      },
+    ],
+    "write",
+  );
+  return foto.rowsAffected > 0;
 }

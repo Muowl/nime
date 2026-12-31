@@ -1,12 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import Link from "next/link";
 import { startTransition, useOptimistic, useRef, useState } from "react";
 import { useAvisar } from "@/components/avisos";
 import { trocarAvatar } from "@/lib/acoes/conta";
-import { AVATARES, urlAvatar } from "@/lib/avatares";
+import { AVATARES, urlAvatar, type Avatar } from "@/lib/avatares";
 
-export function SeletorAvatar({ avatar }: { avatar: string }) {
+export function SeletorAvatar({ avatar, favoritos }: { avatar: string; favoritos: Avatar[] }) {
   const dialogo = useRef<HTMLDialogElement>(null);
   const avisar = useAvisar();
   const [avatarAtual, setAvatarOtimista] = useOptimistic(avatar, (_, novo: string) => novo);
@@ -47,7 +48,7 @@ export function SeletorAvatar({ avatar }: { avatar: string }) {
           width={208}
           height={208}
           preload
-          className="size-full rounded-full object-cover ring-4 ring-transparent transition-colors group-hover:ring-roxo-claro"
+          className="size-full rounded-full object-cover object-rosto ring-4 ring-transparent transition-colors group-hover:ring-roxo-claro"
         />
         <span
           aria-hidden
@@ -82,7 +83,7 @@ export function SeletorAvatar({ avatar }: { avatar: string }) {
         onClick={(e) => {
           if (e.target === dialogo.current) dialogo.current?.close();
         }}
-        className="m-auto w-[min(30rem,calc(100vw-2.5rem))] rounded-md border-2 border-roxo-claro bg-roxo-medio p-0 text-claro backdrop:bg-roxo/80"
+        className="m-auto w-[min(30rem,calc(100vw-2.5rem))] rounded-md border-2 border-roxo-claro bg-roxo-medio p-0 text-left text-claro backdrop:bg-roxo/80"
       >
         <div className="p-6">
           <div className="flex items-center justify-between gap-4">
@@ -102,32 +103,23 @@ export function SeletorAvatar({ avatar }: { avatar: string }) {
           </div>
           <p className="mt-1 text-sm text-lilas">Escolha uma imagem para o seu perfil.</p>
 
-          <div className="mt-5 grid grid-cols-4 gap-3">
-            {AVATARES.map(({ arquivo, nome }) => {
-              const ativo = selecionado === arquivo;
-              return (
-                <button
-                  key={arquivo}
-                  type="button"
-                  title={nome}
-                  aria-label={nome}
-                  aria-pressed={ativo}
-                  onClick={() => setSelecionado(arquivo)}
-                  className={`rounded-full border-4 transition-colors ${
-                    ativo ? "border-verde" : "border-transparent hover:border-roxo-claro"
-                  }`}
-                >
-                  <Image
-                    src={urlAvatar(arquivo)}
-                    alt={nome}
-                    width={96}
-                    height={96}
-                    className="aspect-square w-full rounded-full object-cover"
-                  />
-                </button>
-              );
-            })}
-          </div>
+          <h3 className="mt-5 mb-2 font-semibold">Seus personagens favoritos</h3>
+          {favoritos.length > 0 ? (
+            <OpcoesDeFoto avatares={favoritos} selecionado={selecionado} aoEscolher={setSelecionado} />
+          ) : (
+            <p className="text-sm text-lilas">
+              <Link
+                href="/perfil/personagens"
+                className="font-semibold text-verde underline-offset-4 hover:underline"
+              >
+                Escolha personagens favoritos
+              </Link>{" "}
+              para usar a imagem de um deles aqui.
+            </p>
+          )}
+
+          <h3 className="mt-5 mb-2 font-semibold">Imagens do Nime</h3>
+          <OpcoesDeFoto avatares={AVATARES} selecionado={selecionado} aoEscolher={setSelecionado} />
 
           <div className="mt-6 flex flex-wrap justify-end gap-3">
             <button type="button" onClick={() => dialogo.current?.close()} className="botao botao-contorno">
@@ -140,5 +132,44 @@ export function SeletorAvatar({ avatar }: { avatar: string }) {
         </div>
       </dialog>
     </>
+  );
+}
+
+function OpcoesDeFoto({
+  avatares,
+  selecionado,
+  aoEscolher,
+}: {
+  avatares: readonly Avatar[];
+  selecionado: string;
+  aoEscolher: (arquivo: string) => void;
+}) {
+  return (
+    <div className="grid grid-cols-4 gap-3">
+      {avatares.map(({ arquivo, nome }) => {
+        const ativo = selecionado === arquivo;
+        return (
+          <button
+            key={arquivo}
+            type="button"
+            title={nome}
+            aria-label={nome}
+            aria-pressed={ativo}
+            onClick={() => aoEscolher(arquivo)}
+            className={`rounded-full border-4 transition-colors ${
+              ativo ? "border-verde" : "border-transparent hover:border-roxo-claro"
+            }`}
+          >
+            <Image
+              src={urlAvatar(arquivo)}
+              alt={nome}
+              width={96}
+              height={96}
+              className="aspect-square w-full rounded-full object-cover object-rosto"
+            />
+          </button>
+        );
+      })}
+    </div>
   );
 }

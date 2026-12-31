@@ -219,7 +219,7 @@ export function CampoBusca({
                         height={s.redonda ? 40 : 56}
                         className={
                           s.redonda
-                            ? "size-9 shrink-0 rounded-full object-cover"
+                            ? "size-9 shrink-0 rounded-full object-cover object-rosto"
                             : "h-11 w-8 shrink-0 rounded-xs object-cover"
                         }
                       />

@@ -41,6 +41,11 @@
   }
 }
 
+/* Foto de perfil: a imagem de personagem é em pé, e o rosto fica mais para o alto. */
+@utility object-rosto {
+  object-position: 50% 25%;
+}
+
 @layer base {
   html {
     --trilha-vazia: color-mix(in srgb, var(--color-roxo-claro) 35%, transparent);

@@ -4,8 +4,9 @@ import bcrypt from "bcryptjs";
 import { revalidatePath } from "next/cache";
 import { redirect } from "next/navigation";
 import { erroDeArroba, limparArroba } from "../arroba";
-import { AVATARES } from "../avatares";
+import { AVATARES, avataresDosFavoritos } from "../avatares";
 import { db, violouUnicidade } from "../db";
+import { listarPersonagens } from "../personagens";
 import { criarSessao, encerrarSessao, exigirUsuario } from "../sessao";
 
 export type EstadoConta = {
@@ -27,6 +28,12 @@ function erroDeDuplicidade(erro: unknown) {
   if (violouUnicidade(erro, "users.username")) return "Esse @ já está em uso. Escolha outro.";
   if (violouUnicidade(erro, "users.email")) return "Já existe uma conta com esse e-mail.";
   throw erro;
+}
+
+/** Vale uma imagem do Nime ou a de um personagem que a pessoa favoritou, nunca uma URL qualquer. */
+async function podeUsarAvatar(usuarioId: number, avatar: string) {
+  const eDaOpcao = (a: { arquivo: string }) => a.arquivo === avatar;
+  return AVATARES.some(eDaOpcao) || avataresDosFavoritos(await listarPersonagens(usuarioId)).some(eDaOpcao);
 }
 
 export async function entrar(_: EstadoConta, form: FormData): Promise<EstadoConta> {
@@ -93,7 +100,7 @@ export async function salvarPerfil(_: EstadoConta, form: FormData): Promise<Esta
   const erro = erroDeIdentidade(valores);
   if (erro) return { erro, valores };
   if (valores.bio.length > 160) return { erro: "A bio precisa ter até 160 caracteres.", valores };
-  if (!AVATARES.some((a) => a.arquivo === valores.avatar)) return { erro: "Escolha uma das imagens.", valores };
+  if (!(await podeUsarAvatar(usuario.id, valores.avatar))) return { erro: "Escolha uma das imagens.", valores };
 
   try {
     await db.execute({
@@ -110,7 +117,7 @@ export async function salvarPerfil(_: EstadoConta, form: FormData): Promise<Esta
 
 export async function trocarAvatar(avatar: string) {
   const usuario = await exigirUsuario();
-  if (!AVATARES.some((a) => a.arquivo === avatar)) return;
+  if (!(await podeUsarAvatar(usuario.id, avatar))) return;
 
   await db.execute({
     sql: "UPDATE users SET imagem_perfil = ? WHERE id = ?",

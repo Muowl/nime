@@ -33,10 +33,11 @@ export async function adicionarPersonagemFavorito(anilistId: number): Promise<{ 
   return {};
 }
 
-export async function removerPersonagemFavorito(anilistId: number) {
+export async function removerPersonagemFavorito(anilistId: number): Promise<{ perdeuFoto: boolean }> {
   const usuario = await exigirUsuario();
   const id = Number(anilistId);
-  if (!Number.isSafeInteger(id) || id < 1) return;
-  await removerPersonagem(usuario.id, id);
+  if (!Number.isSafeInteger(id) || id < 1) return { perdeuFoto: false };
+  const perdeuFoto = await removerPersonagem(usuario.id, id);
   revalidatePath("/", "layout");
+  return { perdeuFoto };
 }

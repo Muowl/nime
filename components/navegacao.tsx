@@ -54,7 +54,7 @@ export function LinkPerfil({ nome, avatar }: { nome: string; avatar: string }) {
         alt="Seu perfil"
         width={36}
         height={36}
-        className="size-8 shrink-0 rounded-full object-cover sm:size-9"
+        className="size-8 shrink-0 rounded-full object-cover object-rosto sm:size-9"
       />
     </Link>
   );

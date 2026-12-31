@@ -1,5 +1,11 @@
+/** Uma foto de perfil: um arquivo de public/avatares ou a URL da imagem de um personagem favorito. */
+export type Avatar = { arquivo: string; nome: string };
+
+/** O mesmo padrão da coluna users.imagem_perfil. */
+export const AVATAR_PADRAO = "hikaru.jpg";
+
 /** Imagens de perfil disponíveis em public/avatares. */
-export const AVATARES = [
+export const AVATARES: readonly Avatar[] = [
   { arquivo: "hikaru.jpg", nome: "Hikaru" },
   { arquivo: "frieren.jpg", nome: "Frieren" },
   { arquivo: "anya.jpg", nome: "Anya" },
@@ -16,6 +22,12 @@ export const AVATARES = [
   { arquivo: "sungjinwoo.png", nome: "Sung Jinwoo" },
   { arquivo: "bagre.jpg", nome: "Bagre" },
   { arquivo: "mickeymouse1.png", nome: "Mickey" },
-] as const;
+];
 
-export const urlAvatar = (arquivo: string) => `/avatares/${arquivo}`;
+/** As fotos que os favoritos oferecem, sem quem só tem a imagem genérica da AniList. */
+export const avataresDosFavoritos = (favoritos: { nome: string; imagem: string | null }[]): Avatar[] =>
+  favoritos.flatMap(({ nome, imagem }) =>
+    imagem && !imagem.endsWith("/default.jpg") ? [{ arquivo: imagem, nome }] : [],
+  );
+
+export const urlAvatar = (arquivo: string) => (arquivo.startsWith("https://") ? arquivo : `/avatares/${arquivo}`);
