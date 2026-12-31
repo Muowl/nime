@@ -10,7 +10,7 @@ export function ControleProgresso({ item }: { item: Exemplar }) {
 
   return (
     <div className="mt-8 max-w-xl">
-      <Trilha assistido={assistido} total={item.total} className="mb-3 text-verde" />
+      <Trilha assistido={assistido} total={item.total} className="mb-3" />
       <p className="text-lg font-semibold tabular-nums">{textoProgresso({ ...item, assistido })}</p>
       <div className="mt-4 flex flex-wrap gap-3">
         <button type="button" onClick={avancar} disabled={concluido} className="botao botao-rosa">

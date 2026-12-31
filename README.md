@@ -54,7 +54,7 @@ Definidas como variáveis em `app/globals.css`.
 | Roxo | `#331155` | Fundo |
 | Roxo claro | `#a777d6` | Faixa de destaque, página atual, bordas |
 | Verde | `#9CD74C` | Progresso, links |
-| Azul claro | `#87CEEB` | Foco do teclado |
+| Azul claro | `#87CEEB` | Obras concluídas, foco do teclado |
 | Rosa | `#BF40BF` | Botões, em um tom um pouco mais escuro (`#BC3EBC`) para o texto branco ficar legível |
 
 ## Produção

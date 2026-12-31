@@ -209,7 +209,7 @@ function Linha({ item, somenteLeitura }: { item: ExemplarVisivel; somenteLeitura
       </div>
 
       <div className="col-span-2 col-start-2 row-start-2 md:w-48 md:shrink-0">
-        <Trilha assistido={assistido} total={item.total} className="mb-1.5 text-verde" />
+        <Trilha assistido={assistido} total={item.total} className="mb-1.5" />
         <p className="text-sm font-medium whitespace-nowrap tabular-nums">{textoProgresso({ ...item, assistido })}</p>
       </div>
 

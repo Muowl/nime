@@ -163,12 +163,7 @@ function BlocoEstatisticas({
                   <Capa nome={item.nome} imagem={item.imagem} sizes="44px" className="w-11" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold group-hover:underline">{item.nome}</p>
-                    <Trilha
-                      assistido={item.assistido}
-                      total={item.total}
-                      // As mesmas cores da legenda ao lado.
-                      className={`mt-1.5 ${situacao(item) === "concluido" ? "text-azul" : "text-verde"}`}
-                    />
+                    <Trilha assistido={item.assistido} total={item.total} className="mt-1.5" />
                     <div className="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-xs text-lilas">
                       <span className="tabular-nums">
                         {textoProgresso(item)}

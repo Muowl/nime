@@ -53,6 +53,8 @@
 @layer base {
   html {
     --trilha-vazia: color-mix(in srgb, var(--color-roxo-claro) 35%, transparent);
+    --trilha-cheia: var(--color-verde);
+    --trilha-concluida: var(--color-azul);
     font-size: clamp(87.5%, 62.5% + 0.47vw, 100%);
     color-scheme: dark;
     scrollbar-gutter: stable;
@@ -189,6 +191,8 @@
   /* Sobre a faixa lilás, o azul do foco some; ali o contorno é roxo. */
   .faixa {
     --trilha-vazia: color-mix(in srgb, var(--color-roxo) 25%, transparent);
+    --trilha-cheia: var(--color-roxo);
+    --trilha-concluida: var(--color-roxo);
     @apply bg-roxo-claro text-roxo;
     & :focus-visible {
       outline-color: var(--color-roxo);

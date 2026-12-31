@@ -36,7 +36,7 @@ export default async function PaginaInicio() {
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold group-hover:underline">{item.nome}</span>
                       <span className="text-lilas">{textoProgresso(item)}</span>
-                      <Trilha assistido={item.assistido} total={item.total} className="mt-2 max-w-sm text-verde" />
+                      <Trilha assistido={item.assistido} total={item.total} className="mt-2 max-w-sm" />
                     </span>
                     <span className="text-right">
                       <span className="block text-sm text-lilas">{vocabulario(item.tipo).unidade}</span>
