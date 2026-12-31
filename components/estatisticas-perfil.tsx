@@ -80,13 +80,16 @@ function BlocoEstatisticas({
   const pct = (n: number) => (total > 0 ? `${(n / total) * 100}%` : "0%");
 
   return (
-    <div className="grid gap-6 rounded-md border border-roxo-claro/25 bg-roxo-medio/60 p-5 lg:grid-cols-2 lg:gap-8">
+    <div className="grid grid-cols-1 gap-6 rounded-md border border-roxo-claro/25 bg-roxo-medio/60 px-5 pt-2 pb-5 lg:grid-cols-2 lg:gap-8">
       {/* Estatísticas e barra de status */}
       <div>
-        <div className="flex items-baseline justify-between gap-3 border-b border-roxo-claro/25 pb-2">
+        <div className="flex min-h-12 items-center justify-between gap-3 border-b border-roxo-claro/25">
           <h3 className="text-lg font-bold">{titulo}</h3>
           {!somenteLeitura && (
-            <Link href={linkTipo} className="text-sm font-semibold text-verde underline-offset-4 hover:underline">
+            <Link
+              href={linkTipo}
+              className="inline-flex min-h-10 items-center text-sm font-semibold text-verde underline-offset-4 hover:underline"
+            >
               Ver na lista
             </Link>
           )}
@@ -109,8 +112,8 @@ function BlocoEstatisticas({
           {fila > 0 && <div className="h-full bg-rosa" style={{ width: pct(fila) }} />}
         </div>
 
-        <div className="mt-4 grid grid-cols-2 gap-x-6 gap-y-2 text-sm">
-          <div className="space-y-2">
+        <div className="mt-3 grid grid-cols-2 gap-x-6 text-sm">
+          <div>
             <LinhaStatus
               cor="bg-verde"
               rotulo={SITUACOES.andamento}
@@ -131,16 +134,12 @@ function BlocoEstatisticas({
             />
           </div>
 
-          <dl className="space-y-2">
-            <div className="flex items-center justify-between gap-2">
-              <dt className="text-lilas">Títulos</dt>
-              <dd className="font-semibold tabular-nums">{total}</dd>
-            </div>
-            <div className="flex items-center justify-between gap-2">
+          <dl>
+            <div className="flex items-center justify-between gap-2 py-1">
               <dt className="text-lilas">{unidadePl}</dt>
               <dd className="font-semibold tabular-nums">{unidadesTotal.toLocaleString("pt-BR")}</dd>
             </div>
-            <div className="flex items-center justify-between gap-2">
+            <div className="flex items-center justify-between gap-2 py-1">
               <dt className="text-lilas">Avaliados</dt>
               <dd className="font-semibold tabular-nums">{avaliados.length}</dd>
             </div>
@@ -150,13 +149,8 @@ function BlocoEstatisticas({
 
       {/* Últimas atualizações */}
       <div>
-        <div className="flex items-baseline justify-between gap-3 border-b border-roxo-claro/25 pb-2">
+        <div className="flex min-h-12 items-center border-b border-roxo-claro/25">
           <h3 className="text-lg font-bold">{tituloAtualizacoes}</h3>
-          {!somenteLeitura && (
-            <Link href={linkTipo} className="text-sm font-semibold text-verde underline-offset-4 hover:underline">
-              Histórico
-            </Link>
-          )}
         </div>
 
         {recentes.length === 0 ? (
@@ -169,7 +163,12 @@ function BlocoEstatisticas({
                   <Capa nome={item.nome} imagem={item.imagem} sizes="44px" className="w-11" />
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold group-hover:underline">{item.nome}</p>
-                    <Trilha assistido={item.assistido} total={item.total} className="mt-1.5 text-verde" />
+                    <Trilha
+                      assistido={item.assistido}
+                      total={item.total}
+                      // As mesmas cores da legenda ao lado.
+                      className={`mt-1.5 ${situacao(item) === "concluido" ? "text-azul" : "text-verde"}`}
+                    />
                     <div className="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-xs text-lilas">
                       <span className="tabular-nums">
                         {textoProgresso(item)}
@@ -217,7 +216,7 @@ function LinhaStatus({
   href?: string;
 }) {
   const interno = (
-    <span className="flex items-center justify-between gap-2">
+    <span className="flex items-center justify-between gap-2 py-1">
       <span className="flex items-center gap-2 text-lilas group-hover:text-claro">
         <span aria-hidden className={`size-2.5 shrink-0 rounded-full ${cor}`} />
         {rotulo}

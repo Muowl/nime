@@ -27,10 +27,13 @@ export function Navegacao({ pedidos }: { pedidos: number }) {
             key={href}
             href={href}
             aria-current={atual ? "page" : undefined}
-            className={`${ESTILO_ABA} px-1.5 sm:px-4`}
+            // Nos celulares mais estreitos não cabem quatro itens, e o logo já leva ao início.
+            className={`${ESTILO_ABA} relative px-1.5 sm:px-4 ${href === "/" ? "max-[22rem]:hidden" : ""}`}
           >
             {nome}
-            {href === "/pessoas" && <ContadorPedidos total={pedidos} className="ml-1.5 sm:ml-2" />}
+            {href === "/pessoas" && (
+              <ContadorPedidos total={pedidos} className="max-sm:absolute max-sm:-top-1 max-sm:-right-1 sm:ml-2" />
+            )}
           </Link>
         );
       })}
@@ -46,9 +49,10 @@ export function LinkPerfil({ nome, avatar }: { nome: string; avatar: string }) {
     <Link
       href="/perfil"
       aria-current={atual ? "page" : undefined}
-      className={`${ESTILO_ABA} ml-auto gap-1.5 py-1 pr-1.5 pl-2 sm:gap-2.5 sm:pr-2 sm:pl-4`}
+      className={`${ESTILO_ABA} ml-auto gap-2.5 px-1.5 py-1 sm:pr-2 sm:pl-4`}
     >
-      <span className="max-w-20 truncate sm:max-w-none">{nome.split(" ")[0]}</span>
+      {/* No celular o menu ocupa a linha toda: fica só a foto. */}
+      <span className="max-sm:hidden">{nome.split(" ")[0]}</span>
       <Image
         src={urlAvatar(avatar)}
         alt="Seu perfil"

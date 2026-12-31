@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { Capa } from "@/components/capa";
-import { ContadorPedidos } from "@/components/contador-pedidos";
 import { EstatisticasPerfil } from "@/components/estatisticas-perfil";
 import { sair } from "@/lib/acoes/conta";
 import { avataresDosFavoritos, urlAvatar } from "@/lib/avatares";
@@ -24,12 +23,11 @@ export default async function PaginaPerfil() {
   ]);
   const destaques = itens.filter((i) => i.destaque !== null).sort((a, b) => a.destaque! - b.destaque!);
   const amigos = conexoes.filter((p) => p.relacao === "amigos");
-  const pedidos = conexoes.filter((p) => p.relacao === "recebida").length;
 
   return (
     <div className="px-5 pt-8 sm:px-6 lg:px-8 lg:pt-10">
-      <div className="grid items-start gap-8 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-10">
-        {/* Coluna lateral esquerda (estilo MyAnimeList): avatar, identidade, atalhos e amigos */}
+      <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-10">
+        {/* Coluna lateral esquerda (estilo MyAnimeList): avatar, identidade e amigos */}
         <aside className="space-y-6 rounded-md border border-roxo-claro/25 bg-roxo-medio/50 p-5">
           <div className="flex flex-col items-center text-center">
             <SeletorAvatar avatar={usuario.avatar} favoritos={avataresDosFavoritos(personagens)} />
@@ -38,54 +36,42 @@ export default async function PaginaPerfil() {
             <p className="mt-2 break-all text-sm text-lilas/85">{usuario.email}</p>
           </div>
 
-          <div className="grid grid-cols-2 gap-2">
-            <Link href="/lista?tipo=Anime" className="botao botao-contorno min-h-10 px-3 py-1.5 text-sm">
-              Animes
-            </Link>
-            <Link href="/lista" className="botao botao-contorno min-h-10 px-3 py-1.5 text-sm">
-              Lista geral
-            </Link>
-          </div>
-
-          <div className="space-y-2 border-t border-roxo-claro/20 pt-4">
-            <Link href="/perfil/editar" className="botao botao-rosa w-full">
+          <div className="flex items-center justify-center gap-2">
+            <Link href="/perfil/editar" className="botao botao-rosa lg:flex-1">
               Editar perfil
             </Link>
-            <Link href="/pessoas" className="botao botao-contorno w-full">
-              Pessoas
-              <ContadorPedidos total={pedidos} />
-            </Link>
             <form action={sair}>
-              <button className="botao w-full text-lilas underline-offset-4 hover:bg-roxo hover:text-claro">
-                Sair
-              </button>
+              <button className="botao px-4 text-lilas hover:bg-roxo hover:text-claro">Sair</button>
             </form>
           </div>
 
           <section aria-labelledby="titulo-amigos" className="border-t border-roxo-claro/20 pt-4">
-            <div className="flex items-baseline justify-between gap-2">
+            <div className="flex items-center justify-between gap-2">
               <h2 id="titulo-amigos" className="font-bold">
                 Amigos <span className="font-normal text-lilas tabular-nums">({amigos.length})</span>
               </h2>
-              <Link href="/pessoas" className="text-sm font-semibold text-verde underline-offset-4 hover:underline">
+              <Link
+                href="/pessoas"
+                className="inline-flex min-h-10 items-center text-sm font-semibold text-verde underline-offset-4 hover:underline"
+              >
                 Ver todos
               </Link>
             </div>
             {amigos.length > 0 ? (
-              <ul className="mt-3 grid grid-cols-4 gap-2">
-                {amigos.slice(0, 8).map((amigo) => (
+              <ul className="mt-2 flex flex-wrap gap-3 lg:grid lg:grid-cols-[repeat(3,4rem)] lg:justify-between">
+                {amigos.slice(0, 9).map((amigo) => (
                   <li key={amigo.id}>
                     <Link
                       href={`/pessoas/${amigo.arroba}`}
                       title={`${amigo.nome} (@${amigo.arroba})`}
-                      className="group block text-center"
+                      className="group block"
                     >
                       <Image
                         src={urlAvatar(amigo.avatar)}
                         alt={amigo.nome}
-                        width={56}
-                        height={56}
-                        className="aspect-square w-full rounded-full border-2 border-transparent object-cover object-rosto transition-colors group-hover:border-verde"
+                        width={64}
+                        height={64}
+                        className="size-18 rounded-full border-2 border-transparent object-cover object-rosto transition-colors group-hover:border-verde lg:size-16"
                       />
                     </Link>
                   </li>
