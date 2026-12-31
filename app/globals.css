@@ -44,6 +44,7 @@
 @layer base {
   html {
     --trilha-vazia: color-mix(in srgb, var(--color-roxo-claro) 35%, transparent);
+    font-size: clamp(75%, 62.5% + 0.47vw, 100%);
     color-scheme: dark;
     scrollbar-gutter: stable;
     scrollbar-color: var(--color-roxo-claro) var(--color-roxo);

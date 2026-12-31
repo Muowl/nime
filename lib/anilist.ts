@@ -152,3 +152,261 @@ export async function obterObra(id: number): Promise<Obra | null> {
   );
   return dados?.Media ? paraObra(dados.Media) : null;
 }
+
+export type PersonagemAniList = {
+  anilistId: number;
+  nome: string;
+  nomeOriginal: string | null;
+  imagem: string | null;
+  obra: string | null;
+};
+
+const CAMPOS_PERSONAGEM = `
+  id
+  name { full native }
+  image { large }
+  media(sort: POPULARITY_DESC, perPage: 1) {
+    nodes { title { english romaji native } }
+  }`;
+
+type Character = {
+  id: number;
+  name: { full: string | null; native: string | null } | null;
+  image: { large: string | null } | null;
+  media: { nodes: { title: { english: string | null; romaji: string | null; native: string | null } | null }[] } | null;
+};
+
+function paraPersonagem(c: Character): PersonagemAniList {
+  const titulo = c.media?.nodes[0]?.title;
+  return {
+    anilistId: c.id,
+    nome: c.name?.full ?? c.name?.native ?? "Sem nome",
+    nomeOriginal: c.name?.native ?? null,
+    imagem: c.image?.large ?? null,
+    obra: titulo?.english ?? titulo?.romaji ?? titulo?.native ?? null,
+  };
+}
+
+export async function pesquisarPersonagens(termo: string): Promise<PersonagemAniList[]> {
+  const dados = await consultar<{ Page: { characters: Character[] } }>(
+    `query ($termo: String) {
+      Page(perPage: 18) {
+        characters(search: $termo, sort: SEARCH_MATCH) { ${CAMPOS_PERSONAGEM} }
+      }
+    }`,
+    { termo },
+  );
+  return dados?.Page.characters.map(paraPersonagem) ?? [];
+}
+
+export async function obterPersonagem(id: number): Promise<PersonagemAniList | null> {
+  const dados = await consultar<{ Character: Character | null }>(
+    `query ($id: Int) { Character(id: $id) { ${CAMPOS_PERSONAGEM} } }`,
+    { id },
+  );
+  return dados?.Character ? paraPersonagem(dados.Character) : null;
+}
+
+export type PapelPersonagem = "principal" | "secundario";
+
+export type PersonagemDaObra = {
+  anilistId: number;
+  nome: string;
+  imagem: string | null;
+  papel: PapelPersonagem;
+};
+
+type EdgePersonagem = {
+  role: string | null;
+  node: {
+    id: number;
+    name: { full: string | null; native: string | null } | null;
+    image: { large: string | null } | null;
+  } | null;
+};
+
+export async function obterPersonagensDaObra(anilistId: number): Promise<PersonagemDaObra[]> {
+  const dados = await consultar<{ Media: { characters: { edges: EdgePersonagem[] } | null } | null }>(
+    `query ($id: Int) {
+      Media(id: $id, isAdult: false) {
+        characters(sort: [ROLE, RELEVANCE, FAVOURITES_DESC], perPage: 12) {
+          edges {
+            role
+            node {
+              id
+              name { full native }
+              image { large }
+            }
+          }
+        }
+      }
+    }`,
+    { id: anilistId },
+  );
+
+  const edges = dados?.Media?.characters?.edges ?? [];
+  return edges.flatMap((edge) => {
+    if (!edge.node || (edge.role !== "MAIN" && edge.role !== "SUPPORTING")) return [];
+    return [
+      {
+        anilistId: edge.node.id,
+        nome: edge.node.name?.full ?? edge.node.name?.native ?? "Sem nome",
+        imagem: edge.node.image?.large ?? null,
+        papel: edge.role === "MAIN" ? "principal" : "secundario",
+      },
+    ];
+  });
+}
+
+type SugestaoMedia = {
+  id: number;
+  type: "ANIME" | "MANGA";
+  countryOfOrigin: string | null;
+  title: { romaji: string | null; english: string | null; native: string | null };
+  coverImage: { medium: string | null } | null;
+  startDate: { year: number | null } | null;
+};
+
+const CAMPOS_SUGESTAO_MEDIA = `
+  id type countryOfOrigin
+  title { romaji english native }
+  coverImage { medium }
+  startDate { year }`;
+
+export type SugestaoObra = {
+  anilistId: number;
+  tipo: Tipo;
+  nome: string;
+  nomeRomaji: string | null;
+  ano: number | null;
+  imagem: string | null;
+};
+
+function paraSugestaoObra(m: SugestaoMedia): SugestaoObra {
+  return {
+    anilistId: m.id,
+    tipo:
+      m.type === "ANIME"
+        ? "Anime"
+        : m.countryOfOrigin === "KR"
+          ? "Manhwa"
+          : m.countryOfOrigin === "CN" || m.countryOfOrigin === "TW"
+            ? "Manhua"
+            : "Mangá",
+    nome: m.title.english ?? m.title.romaji ?? m.title.native ?? "Sem título",
+    nomeRomaji: m.title.romaji,
+    ano: m.startDate?.year ?? null,
+    imagem: m.coverImage?.medium ?? null,
+  };
+}
+
+async function buscarSugestoesMedia(
+  termo: string,
+  midia: Midia,
+  ordem: "SEARCH_MATCH" | "POPULARITY_DESC" = "SEARCH_MATCH",
+  quantidade = 6,
+): Promise<SugestaoObra[]> {
+  const dados = await consultar<{ Page: { media: SugestaoMedia[] } }>(
+    `query ($termo: String, $tipo: MediaType, $ordem: [MediaSort], $quantidade: Int) {
+      Page(perPage: $quantidade) {
+        media(search: $termo, type: $tipo, isAdult: false, format_not: NOVEL, sort: $ordem) { ${CAMPOS_SUGESTAO_MEDIA} }
+      }
+    }`,
+    { termo, tipo: midia.toUpperCase(), ordem: [ordem], quantidade },
+  );
+  return (dados?.Page.media ?? []).map(paraSugestaoObra);
+}
+
+async function popularesMedia(midia: Midia): Promise<SugestaoObra[]> {
+  const paginas = await Promise.all(
+    [1, 2].map((pagina) =>
+      consultar<{ Page: { media: SugestaoMedia[] } }>(
+        `query ($pagina: Int, $tipo: MediaType) {
+          Page(page: $pagina, perPage: 50) {
+            media(type: $tipo, isAdult: false, format_not: NOVEL, sort: POPULARITY_DESC) { ${CAMPOS_SUGESTAO_MEDIA} }
+          }
+        }`,
+        { pagina, tipo: midia.toUpperCase() },
+      ),
+    ),
+  );
+  return paginas.flatMap((p) => (p?.Page.media ?? []).map(paraSugestaoObra));
+}
+
+async function popularesPersonagens(): Promise<PersonagemAniList[]> {
+  const paginas = await Promise.all(
+    [1, 2].map((pagina) =>
+      consultar<{ Page: { characters: Character[] } }>(
+        `query ($pagina: Int) {
+          Page(page: $pagina, perPage: 50) {
+            characters(sort: FAVOURITES_DESC) { ${CAMPOS_PERSONAGEM} }
+          }
+        }`,
+        { pagina },
+      ),
+    ),
+  );
+  return paginas.flatMap((p) => (p?.Page.characters ?? []).map(paraPersonagem));
+}
+
+function probesParaErro(termo: string): string[] {
+  const palavras = termo.trim().split(/\s+/).filter(Boolean);
+  const primeira = palavras[0] ?? "";
+  const candidatas = new Set<string>();
+
+  if (palavras.length > 1) {
+    for (const p of [...palavras].sort((a, b) => b.length - a.length).slice(0, 2)) {
+      if (p.length >= 3) candidatas.add(p);
+    }
+  }
+  if (primeira.length >= 4) candidatas.add(primeira.slice(0, 3));
+  if (primeira.length >= 5) candidatas.add(primeira.slice(-3));
+
+  candidatas.delete(termo);
+  return [...candidatas].slice(0, 2);
+}
+
+/** Busca sugestões rápidas na AniList; se um erro de digitação zerar os resultados, busca em recortes + catálogo popular. */
+export async function sugerirObras(termo: string, midia: Midia): Promise<SugestaoObra[]> {
+  const diretos = await buscarSugestoesMedia(termo, midia, "SEARCH_MATCH", 6);
+  if (diretos.length > 0 || termo.length < 3) return diretos;
+
+  const probes = probesParaErro(termo);
+  const [populares, ...lotes] = await Promise.all([
+    popularesMedia(midia),
+    ...probes.map((p) => buscarSugestoesMedia(p, midia, "POPULARITY_DESC", 20)),
+  ]);
+  const unicos = new Map<number, SugestaoObra>();
+  for (const obra of [...populares, ...lotes.flat()]) unicos.set(obra.anilistId, obra);
+  return [...unicos.values()];
+}
+
+async function buscarSugestoesPersonagens(
+  termo: string,
+  ordem: "SEARCH_MATCH" | "FAVOURITES_DESC" = "SEARCH_MATCH",
+  quantidade = 6,
+): Promise<PersonagemAniList[]> {
+  const dados = await consultar<{ Page: { characters: Character[] } }>(
+    `query ($termo: String, $ordem: [CharacterSort], $quantidade: Int) {
+      Page(perPage: $quantidade) {
+        characters(search: $termo, sort: $ordem) { ${CAMPOS_PERSONAGEM} }
+      }
+    }`,
+    { termo, ordem: [ordem], quantidade },
+  );
+  return dados?.Page.characters.map(paraPersonagem) ?? [];
+}
+
+export async function sugerirPersonagens(termo: string): Promise<PersonagemAniList[]> {
+  const diretos = await buscarSugestoesPersonagens(termo, "SEARCH_MATCH", 6);
+  if (diretos.length > 0 || termo.length < 3) return diretos;
+
+  const probes = probesParaErro(termo);
+  const [populares, ...lotes] = await Promise.all([
+    popularesPersonagens(),
+    ...probes.map((p) => buscarSugestoesPersonagens(p, "FAVOURITES_DESC", 20)),
+  ]);
+  const unicos = new Map<number, PersonagemAniList>();
+  for (const p of [...populares, ...lotes.flat()]) unicos.set(p.anilistId, p);
+  return [...unicos.values()];
+}

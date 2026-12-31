@@ -2,10 +2,12 @@
 
 import Link from "next/link";
 import { useSearchParams } from "next/navigation";
-import { useState } from "react";
+import { useMemo, useState } from "react";
+import { CampoBusca, type ItemBuscaLocal } from "@/components/campo-busca";
 import { Capa } from "@/components/capa";
 import { Trilha } from "@/components/trilha";
 import { useProgresso } from "@/components/use-progresso";
+import { pontuarBusca } from "@/lib/busca-aproximada";
 import {
   formatarNota,
   situacao,
@@ -23,8 +25,6 @@ const ORDENS = {
   nota: "Sua nota",
 } as const;
 type Ordem = keyof typeof ORDENS;
-
-const semAcento = (s: string) => s.normalize("NFD").replace(/\p{M}/gu, "").toLowerCase();
 
 const COMPARAR: Record<Exclude<Ordem, "recentes">, (a: ExemplarVisivel, b: ExemplarVisivel) => number> = {
   nome: (a, b) => a.nome.localeCompare(b.nome, "pt-BR"),
@@ -61,10 +61,25 @@ export function ListaFiltravel({
     window.history.replaceState(null, "", query.size ? `?${query}` : window.location.pathname);
   }
 
-  const busca = semAcento(filtros.busca.trim());
+  const itensBusca = useMemo<ItemBuscaLocal[]>(
+    () =>
+      itens.map((i) => ({
+        id: String(i.id),
+        titulo: i.nome,
+        subtitulo: `${i.tipo} · ${textoProgresso(i)}`,
+        imagem: i.imagem,
+        valor: i.nome,
+        termos: [i.nome, ...(i.nomeOriginal ? [i.nomeOriginal] : [])],
+      })),
+    [itens],
+  );
+
+  const busca = filtros.busca.trim();
   const semSituacao = itens.filter(
     (i) =>
-      (!busca || semAcento(`${i.nome} ${i.nomeOriginal ?? ""}`).includes(busca)) &&
+      (!busca ||
+        pontuarBusca(busca, i.nome) > 0 ||
+        (i.nomeOriginal !== null && pontuarBusca(busca, i.nomeOriginal) > 0)) &&
       (!filtros.tipo || i.tipo === filtros.tipo) &&
       (!filtros.categoria || i.categorias.includes(filtros.categoria)),
   );
@@ -78,13 +93,13 @@ export function ListaFiltravel({
   return (
     <>
       <search className="mt-8 grid grid-cols-2 items-center gap-3 md:flex">
-        <input
-          type="search"
-          aria-label="Procurar na lista"
+        <CampoBusca
+          ariaLabel="Procurar na lista"
           placeholder="Procurar pelo nome"
           value={filtros.busca}
-          onChange={(e) => filtrar({ busca: e.target.value })}
-          className="campo col-span-2 md:min-w-40 md:flex-1"
+          onValueChange={(valor) => filtrar({ busca: valor })}
+          itensLocais={itensBusca}
+          className="col-span-2 md:min-w-40 md:flex-1"
         />
         <select
           aria-label="Tipo"

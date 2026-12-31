@@ -7,15 +7,15 @@ import { Capa } from "./capa";
 import { Trilha } from "./trilha";
 import { useProgresso } from "./use-progresso";
 
-// O número mantém tamanho fixo independente da largura da janela, ajustando só pela quantidade de algarismos.
+// Tamanhos em rem: escalam proporcionalmente junto com toda a página conforme a resolução da tela.
 const TAMANHO: Record<number, string> = {
-  1: "text-[7.5rem]",
-  2: "text-[7rem]",
-  3: "text-[5.5rem]",
-  4: "text-[4.25rem]",
+  1: "text-[7rem]",
+  2: "text-[6.5rem]",
+  3: "text-[4.75rem]",
+  4: "text-[3.5rem]",
 };
 
-/** Cartão de título do próximo episódio: é a primeira coisa que se vê ao entrar. */
+/** Cartão de título do próximo episódio: mantém a mesma estrutura e reduz proporcionalmente em telas menores. */
 export function FaixaEpisodio({ item }: { item: Exemplar }) {
   const { assistido, concluido, avancar } = useProgresso(item);
   const { unidade, feito } = vocabulario(item.tipo);
@@ -34,39 +34,38 @@ export function FaixaEpisodio({ item }: { item: Exemplar }) {
 
   return (
     <section className="faixa" aria-labelledby="proximo">
-      <div className="px-5 py-10">
-        {/* No celular, capa e número dividem a primeira linha e o resto desce; a partir de md, tudo em colunas. */}
-        <div className="grid grid-cols-[7rem_minmax(0,1fr)] gap-x-5 md:flex md:items-start md:gap-6">
+      <div className="px-5 py-8 sm:px-6 lg:px-8">
+        <div className="flex items-start gap-4 sm:gap-6">
           <Capa
             nome={item.nome}
             imagem={item.imagem}
             prioridade
-            sizes="(min-width: 768px) 176px, 112px"
-            className="w-full md:w-44"
+            sizes="(min-width: 768px) 160px, 120px"
+            className="w-40 shrink-0"
           />
 
-          <div className="contents md:flex md:shrink-0 md:items-start md:gap-5">
-            <div className="contents md:block md:w-60">
-              <h1 id="proximo" className="self-end font-display leading-none">
+          <div className="flex min-w-0 flex-1 items-start gap-3 sm:gap-5 min-[58rem]:flex-none">
+            <div className="min-w-0 flex-1 min-[58rem]:w-60 min-[58rem]:flex-none">
+              <h1 id="proximo" className="font-display leading-none">
                 <span className="block text-2xl">{unidade[0].toUpperCase() + unidade.slice(1)}</span>{" "}
                 <span key={proximo} className={`-ml-[0.03em] block animate-corte leading-[0.95] ${tamanho}`}>
                   {proximo}
                 </span>
               </h1>
 
-              <div className="col-span-2 mt-6 md:mt-4">
+              <div className="mt-4">
                 <p className="text-2xl font-bold text-balance">
                   <Link href={`/lista/${item.id}`} className="underline-offset-4 hover:underline">
                     {item.nome}
                   </Link>
                 </p>
-                <Trilha assistido={assistido} total={item.total} className="mt-4 max-w-xl" />
+                <Trilha assistido={assistido} total={item.total} className="mt-3 max-w-xl" />
                 <p className="mt-2 font-medium">{textoProgresso({ ...item, assistido })}</p>
                 <button
                   type="button"
                   onClick={avancar}
                   disabled={concluido}
-                  className="botao mt-5 bg-roxo text-verde hover:bg-claro hover:text-roxo"
+                  className="botao mt-4 bg-roxo text-verde hover:bg-claro hover:text-roxo"
                 >
                   {concluido ? "Concluído" : `Marcar como ${feito}`}
                 </button>
@@ -76,7 +75,7 @@ export function FaixaEpisodio({ item }: { item: Exemplar }) {
             {item.nomeOriginal && (
               <p
                 lang={IDIOMA[item.tipo]}
-                className="hidden max-h-[16.5rem] shrink-0 font-display text-4xl leading-none font-bold [font-synthesis:none] [writing-mode:vertical-rl] md:block"
+                className="max-h-[15rem] shrink-0 font-display text-3xl leading-none font-bold [font-synthesis:none] [writing-mode:vertical-rl]"
               >
                 {item.nomeOriginal}
               </p>

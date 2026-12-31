@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { Suspense } from "react";
 import { Capa } from "@/components/capa";
+import { PersonagensDaObra } from "@/components/personagens-da-obra";
 import { formatarNota, IDIOMA } from "@/lib/exemplar";
 import { buscarNaLista } from "@/lib/lista";
 import { exigirUsuario } from "@/lib/sessao";
@@ -10,18 +12,19 @@ import { Remover } from "./remover";
 
 async function carregar(params: PageProps<"/lista/[id]">["params"]) {
   const usuario = await exigirUsuario();
-  return (await buscarNaLista(usuario.id, Number((await params).id))) ?? notFound();
+  const item = (await buscarNaLista(usuario.id, Number((await params).id))) ?? notFound();
+  return { usuario, item };
 }
 
 export async function generateMetadata({ params }: PageProps<"/lista/[id]">): Promise<Metadata> {
-  return { title: (await carregar(params)).nome };
+  return { title: (await carregar(params)).item.nome };
 }
 
 export default async function PaginaItem({ params }: PageProps<"/lista/[id]">) {
-  const item = await carregar(params);
+  const { usuario, item } = await carregar(params);
 
   return (
-    <article className="flex flex-col gap-8 px-5 pt-10 sm:flex-row sm:items-start sm:gap-10">
+    <article className="flex flex-col gap-6 px-4 pt-6 sm:flex-row sm:items-start sm:gap-10 sm:px-6 sm:pt-8 lg:px-8 lg:pt-10">
       <Capa
         nome={item.nome}
         imagem={item.imagem}
@@ -72,6 +75,12 @@ export default async function PaginaItem({ params }: PageProps<"/lista/[id]">) {
             <h2 className="text-xl font-bold">Sinopse</h2>
             <p className="mt-2 max-w-prose leading-relaxed whitespace-pre-line text-lilas">{item.sinopse}</p>
           </section>
+        )}
+
+        {item.anilistId !== null && (
+          <Suspense fallback={<p className="mt-10 text-sm text-lilas">Carregando personagens…</p>}>
+            <PersonagensDaObra anilistId={item.anilistId} usuarioId={usuario.id} />
+          </Suspense>
         )}
 
         <div className="mt-10 flex flex-wrap gap-3">

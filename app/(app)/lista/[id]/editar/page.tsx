@@ -12,7 +12,7 @@ export default async function PaginaEditarItem({ params }: PageProps<"/lista/[id
   const item = (await buscarNaLista(usuario.id, Number((await params).id))) ?? notFound();
 
   return (
-    <div className="px-5 pt-10">
+    <div className="px-5 pt-8 sm:px-6 lg:px-8 lg:pt-10">
       <h1 className="mb-8 font-display text-4xl">Editar {item.nome}</h1>
       <FormularioExemplar
         acao={editar.bind(null, item.id)}

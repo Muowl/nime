@@ -51,3 +51,17 @@ CREATE TABLE IF NOT EXISTS amizade (
 -- Uma linha por par, não importa quem pediu: dois pedidos cruzados não viram duas amizades.
 CREATE UNIQUE INDEX IF NOT EXISTS idx_amizade_par ON amizade (min(de_id, para_id), max(de_id, para_id));
 CREATE INDEX IF NOT EXISTS idx_amizade_para ON amizade (para_id, aceita);
+
+-- Personagens favoritos exibidos no perfil (até 6 por pessoa).
+CREATE TABLE IF NOT EXISTS personagem_favorito (
+    id INTEGER PRIMARY KEY AUTOINCREMENT,
+    usuario_id INTEGER NOT NULL REFERENCES users(id) ON DELETE CASCADE,
+    anilist_id INTEGER NOT NULL,
+    nome TEXT NOT NULL,
+    obra TEXT, -- obra principal em que o personagem aparece
+    imagem TEXT, -- URL da imagem na AniList
+    ordem INTEGER NOT NULL DEFAULT 1,
+    UNIQUE (usuario_id, anilist_id)
+);
+
+CREATE INDEX IF NOT EXISTS idx_personagem_usuario ON personagem_favorito (usuario_id, ordem, id);

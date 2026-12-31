@@ -112,3 +112,14 @@ export async function desfazerAmizade(euId: number, outroId: number) {
     args: [euId, outroId],
   });
 }
+
+/** Lista enxuta de usuários para sugestões aproximadas na busca de pessoas. */
+export async function listarUsuariosParaSugestao() {
+  const { rows } = await db.execute("SELECT id, username, nome, imagem_perfil FROM users ORDER BY username LIMIT 200");
+  return rows.map((r) => ({
+    id: Number(r.id),
+    arroba: String(r.username),
+    nome: String(r.nome),
+    avatar: String(r.imagem_perfil),
+  }));
+}

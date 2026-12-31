@@ -6,12 +6,11 @@ import { usePathname } from "next/navigation";
 import { urlAvatar } from "@/lib/avatares";
 import { ContadorPedidos } from "./contador-pedidos";
 
-const LINKS: { href: string; nome: string; soEmTelaLarga?: boolean }[] = [
+const LINKS = [
   { href: "/", nome: "Início" },
   { href: "/lista", nome: "Lista" },
   { href: "/adicionar", nome: "Adicionar" },
-  // No celular não cabe um quarto item: lá o caminho é o botão do perfil.
-  { href: "/pessoas", nome: "Pessoas", soEmTelaLarga: true },
+  { href: "/pessoas", nome: "Pessoas" },
 ];
 
 const ESTILO_ABA =
@@ -20,18 +19,18 @@ const ESTILO_ABA =
 export function Navegacao({ pedidos }: { pedidos: number }) {
   const caminho = usePathname();
   return (
-    <nav aria-label="Principal" className="flex items-center sm:gap-2">
-      {LINKS.map(({ href, nome, soEmTelaLarga }) => {
+    <nav aria-label="Principal" className="flex items-center gap-0.5 sm:gap-2">
+      {LINKS.map(({ href, nome }) => {
         const atual = href === "/" ? caminho === "/" : caminho.startsWith(href);
         return (
           <Link
             key={href}
             href={href}
             aria-current={atual ? "page" : undefined}
-            className={`${ESTILO_ABA} px-1.5 min-[22rem]:px-2 sm:px-4 ${soEmTelaLarga ? "max-sm:hidden" : ""}`}
+            className={`${ESTILO_ABA} px-1.5 sm:px-4`}
           >
             {nome}
-            {href === "/pessoas" && <ContadorPedidos total={pedidos} className="ml-2" />}
+            {href === "/pessoas" && <ContadorPedidos total={pedidos} className="ml-1.5 sm:ml-2" />}
           </Link>
         );
       })}
@@ -39,7 +38,7 @@ export function Navegacao({ pedidos }: { pedidos: number }) {
   );
 }
 
-export function LinkPerfil({ nome, avatar, pedidos }: { nome: string; avatar: string; pedidos: number }) {
+export function LinkPerfil({ nome, avatar }: { nome: string; avatar: string }) {
   const caminho = usePathname();
   const atual = caminho.startsWith("/perfil");
 
@@ -47,18 +46,16 @@ export function LinkPerfil({ nome, avatar, pedidos }: { nome: string; avatar: st
     <Link
       href="/perfil"
       aria-current={atual ? "page" : undefined}
-      className={`${ESTILO_ABA} relative ml-auto gap-2.5 p-1 sm:pr-2 sm:pl-4`}
+      className={`${ESTILO_ABA} ml-auto gap-1.5 py-1 pr-1.5 pl-2 sm:gap-2.5 sm:pr-2 sm:pl-4`}
     >
-      <span className="hidden sm:inline">{nome.split(" ")[0]}</span>
+      <span className="max-w-20 truncate sm:max-w-none">{nome.split(" ")[0]}</span>
       <Image
         src={urlAvatar(avatar)}
         alt="Seu perfil"
         width={36}
         height={36}
-        className="size-9 rounded-full object-cover"
+        className="size-8 shrink-0 rounded-full object-cover sm:size-9"
       />
-      {/* No celular, "Pessoas" não está no menu: o aviso aparece aqui e no botão do perfil. */}
-      <ContadorPedidos total={pedidos} className="absolute -top-1 -right-1 sm:hidden" />
     </Link>
   );
 }

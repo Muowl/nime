@@ -11,7 +11,7 @@ export default async function PaginaLista() {
   const itens = await listar(usuario.id);
 
   return (
-    <div className="px-5 pt-10">
+    <div className="px-5 pt-8 sm:px-6 lg:px-8 lg:pt-10">
       <h1 className="font-display text-5xl">Sua lista</h1>
       {itens.length === 0 ? (
         <>

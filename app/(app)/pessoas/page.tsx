@@ -3,6 +3,7 @@ import Form from "next/form";
 import Link from "next/link";
 import { Suspense } from "react";
 import { BotaoBuscar } from "@/components/botao-buscar";
+import { CampoBusca } from "@/components/campo-busca";
 import { limparArroba, TAMANHO_MAXIMO_DO_ARROBA } from "@/lib/arroba";
 import { buscarPessoas, listarConexoes, MAXIMO_DE_PESSOAS, type Relacao } from "@/lib/pessoas";
 import { exigirUsuario } from "@/lib/sessao";
@@ -17,24 +18,25 @@ export default async function PaginaPessoas({ searchParams }: PageProps<"/pessoa
     typeof params.busca === "string" ? limparArroba(params.busca).slice(0, TAMANHO_MAXIMO_DO_ARROBA) : "";
 
   return (
-    <div className="px-5 pt-10">
+    <div className="px-5 pt-8 sm:px-6 lg:px-8 lg:pt-10">
       <h1 className="font-display text-5xl">Pessoas</h1>
 
       <Form action="/pessoas" className="mt-8 flex max-w-2xl gap-3">
-        <input
+        <CampoBusca
           // Sem a key, "Voltar aos seus amigos" deixaria o texto da busca no campo.
           key={trecho}
-          type="search"
           name="busca"
-          aria-label="@ da pessoa"
+          ariaLabel="@ da pessoa"
           placeholder="@ da pessoa"
           defaultValue={trecho && `@${trecho}`}
+          tipoRemoto="pessoas"
+          enviarAoEscolher
           autoCapitalize="none"
           autoCorrect="off"
           spellCheck={false}
           maxLength={TAMANHO_MAXIMO_DO_ARROBA + 1}
           required
-          className="campo"
+          className="flex-1"
         />
         <BotaoBuscar />
       </Form>
