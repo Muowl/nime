@@ -1,6 +1,6 @@
 import { NextResponse, type NextRequest } from "next/server";
 import { AniListIndisponivel, sugerirObras, sugerirPersonagens } from "@/lib/anilist";
-import { urlAvatar } from "@/lib/avatares";
+import { imagemDePersonagem, urlAvatar } from "@/lib/avatares";
 import { filtrarAproximado, type Sugestao } from "@/lib/busca-aproximada";
 import { listarUsuariosParaSugestao } from "@/lib/pessoas";
 import { usuarioAtual } from "@/lib/sessao";
@@ -40,7 +40,7 @@ export async function GET(req: NextRequest) {
         id: String(p.anilistId),
         titulo: p.nome,
         subtitulo: p.obra ?? undefined,
-        imagem: p.imagem,
+        imagem: imagemDePersonagem(p.imagem),
         valor: p.nome,
       }));
       return NextResponse.json({ sugestoes });

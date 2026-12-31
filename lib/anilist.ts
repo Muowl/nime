@@ -92,7 +92,7 @@ async function consultar<T>(query: string, variables: Record<string, unknown>): 
   return (await resposta.json()).data;
 }
 
-function tipoDe(m: Media): Tipo {
+function tipoDe(m: Pick<Media, "type" | "countryOfOrigin">): Tipo {
   if (m.type === "ANIME") return "Anime";
   if (m.countryOfOrigin === "KR") return "Manhwa";
   if (m.countryOfOrigin === "CN" || m.countryOfOrigin === "TW") return "Manhua";
@@ -256,6 +256,120 @@ export async function obterPersonagensDaObra(anilistId: number): Promise<Persona
       },
     ];
   });
+}
+
+export type ObraDoPersonagem = {
+  anilistId: number;
+  nome: string;
+  imagem: string | null;
+  tipo: Tipo;
+  ano: number | null;
+  papel: PapelPersonagem;
+};
+
+export type FichaPersonagem = {
+  anilistId: number;
+  nome: string;
+  nomeOriginal: string | null;
+  imagem: string | null;
+  /** Como a AniList escreve: "17", "14-19", "11-" ou um texto qualquer. */
+  idade: string | null;
+  aniversario: { dia: number; mes: number } | null;
+  vozes: string[];
+  /** Em inglês. Os spoilers vêm separados, para a tela esconder. */
+  descricao: { texto: string; spoiler: boolean }[];
+  obras: ObraDoPersonagem[];
+};
+
+type EdgeObra = {
+  characterRole: string | null;
+  voiceActors: { name: { full: string | null } | null }[] | null;
+  node: (Pick<Media, "id" | "type" | "countryOfOrigin" | "title" | "coverImage" | "startDate"> & {
+    format: string | null;
+    isAdult: boolean | null;
+  }) | null;
+};
+
+/** A descrição de personagem usa o markdown da AniList, com spoilers entre ~! e !~. */
+function trechosDaDescricao(descricao: string) {
+  const texto = textoPuro(descricao)
+    .replace(/\bimg\d*%?\([^)]*\)/g, "")
+    .replace(/\[([^\]]*)\]\((?:[^()]|\([^()]*\))*\)/g, "$1")
+    .replace(/(\*\*|__)(.+?)\1/g, "$2")
+    .replace(/(?<![\w*])\*([^*\n]+)\*(?![\w*])/g, "$1")
+    .replace(/(?<!\w)_([^_\n]+)_(?!\w)/g, "$1")
+    .trim();
+  // Com o grupo na expressão, split devolve os spoilers nas posições ímpares.
+  return texto
+    .split(/~!([\s\S]*?)!~/)
+    .map((trecho, i) => ({ texto: i % 2 ? trecho.trim() : trecho, spoiler: i % 2 === 1 }))
+    .filter((trecho) => trecho.texto !== "");
+}
+
+export async function obterFichaPersonagem(id: number): Promise<FichaPersonagem | null> {
+  const dados = await consultar<{
+    Character:
+      | (Omit<Character, "media"> & {
+          age: string | null;
+          dateOfBirth: { month: number | null; day: number | null } | null;
+          description: string | null;
+          media: { edges: EdgeObra[] } | null;
+        })
+      | null;
+  }>(
+    `query ($id: Int) {
+      Character(id: $id) {
+        id age
+        name { full native }
+        image { large }
+        dateOfBirth { month day }
+        description(asHtml: false)
+        media(sort: POPULARITY_DESC, perPage: 25) {
+          edges {
+            characterRole
+            voiceActors(language: JAPANESE) { name { full } }
+            node {
+              id type format isAdult countryOfOrigin
+              title { romaji english native }
+              coverImage { extraLarge }
+              startDate { year month day }
+            }
+          }
+        }
+      }
+    }`,
+    { id },
+  );
+  const c = dados?.Character;
+  if (!c) return null;
+
+  const edges = c.media?.edges ?? [];
+  const { month: mes, day: dia } = c.dateOfBirth ?? {};
+  return {
+    anilistId: c.id,
+    nome: c.name?.full ?? c.name?.native ?? "Sem nome",
+    nomeOriginal: c.name?.native ?? null,
+    imagem: c.image?.large ?? null,
+    idade: c.age?.trim() || null,
+    aniversario: mes && dia ? { dia, mes } : null,
+    vozes: [...new Set(edges.flatMap((e) => (e.voiceActors ?? []).flatMap((v) => v.name?.full ?? [])))].slice(0, 3),
+    descricao: trechosDaDescricao(c.description ?? ""),
+    // O mesmo recorte da busca: sem conteúdo adulto nem novels, que o app não abre. Figurante também fica de fora.
+    obras: edges.flatMap(({ node, characterRole }) => {
+      if (!node || node.isAdult || node.format === "NOVEL") return [];
+      if (characterRole !== "MAIN" && characterRole !== "SUPPORTING") return [];
+      return [
+        {
+          anilistId: node.id,
+          nome: node.title.english ?? node.title.romaji ?? node.title.native ?? "Sem título",
+          imagem: node.coverImage?.extraLarge ?? null,
+          tipo: tipoDe(node),
+          ano: node.startDate?.year ?? null,
+          papel: characterRole === "MAIN" ? "principal" : "secundario",
+        } as const,
+      ];
+    }),
+  };
 }
 
 type SugestaoMedia = {

@@ -5,7 +5,7 @@ import { Suspense } from "react";
 import { BotaoBuscar } from "@/components/botao-buscar";
 import { BotaoFavoritar } from "@/components/botao-favoritar";
 import { CampoBusca } from "@/components/campo-busca";
-import { Capa } from "@/components/capa";
+import { CapaPersonagem } from "@/components/capa-personagem";
 import { AniListIndisponivel, pesquisarPersonagens, type PersonagemAniList } from "@/lib/anilist";
 import { listarPersonagens, MAXIMO_DE_PERSONAGENS } from "@/lib/personagens";
 import { exigirUsuario } from "@/lib/sessao";
@@ -51,14 +51,16 @@ export default async function PaginaPersonagens({ searchParams }: PageProps<"/pe
           <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
             {favoritos.map((p) => (
               <li key={p.anilistId} className="flex flex-col">
-                <Capa
-                  nome={p.nome}
-                  imagem={p.imagem}
-                  sizes="(min-width: 768px) 160px, 30vw"
-                  className="w-full"
-                />
-                <span className="mt-2 line-clamp-2 text-sm font-semibold">{p.nome}</span>
-                {p.obra && <span className="mt-0.5 line-clamp-1 text-xs text-lilas">{p.obra}</span>}
+                <Link href={`/personagens/${p.anilistId}`} className="group block">
+                  <CapaPersonagem
+                    nome={p.nome}
+                    imagem={p.imagem}
+                    sizes="(min-width: 768px) 160px, 30vw"
+                    className="w-full"
+                  />
+                  <span className="mt-2 line-clamp-2 text-sm font-semibold group-hover:underline">{p.nome}</span>
+                  {p.obra && <span className="mt-0.5 line-clamp-1 text-xs text-lilas">{p.obra}</span>}
+                </Link>
                 <div className="mt-auto">
                   <BotaoFavoritar anilistId={p.anilistId} nome={p.nome} favorito cheio={cheio} />
                 </div>
@@ -123,21 +125,23 @@ async function Resultados({
         const favorito = favoritosIds.has(p.anilistId);
         return (
           <li key={p.anilistId} className="flex flex-col">
-            <div className="relative">
-              <Capa
-                nome={p.nome}
-                imagem={p.imagem}
-                sizes="(min-width: 1024px) 165px, (min-width: 640px) 30vw, 45vw"
-                className="w-full"
-              />
-              {favorito && (
-                <span className="absolute top-2 left-2 rounded-sm bg-verde px-2 py-0.5 text-xs font-bold text-roxo">
-                  Favorito
-                </span>
-              )}
-            </div>
-            <span className="mt-2.5 line-clamp-2 font-semibold">{p.nome}</span>
-            {p.obra && <span className="mt-0.5 line-clamp-1 text-sm text-lilas">{p.obra}</span>}
+            <Link href={`/personagens/${p.anilistId}`} className="group block">
+              <span className="relative block">
+                <CapaPersonagem
+                  nome={p.nome}
+                  imagem={p.imagem}
+                  sizes="(min-width: 1024px) 165px, (min-width: 640px) 30vw, 45vw"
+                  className="w-full"
+                />
+                {favorito && (
+                  <span className="absolute top-2 left-2 rounded-sm bg-verde px-2 py-0.5 text-xs font-bold text-roxo">
+                    Favorito
+                  </span>
+                )}
+              </span>
+              <span className="mt-2.5 line-clamp-2 font-semibold group-hover:underline">{p.nome}</span>
+              {p.obra && <span className="mt-0.5 line-clamp-1 text-sm text-lilas">{p.obra}</span>}
+            </Link>
             <div className="mt-auto">
               <BotaoFavoritar anilistId={p.anilistId} nome={p.nome} favorito={favorito} cheio={cheio} />
             </div>

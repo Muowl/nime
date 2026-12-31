@@ -24,10 +24,20 @@ export const AVATARES: readonly Avatar[] = [
   { arquivo: "mickeymouse1.png", nome: "Mickey" },
 ];
 
-/** As fotos que os favoritos oferecem, sem quem só tem a imagem genérica da AniList. */
+/** A imagem do personagem, ou nulo se a AniList só tiver a genérica, com "No image" escrito. */
+export const imagemPropria = (imagem: string | null) => (imagem?.endsWith("/default.jpg") ? null : imagem);
+
+/**
+ * Provisório: quem não tem imagem própria aparece com uma foto do Hikaru Nakamura.
+ * É só na tela; o banco guarda o que veio da AniList. Para desfazer, troque o texto por null.
+ */
+export const imagemDePersonagem = (imagem: string | null) => imagemPropria(imagem) || "/personagem-sem-imagem.jpg";
+
+/** As fotos que os favoritos oferecem, sem quem não tem imagem própria. */
 export const avataresDosFavoritos = (favoritos: { nome: string; imagem: string | null }[]): Avatar[] =>
-  favoritos.flatMap(({ nome, imagem }) =>
-    imagem && !imagem.endsWith("/default.jpg") ? [{ arquivo: imagem, nome }] : [],
-  );
+  favoritos.flatMap(({ nome, imagem }) => {
+    const arquivo = imagemPropria(imagem);
+    return arquivo ? [{ arquivo, nome }] : [];
+  });
 
 export const urlAvatar = (arquivo: string) => (arquivo.startsWith("https://") ? arquivo : `/avatares/${arquivo}`);

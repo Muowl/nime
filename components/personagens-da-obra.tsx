@@ -1,5 +1,6 @@
+import Link from "next/link";
 import { BotaoFavoritar } from "@/components/botao-favoritar";
-import { Capa } from "@/components/capa";
+import { CapaPersonagem } from "@/components/capa-personagem";
 import { AniListIndisponivel, obterPersonagensDaObra, type PersonagemDaObra } from "@/lib/anilist";
 import { listarPersonagens, MAXIMO_DE_PERSONAGENS } from "@/lib/personagens";
 
@@ -29,13 +30,17 @@ export async function PersonagensDaObra({ anilistId, usuarioId }: { anilistId: n
             key={p.anilistId}
             className="flex items-center gap-3 rounded-md border border-roxo-claro/25 bg-roxo-medio/60 p-2.5"
           >
-            <Capa nome={p.nome} imagem={p.imagem} sizes="56px" className="w-14" />
-            <div className="min-w-0 flex-1">
-              <p className="line-clamp-2 leading-snug font-semibold">{p.nome}</p>
-              <p className={`mt-0.5 text-xs ${p.papel === "principal" ? "font-semibold text-verde" : "text-lilas"}`}>
-                {p.papel === "principal" ? "Protagonista" : "Secundário"}
-              </p>
-            </div>
+            <Link href={`/personagens/${p.anilistId}`} className="group flex min-w-0 flex-1 items-center gap-3">
+              <CapaPersonagem nome={p.nome} imagem={p.imagem} sizes="56px" className="w-14" />
+              <span className="min-w-0">
+                <span className="line-clamp-2 leading-snug font-semibold group-hover:underline">{p.nome}</span>
+                <span
+                  className={`mt-0.5 block text-xs ${p.papel === "principal" ? "font-semibold text-verde" : "text-lilas"}`}
+                >
+                  {p.papel === "principal" ? "Protagonista" : "Secundário"}
+                </span>
+              </span>
+            </Link>
             <BotaoFavoritar
               anilistId={p.anilistId}
               nome={p.nome}

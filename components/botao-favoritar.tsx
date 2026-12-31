@@ -10,12 +10,15 @@ export function BotaoFavoritar({
   favorito,
   cheio,
   compacto = false,
+  porExtenso = false,
 }: {
   anilistId: number;
   nome: string;
   favorito: boolean;
   cheio: boolean;
   compacto?: boolean;
+  /** Fora da lista de favoritos, "Adicionar" sozinho não diz a quê. */
+  porExtenso?: boolean;
 }) {
   const [pendente, iniciar] = useTransition();
   const avisar = useAvisar();
@@ -71,7 +74,7 @@ export function BotaoFavoritar({
         onClick={alternar}
         className="botao botao-contorno mt-2.5 min-h-9 w-full px-3 py-1 text-sm"
       >
-        {pendente ? "Removendo…" : "Remover"}
+        {pendente ? "Removendo…" : porExtenso ? "Remover dos favoritos" : "Remover"}
       </button>
     );
   }
@@ -83,7 +86,15 @@ export function BotaoFavoritar({
       onClick={alternar}
       className="botao botao-rosa mt-2.5 min-h-9 w-full px-3 py-1 text-sm"
     >
-      {pendente ? "Adicionando…" : cheio ? "Limite atingido" : "Adicionar"}
+      {pendente
+        ? "Adicionando…"
+        : cheio
+          ? porExtenso
+            ? "Limite de favoritos atingido"
+            : "Limite atingido"
+          : porExtenso
+            ? "Adicionar aos favoritos"
+            : "Adicionar"}
     </button>
   );
 }

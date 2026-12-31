@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import { notFound, redirect } from "next/navigation";
 import { cache } from "react";
 import { AcoesAmizade } from "@/components/acoes-amizade";
 import { Capa } from "@/components/capa";
+import { CapaPersonagem } from "@/components/capa-personagem";
 import { EstatisticasPerfil } from "@/components/estatisticas-perfil";
 import { ListaFiltravel } from "@/components/lista-filtravel";
 import { limparArroba } from "@/lib/arroba";
@@ -92,9 +94,16 @@ async function ListaDoAmigo({ euId, amigoId, nome }: { euId: number; amigoId: nu
           <ul className="mt-3 grid grid-cols-3 gap-3 sm:grid-cols-6 sm:gap-4">
             {personagens.map((p) => (
               <li key={p.anilistId}>
-                <Capa nome={p.nome} imagem={p.imagem} sizes="(min-width: 640px) 150px, 30vw" className="w-full" />
-                <span className="mt-2 line-clamp-2 text-sm font-semibold">{p.nome}</span>
-                {p.obra && <span className="mt-0.5 line-clamp-1 text-xs text-lilas">{p.obra}</span>}
+                <Link href={`/personagens/${p.anilistId}`} className="group block">
+                  <CapaPersonagem
+                    nome={p.nome}
+                    imagem={p.imagem}
+                    sizes="(min-width: 640px) 150px, 30vw"
+                    className="w-full"
+                  />
+                  <span className="mt-2 line-clamp-2 text-sm font-semibold group-hover:underline">{p.nome}</span>
+                  {p.obra && <span className="mt-0.5 line-clamp-1 text-xs text-lilas">{p.obra}</span>}
+                </Link>
               </li>
             ))}
           </ul>

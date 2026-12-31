@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { BotaoFavoritar } from "@/components/botao-favoritar";
 import { Capa } from "@/components/capa";
+import { CapaPersonagem } from "@/components/capa-personagem";
 import {
   AniListIndisponivel,
   pesquisar,
@@ -162,21 +163,23 @@ async function ResultadosPersonagens({ usuarioId, termo }: { usuarioId: number; 
           const favorito = favoritosIds.has(p.anilistId);
           return (
             <li key={p.anilistId} className="flex flex-col">
-              <div className="relative">
-                <Capa
-                  nome={p.nome}
-                  imagem={p.imagem}
-                  sizes="(min-width: 1024px) 165px, (min-width: 640px) 30vw, 45vw"
-                  className="w-full"
-                />
-                {favorito && (
-                  <span className="absolute top-2 left-2 rounded-sm bg-verde px-2 py-0.5 text-xs font-bold text-roxo">
-                    Favorito
-                  </span>
-                )}
-              </div>
-              <span className="mt-2.5 line-clamp-2 font-semibold">{p.nome}</span>
-              {p.obra && <span className="mt-0.5 line-clamp-1 text-sm text-lilas">{p.obra}</span>}
+              <Link href={`/personagens/${p.anilistId}`} className="group block">
+                <span className="relative block">
+                  <CapaPersonagem
+                    nome={p.nome}
+                    imagem={p.imagem}
+                    sizes="(min-width: 1024px) 165px, (min-width: 640px) 30vw, 45vw"
+                    className="w-full"
+                  />
+                  {favorito && (
+                    <span className="absolute top-2 left-2 rounded-sm bg-verde px-2 py-0.5 text-xs font-bold text-roxo">
+                      Favorito
+                    </span>
+                  )}
+                </span>
+                <span className="mt-2.5 line-clamp-2 font-semibold group-hover:underline">{p.nome}</span>
+                {p.obra && <span className="mt-0.5 line-clamp-1 text-sm text-lilas">{p.obra}</span>}
+              </Link>
               <div className="mt-auto">
                 <BotaoFavoritar anilistId={p.anilistId} nome={p.nome} favorito={favorito} cheio={cheio} />
               </div>
