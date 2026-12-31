@@ -28,18 +28,18 @@ export default async function PaginaInicio() {
         {outros.length > 0 && (
           <section>
             <h2 className="text-2xl font-bold">Também em andamento</h2>
-            <ul className="mt-3 divide-y-2 divide-roxo-medio">
+            <ul className="mt-3 divide-y-2 divide-superficie">
               {outros.map((item) => (
                 <li key={item.id}>
                   <Link href={`/lista/${item.id}`} className="group flex items-center gap-4 py-4">
                     <Capa nome={item.nome} imagem={item.imagem} sizes="56px" className="w-14" />
                     <span className="min-w-0 flex-1">
                       <span className="block font-semibold group-hover:underline">{item.nome}</span>
-                      <span className="text-lilas">{textoProgresso(item)}</span>
+                      <span className="text-suave">{textoProgresso(item)}</span>
                       <Trilha assistido={item.assistido} total={item.total} className="mt-2 max-w-sm" />
                     </span>
                     <span className="text-right">
-                      <span className="block text-sm text-lilas">{vocabulario(item.tipo).unidade}</span>
+                      <span className="block text-sm text-suave">{vocabulario(item.tipo).unidade}</span>
                       <span className="block font-display text-2xl">{item.assistido + 1}</span>
                     </span>
                   </Link>

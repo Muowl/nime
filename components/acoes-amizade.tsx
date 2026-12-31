@@ -6,9 +6,9 @@ import { BotaoAcao } from "./botao-acao";
 export function AcoesAmizade({ pessoa: { id, nome, relacao } }: { pessoa: Pessoa }) {
   switch (relacao) {
     case "voce":
-      return <span className="text-sm font-semibold text-verde">Você</span>;
+      return <span className="text-sm font-semibold text-link">Você</span>;
     case "amigos":
-      return <span className="text-sm font-semibold text-verde">Amigos</span>;
+      return <span className="text-sm font-semibold text-link">Amigos</span>;
     case "nenhuma":
       return (
         <form action={pedir.bind(null, id)}>

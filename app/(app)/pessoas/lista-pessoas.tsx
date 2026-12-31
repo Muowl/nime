@@ -6,7 +6,7 @@ import type { Pessoa } from "@/lib/pessoas";
 
 export function ListaPessoas({ pessoas }: { pessoas: Pessoa[] }) {
   return (
-    <ul className="max-w-2xl divide-y-2 divide-roxo-medio">
+    <ul className="max-w-2xl divide-y-2 divide-superficie">
       {pessoas.map((pessoa) => (
         // No celular, quando os botões não cabem ao lado do nome, descem para a linha de baixo.
         <li key={pessoa.id} className="flex flex-wrap items-center justify-end gap-x-4 gap-y-3 py-3">
@@ -20,7 +20,7 @@ export function ListaPessoas({ pessoas }: { pessoas: Pessoa[] }) {
             />
             <span className="min-w-0">
               <span className="block font-semibold underline-offset-4 group-hover:underline">{pessoa.nome}</span>
-              <span className="block text-lilas">@{pessoa.arroba}</span>
+              <span className="block text-suave">@{pessoa.arroba}</span>
             </span>
           </Link>
           <AcoesAmizade pessoa={pessoa} />

@@ -48,7 +48,7 @@ export function SeletorAvatar({ avatar, favoritos }: { avatar: string; favoritos
           width={208}
           height={208}
           preload
-          className="size-full rounded-full object-cover object-rosto ring-4 ring-transparent transition-colors group-hover:ring-roxo-claro"
+          className="size-full rounded-full object-cover object-rosto ring-4 ring-transparent transition-colors group-hover:ring-borda"
         />
         <span
           aria-hidden
@@ -65,7 +65,7 @@ export function SeletorAvatar({ avatar, favoritos }: { avatar: string; favoritos
         </span>
         <span
           aria-hidden
-          className="absolute right-2 bottom-2 flex size-10 items-center justify-center rounded-full border-2 border-roxo-claro bg-roxo-medio text-claro transition-colors group-hover:border-verde group-hover:bg-roxo group-hover:text-verde"
+          className="absolute right-2 bottom-2 flex size-10 items-center justify-center rounded-full border-2 border-borda bg-elevado text-texto transition-colors group-hover:border-progresso group-hover:bg-rebaixo group-hover:text-link"
         >
           <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" className="size-5">
             <path
@@ -83,7 +83,7 @@ export function SeletorAvatar({ avatar, favoritos }: { avatar: string; favoritos
         onClick={(e) => {
           if (e.target === dialogo.current) dialogo.current?.close();
         }}
-        className="m-auto w-[min(30rem,calc(100vw-2.5rem))] rounded-md border-2 border-roxo-claro bg-roxo-medio p-0 text-left text-claro backdrop:bg-roxo/80"
+        className="m-auto w-[min(30rem,calc(100vw-2.5rem))] rounded-md border-2 border-borda bg-elevado p-0 text-left text-texto backdrop:bg-roxo/80"
       >
         <div className="p-6">
           <div className="flex items-center justify-between gap-4">
@@ -94,23 +94,23 @@ export function SeletorAvatar({ avatar, favoritos }: { avatar: string; favoritos
               type="button"
               onClick={() => dialogo.current?.close()}
               aria-label="Fechar"
-              className="flex size-10 items-center justify-center rounded-md text-lilas transition-colors hover:bg-roxo hover:text-claro"
+              className="flex size-10 items-center justify-center rounded-md text-suave transition-colors hover:bg-rebaixo hover:text-texto"
             >
               <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.2" aria-hidden className="size-5">
                 <path strokeLinecap="round" strokeLinejoin="round" d="M6 6l12 12M18 6 6 18" />
               </svg>
             </button>
           </div>
-          <p className="mt-1 text-sm text-lilas">Escolha uma imagem para o seu perfil.</p>
+          <p className="mt-1 text-sm text-suave">Escolha uma imagem para o seu perfil.</p>
 
           <h3 className="mt-5 mb-2 font-semibold">Seus personagens favoritos</h3>
           {favoritos.length > 0 ? (
             <OpcoesDeFoto avatares={favoritos} selecionado={selecionado} aoEscolher={setSelecionado} />
           ) : (
-            <p className="text-sm text-lilas">
+            <p className="text-sm text-suave">
               <Link
                 href="/perfil/personagens"
-                className="font-semibold text-verde underline-offset-4 hover:underline"
+                className="font-semibold text-link underline-offset-4 hover:underline"
               >
                 Escolha personagens favoritos
               </Link>{" "}
@@ -157,7 +157,7 @@ function OpcoesDeFoto({
             aria-pressed={ativo}
             onClick={() => aoEscolher(arquivo)}
             className={`rounded-full border-4 transition-colors ${
-              ativo ? "border-verde" : "border-transparent hover:border-roxo-claro"
+              ativo ? "border-progresso" : "border-transparent hover:border-borda"
             }`}
           >
             <Image

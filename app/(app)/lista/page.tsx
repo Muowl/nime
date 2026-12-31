@@ -15,7 +15,7 @@ export default async function PaginaLista() {
       <h1 className="font-display text-5xl">Sua lista</h1>
       {itens.length === 0 ? (
         <>
-          <p className="mt-4 text-lg text-lilas">Nada por aqui ainda. Busque um título e marque onde você parou.</p>
+          <p className="mt-4 text-lg text-suave">Nada por aqui ainda. Busque um título e marque onde você parou.</p>
           <Link href="/adicionar" className="botao botao-rosa mt-8">
             Adicionar um título
           </Link>

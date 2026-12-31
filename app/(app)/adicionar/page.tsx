@@ -34,7 +34,7 @@ export default async function PaginaAdicionar({ searchParams }: PageProps<"/adic
       <FormularioBuscaAdicionar termoInicial={termo} midiaInicial={midia} />
 
       {termo && (
-        <Suspense key={`${midia}:${termo}`} fallback={<p className="mt-10 text-lilas">Buscando “{termo}”…</p>}>
+        <Suspense key={`${midia}:${termo}`} fallback={<p className="mt-10 text-suave">Buscando “{termo}”…</p>}>
           {midia === "personagem" ? (
             <ResultadosPersonagens usuarioId={usuario.id} termo={termo} />
           ) : (
@@ -44,11 +44,11 @@ export default async function PaginaAdicionar({ searchParams }: PageProps<"/adic
       )}
 
       {midia !== "personagem" && (
-        <p className="mt-10 text-lilas">
+        <p className="mt-10 text-suave">
           Não encontrou, ou é algo fora do catálogo?{" "}
           <Link
             href="/adicionar/manual"
-            className="font-semibold text-verde underline underline-offset-4 hover:text-claro"
+            className="font-semibold text-link underline underline-offset-4 hover:text-texto"
           >
             Cadastre você mesmo
           </Link>
@@ -112,12 +112,12 @@ async function Resultados({ usuarioId, termo, midia }: { usuarioId: number; term
                 )}
               </div>
               <span className="mt-3 line-clamp-2 font-semibold group-hover:underline">{obra.nome}</span>
-              <span className="mt-0.5 block text-sm text-lilas">
+              <span className="mt-0.5 block text-sm text-suave">
                 {obra.tipo}
                 {obra.lancamento && ` de ${obra.lancamento.slice(0, 4)}`}
                 {obra.total && `, ${obra.total} ${obra.total === 1 ? unidade : unidades}`}
               </span>
-              {itemId && <span className="mt-0.5 block text-sm font-semibold text-verde">Já está na lista</span>}
+              {itemId && <span className="mt-0.5 block text-sm font-semibold text-link">Já está na lista</span>}
             </Link>
           </li>
         );
@@ -148,13 +148,13 @@ async function ResultadosPersonagens({ usuarioId, termo }: { usuarioId: number; 
 
   return (
     <>
-      <p className="mt-8 text-sm text-lilas">
+      <p className="mt-8 text-sm text-suave">
         Personagens favoritos no perfil:{" "}
-        <strong className="text-claro tabular-nums">
+        <strong className="text-texto tabular-nums">
           {favoritos.length} de {MAXIMO_DE_PERSONAGENS}
         </strong>
         .{" "}
-        <Link href="/perfil/personagens" className="font-semibold text-verde underline-offset-4 hover:underline">
+        <Link href="/perfil/personagens" className="font-semibold text-link underline-offset-4 hover:underline">
           Gerenciar favoritos
         </Link>
       </p>
@@ -178,7 +178,7 @@ async function ResultadosPersonagens({ usuarioId, termo }: { usuarioId: number; 
                   )}
                 </span>
                 <span className="mt-2.5 line-clamp-2 font-semibold group-hover:underline">{p.nome}</span>
-                {p.obra && <span className="mt-0.5 line-clamp-1 text-sm text-lilas">{p.obra}</span>}
+                {p.obra && <span className="mt-0.5 line-clamp-1 text-sm text-suave">{p.obra}</span>}
               </Link>
               <div className="mt-auto">
                 <BotaoFavoritar anilistId={p.anilistId} nome={p.nome} favorito={favorito} cheio={cheio} />

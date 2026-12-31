@@ -188,12 +188,12 @@ export function CampoBusca({
         <div
           id={listaId}
           role="listbox"
-          className="absolute top-full right-0 left-0 z-30 mt-1.5 overflow-hidden rounded-md border-2 border-roxo-claro bg-roxo-medio shadow-lg"
+          className="absolute top-full right-0 left-0 z-30 mt-1.5 overflow-hidden rounded-md border-2 border-borda bg-elevado shadow-lg"
         >
           {sugestoes.length === 0 && carregando ? (
-            <p className="px-3 py-2.5 text-sm text-lilas">Buscando sugestões…</p>
+            <p className="px-3 py-2.5 text-sm text-suave">Buscando sugestões…</p>
           ) : (
-            <ul className="divide-y divide-roxo-claro/15 py-1">
+            <ul className="divide-y divide-borda/15 py-1">
               {sugestoes.map((s, indice) => {
                 const selecionado = indice === ativo;
                 return (
@@ -208,7 +208,7 @@ export function CampoBusca({
                       escolher(s);
                     }}
                     className={`flex cursor-pointer items-center gap-3 px-3 py-2 ${
-                      selecionado ? "bg-roxo text-claro" : "text-claro hover:bg-roxo"
+                      selecionado ? "bg-rebaixo text-texto" : "text-texto hover:bg-rebaixo"
                     }`}
                   >
                     {s.imagem ? (
@@ -226,7 +226,7 @@ export function CampoBusca({
                     ) : (
                       <span
                         aria-hidden
-                        className={`flex shrink-0 items-center justify-center bg-roxo font-display text-sm text-roxo-claro ${
+                        className={`flex shrink-0 items-center justify-center bg-rebaixo font-display text-sm text-borda ${
                           s.redonda ? "size-9 rounded-full" : "h-11 w-8 rounded-xs"
                         }`}
                       >
@@ -236,7 +236,7 @@ export function CampoBusca({
 
                     <span className="min-w-0 flex-1">
                       <span className="block truncate font-semibold">{s.titulo}</span>
-                      {s.subtitulo && <span className="block truncate text-xs text-lilas">{s.subtitulo}</span>}
+                      {s.subtitulo && <span className="block truncate text-xs text-suave">{s.subtitulo}</span>}
                     </span>
 
                     <svg
@@ -245,7 +245,7 @@ export function CampoBusca({
                       stroke="currentColor"
                       strokeWidth="2"
                       aria-hidden
-                      className={`size-4 shrink-0 ${selecionado ? "text-verde" : "text-lilas/70"}`}
+                      className={`size-4 shrink-0 ${selecionado ? "text-link" : "text-suave/70"}`}
                     >
                       <path strokeLinecap="round" strokeLinejoin="round" d="M6 14 14 6m0 0H8m6 0v6" />
                     </svg>

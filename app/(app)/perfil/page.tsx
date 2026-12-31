@@ -11,7 +11,9 @@ import { listar } from "@/lib/lista";
 import { listarPersonagens, MAXIMO_DE_PERSONAGENS } from "@/lib/personagens";
 import { listarConexoes } from "@/lib/pessoas";
 import { exigirUsuario } from "@/lib/sessao";
+import { temaAtual } from "@/lib/tema-atual";
 import { SeletorAvatar } from "./seletor-avatar";
+import { SeletorTema } from "./seletor-tema";
 
 export const metadata: Metadata = { title: "Perfil" };
 
@@ -29,12 +31,12 @@ export default async function PaginaPerfil() {
     <div className="px-5 pt-8 sm:px-6 lg:px-8 lg:pt-10">
       <div className="grid grid-cols-1 items-start gap-8 lg:grid-cols-[16.5rem_minmax(0,1fr)] lg:gap-10">
         {/* Coluna lateral esquerda (estilo MyAnimeList): avatar, identidade e amigos */}
-        <aside className="space-y-6 rounded-md border border-roxo-claro/25 bg-roxo-medio/50 p-5">
+        <aside className="space-y-6 rounded-md border border-borda/25 bg-elevado/50 p-5">
           <div className="flex flex-col items-center text-center">
             <SeletorAvatar avatar={usuario.avatar} favoritos={avataresDosFavoritos(personagens)} />
             <h1 className="mt-4 font-display text-3xl leading-tight">{usuario.nome}</h1>
-            <p className="mt-1 text-base text-lilas">@{usuario.username}</p>
-            <p className="mt-2 break-all text-sm text-lilas/85">{usuario.email}</p>
+            <p className="mt-1 text-base text-suave">@{usuario.username}</p>
+            <p className="mt-2 break-all text-sm text-suave/85">{usuario.email}</p>
           </div>
 
           <div className="flex items-center justify-center gap-2">
@@ -42,18 +44,18 @@ export default async function PaginaPerfil() {
               Editar perfil
             </Link>
             <form action={sair}>
-              <button className="botao px-4 text-lilas hover:bg-roxo hover:text-claro">Sair</button>
+              <button className="botao px-4 text-suave hover:bg-rebaixo hover:text-texto">Sair</button>
             </form>
           </div>
 
-          <section aria-labelledby="titulo-amigos" className="border-t border-roxo-claro/20 pt-4">
+          <section aria-labelledby="titulo-amigos" className="border-t border-borda/20 pt-4">
             <div className="flex items-center justify-between gap-2">
               <h2 id="titulo-amigos" className="font-bold">
-                Amigos <span className="font-normal text-lilas tabular-nums">({amigos.length})</span>
+                Amigos <span className="font-normal text-suave tabular-nums">({amigos.length})</span>
               </h2>
               <Link
                 href="/pessoas"
-                className="inline-flex min-h-10 items-center text-sm font-semibold text-verde underline-offset-4 hover:underline"
+                className="inline-flex min-h-10 items-center text-sm font-semibold text-link underline-offset-4 hover:underline"
               >
                 Ver todos
               </Link>
@@ -72,21 +74,28 @@ export default async function PaginaPerfil() {
                         alt={amigo.nome}
                         width={64}
                         height={64}
-                        className="size-18 rounded-full border-2 border-transparent object-cover object-rosto transition-colors group-hover:border-verde lg:size-16"
+                        className="size-18 rounded-full border-2 border-transparent object-cover object-rosto transition-colors group-hover:border-progresso lg:size-16"
                       />
                     </Link>
                   </li>
                 ))}
               </ul>
             ) : (
-              <p className="mt-2 text-sm text-lilas">
+              <p className="mt-2 text-sm text-suave">
                 Nenhum amigo ainda. Busque pelo @ em{" "}
-                <Link href="/pessoas" className="font-semibold text-verde underline-offset-4 hover:underline">
+                <Link href="/pessoas" className="font-semibold text-link underline-offset-4 hover:underline">
                   Pessoas
                 </Link>
                 .
               </p>
             )}
+          </section>
+
+          <section aria-labelledby="titulo-tema" className="border-t border-borda/20 pt-4">
+            <h2 id="titulo-tema" className="font-bold">
+              Tema
+            </h2>
+            <SeletorTema inicial={await temaAtual()} />
           </section>
         </aside>
 
@@ -95,18 +104,18 @@ export default async function PaginaPerfil() {
           {usuario.bio && (
             <section
               aria-label="Bio"
-              className="rounded-md border border-roxo-claro/25 bg-roxo-medio/60 p-5"
+              className="rounded-md border border-borda/25 bg-elevado/60 p-5"
             >
-              <h2 className="text-sm font-bold tracking-wide text-lilas uppercase">Sobre</h2>
+              <h2 className="text-sm font-bold tracking-wide text-suave uppercase">Sobre</h2>
               <p className="mt-2 max-w-prose text-base leading-relaxed whitespace-pre-line">{usuario.bio}</p>
             </section>
           )}
 
           <section
             aria-labelledby="titulo-destaques"
-            className="rounded-md border border-roxo-claro/25 bg-roxo-medio/60 p-5"
+            className="rounded-md border border-borda/25 bg-elevado/60 p-5"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-roxo-claro/25 pb-2">
+            <div className="flex items-center justify-between gap-4 border-b border-borda/25 pb-2">
               <h2 id="titulo-destaques" className="text-2xl font-bold">
                 Em destaque
               </h2>
@@ -114,7 +123,7 @@ export default async function PaginaPerfil() {
                 <Link
                   href="/perfil/destaques"
                   aria-label="Trocar animes em destaque"
-                  className="inline-flex min-h-10 items-center text-sm font-semibold text-verde underline-offset-4 hover:underline"
+                  className="inline-flex min-h-10 items-center text-sm font-semibold text-link underline-offset-4 hover:underline"
                 >
                   Trocar
                 </Link>
@@ -140,7 +149,7 @@ export default async function PaginaPerfil() {
               </ul>
             ) : (
               <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-lilas">Mostre aqui até {MAXIMO_DE_DESTAQUES} animes da sua lista.</p>
+                <p className="text-suave">Mostre aqui até {MAXIMO_DE_DESTAQUES} animes da sua lista.</p>
                 <Link href="/perfil/destaques" className="botao botao-contorno">
                   Escolher animes
                 </Link>
@@ -150,9 +159,9 @@ export default async function PaginaPerfil() {
 
           <section
             aria-labelledby="titulo-personagens"
-            className="rounded-md border border-roxo-claro/25 bg-roxo-medio/60 p-5"
+            className="rounded-md border border-borda/25 bg-elevado/60 p-5"
           >
-            <div className="flex items-center justify-between gap-4 border-b border-roxo-claro/25 pb-2">
+            <div className="flex items-center justify-between gap-4 border-b border-borda/25 pb-2">
               <h2 id="titulo-personagens" className="text-2xl font-bold">
                 Personagens favoritos
               </h2>
@@ -160,7 +169,7 @@ export default async function PaginaPerfil() {
                 <Link
                   href="/perfil/personagens"
                   aria-label="Trocar personagens favoritos"
-                  className="inline-flex min-h-10 items-center text-sm font-semibold text-verde underline-offset-4 hover:underline"
+                  className="inline-flex min-h-10 items-center text-sm font-semibold text-link underline-offset-4 hover:underline"
                 >
                   Trocar
                 </Link>
@@ -178,14 +187,14 @@ export default async function PaginaPerfil() {
                         className="w-full"
                       />
                       <span className="mt-2 line-clamp-2 text-sm font-semibold group-hover:underline">{p.nome}</span>
-                      {p.obra && <span className="mt-0.5 line-clamp-1 text-xs text-lilas">{p.obra}</span>}
+                      {p.obra && <span className="mt-0.5 line-clamp-1 text-xs text-suave">{p.obra}</span>}
                     </Link>
                   </li>
                 ))}
               </ul>
             ) : (
               <div className="mt-4 flex flex-wrap items-center justify-between gap-4">
-                <p className="text-lilas">Mostre aqui até {MAXIMO_DE_PERSONAGENS} personagens favoritos.</p>
+                <p className="text-suave">Mostre aqui até {MAXIMO_DE_PERSONAGENS} personagens favoritos.</p>
                 <Link href="/perfil/personagens" className="botao botao-contorno">
                   Escolher personagens
                 </Link>

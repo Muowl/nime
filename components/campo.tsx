@@ -14,7 +14,7 @@ export function Campo({
         <span className="mb-1.5 block font-semibold">{rotulo}</span>
         {children ?? <input className="campo" {...input} />}
       </label>
-      {dica && <p className="mt-1.5 text-sm text-lilas">{dica}</p>}
+      {dica && <p className="mt-1.5 text-sm text-suave">{dica}</p>}
     </div>
   );
 }

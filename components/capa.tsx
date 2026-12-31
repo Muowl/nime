@@ -18,7 +18,7 @@ export function Capa({
   faixa?: string;
 }) {
   return (
-    <div className={`relative aspect-[2/3] shrink-0 overflow-hidden rounded-sm bg-roxo-medio ${className}`}>
+    <div className={`relative aspect-[2/3] shrink-0 overflow-hidden rounded-sm bg-superficie after:absolute after:inset-0 after:rounded-sm after:inset-ring after:inset-ring-contorno ${className}`}>
       {imagem ? (
         <>
           <Image src={imagem} alt="" fill sizes={sizes} preload={prioridade} className="object-cover" />
@@ -30,7 +30,7 @@ export function Capa({
         </>
       ) : (
         <svg viewBox="0 0 40 60" aria-hidden className="size-full">
-          <text x="20" y="38" textAnchor="middle" className="fill-roxo-claro font-display text-[24px]">
+          <text x="20" y="38" textAnchor="middle" className="fill-borda font-display text-[24px]">
             {[...nome][0]?.toUpperCase()}
           </text>
         </svg>

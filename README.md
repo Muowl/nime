@@ -47,15 +47,35 @@ O `DB/database.db` é versionado, para todo mundo desenvolver com os mesmos dado
 
 ## Referência de cores
 
-Definidas como variáveis em `app/globals.css`.
+Definidas como variáveis em `app/globals.css`, em dois grupos.
+
+As cores da paleta são iguais nos dois temas. Use-as no que não depende do fundo da página: a faixa de destaque, os selos, o que fica sobre uma imagem.
 
 | Cor | Hex | Uso |
 | --- | --- | --- |
-| Roxo | `#331155` | Fundo |
-| Roxo claro | `#a777d6` | Faixa de destaque, página atual, bordas |
-| Verde | `#9CD74C` | Progresso, links |
-| Azul claro | `#87CEEB` | Obras concluídas, foco do teclado |
-| Rosa | `#BF40BF` | Botões, em um tom um pouco mais escuro (`#BC3EBC`) para o texto branco ficar legível |
+| Roxo | `#331155` | Texto sobre a faixa e os selos |
+| Roxo claro | `#a777d6` | Faixa de destaque, página atual |
+| Verde | `#9CD74C` | Selos, opções marcadas |
+| Rosa | `#BF40BF` | Obras na fila e botões, estes em um tom um pouco mais escuro (`#BC3EBC`) para o texto branco ficar legível |
+
+Os papéis mudam com o tema. Use-os em todo o resto.
+
+| Papel | Claro | Escuro | Uso |
+| --- | --- | --- | --- |
+| `fundo` | `#FFFFFF` | `#331155` | Página |
+| `elevado` | `#FFFFFF` | `#45216D` | Painéis, campos e menus |
+| `superficie` | `#EBDCF9` | `#45216D` | Item sob o cursor, linhas divisórias, lugar de uma capa |
+| `rebaixo` | `#E4D1F6` | `#331155` | Trilho das barras, item sob o cursor em um painel ou menu |
+| `borda` | `#7A3FB5` | `#A777D6` | Bordas |
+| `texto` | `#331155` | `#F5EEFC` | Texto |
+| `suave` | `#64408A` | `#CFB3EC` | Texto secundário |
+| `link` | `#3F690B` | `#9CD74C` | Links |
+| `progresso` | `#5DA500` | `#9CD74C` | Progresso, item escolhido |
+| `azul` | `#2A93C9` | `#87CEEB` | Obras concluídas, foco do teclado |
+
+O verde e o azul escurecem no claro porque os da paleta têm contraste de 1,7:1 sobre o branco.
+
+O tema se escolhe no perfil: escuro (o padrão), claro ou o do sistema. A escolha fica em um cookie, vale para o navegador e não para a conta, e o servidor já entrega o HTML com ela.
 
 ## Produção
 

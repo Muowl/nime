@@ -30,13 +30,13 @@ export function Avisos({ children }: { children: ReactNode }) {
         {aviso && (
           <div
             key={aviso.id}
-            className="pointer-events-auto flex animate-aviso items-center gap-4 rounded-md bg-claro py-2 pr-2 pl-4 text-roxo"
+            className="pointer-events-auto flex animate-aviso items-center gap-4 rounded-md bg-texto py-2 pr-2 pl-4 text-fundo"
           >
             <p>{aviso.texto}</p>
             {aviso.desfazer && (
               <button
                 type="button"
-                className="min-h-9 rounded-sm bg-roxo px-3 font-semibold text-claro hover:bg-roxo-medio"
+                className="min-h-9 rounded-sm bg-fundo px-3 font-semibold text-texto hover:bg-superficie"
                 onClick={() => {
                   aviso.desfazer?.();
                   setAviso(null);

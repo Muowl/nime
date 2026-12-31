@@ -6,16 +6,32 @@
   --color-roxo: #331155;
   --color-roxo-claro: #a777d6;
   --color-verde: #9cd74c;
-  --color-azul: #87ceeb;
   --color-rosa: #bf40bf;
-
-  /* Derivadas: superfície sobre o fundo, texto e texto secundário. */
-  --color-roxo-medio: #45216d;
   --color-white: #ffffff;
   --color-claro: #f5eefc;
-  --color-lilas: #cfb3ec;
   /* O rosa um triz mais escuro, para o texto branco passar de 4,5:1. */
   --color-rosa-botao: #bc3ebc;
+
+  /*
+   * Papéis: o que muda entre o tema claro e o escuro, nesta ordem. As cores acima são iguais nos dois
+   * e servem para o que não depende do fundo da página: a faixa, os selos, o que fica sobre uma imagem.
+   */
+  --color-fundo: light-dark(#ffffff, #331155);
+  /* Painel, campo e menu. No claro quem os separa da página é a borda, para o branco continuar branco. */
+  --color-elevado: light-dark(#ffffff, #45216d);
+  /* Tinta leve sobre o fundo: item sob o cursor, linha divisória, lugar de uma capa. */
+  --color-superficie: light-dark(#ebdcf9, #45216d);
+  /* Um tom abaixo de onde está: trilho da barra, item sob o cursor em um painel ou menu. */
+  --color-rebaixo: light-dark(#e4d1f6, #331155);
+  --color-borda: light-dark(#7a3fb5, #a777d6);
+  /* Só no claro: sem ele, uma capa de fundo branco se mistura com a página. */
+  --color-contorno: light-dark(rgb(51 17 85 / 0.2), transparent);
+  --color-texto: light-dark(#331155, #f5eefc);
+  --color-suave: light-dark(#64408a, #cfb3ec);
+  /* O verde e o azul da paleta somem no branco: 1,7:1. No claro eles escurecem. */
+  --color-link: light-dark(#3f690b, #9cd74c);
+  --color-progresso: light-dark(#5da500, #9cd74c);
+  --color-azul: light-dark(#2a93c9, #87ceeb);
 
   --font-display: var(--fonte-display), "Yu Gothic", "Malgun Gothic", sans-serif;
   --font-sans: var(--fonte-texto), system-ui, sans-serif;
@@ -53,15 +69,22 @@
 @layer base {
   html {
     --trilha-vazia: color-mix(in srgb, var(--color-roxo-claro) 35%, transparent);
-    --trilha-cheia: var(--color-verde);
+    --trilha-cheia: var(--color-progresso);
     --trilha-concluida: var(--color-azul);
     font-size: clamp(87.5%, 62.5% + 0.47vw, 100%);
     color-scheme: dark;
     scrollbar-gutter: stable;
-    scrollbar-color: var(--color-roxo-claro) var(--color-roxo);
+    scrollbar-color: var(--color-borda) var(--color-fundo);
+  }
+  /* O color-scheme decide qual lado do light-dark() vale. O atributo vem do cookie, em app/layout.tsx. */
+  html[data-tema="claro"] {
+    color-scheme: light;
+  }
+  html[data-tema="sistema"] {
+    color-scheme: light dark;
   }
   body {
-    @apply bg-roxo font-sans wrap-break-word text-claro antialiased;
+    @apply bg-fundo font-sans wrap-break-word text-texto antialiased;
   }
   h1,
   h2 {
@@ -87,13 +110,13 @@
     @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-md px-5 py-2 text-center font-semibold transition-colors disabled:cursor-not-allowed disabled:opacity-60;
   }
   .botao-rosa {
-    @apply bg-rosa-botao text-white hover:bg-claro hover:text-roxo;
+    @apply bg-rosa-botao text-white hover:bg-texto hover:text-fundo;
   }
   .botao-contorno {
-    @apply border-2 border-roxo-claro text-claro hover:bg-roxo-claro hover:text-roxo;
+    @apply border-2 border-borda text-texto hover:bg-roxo-claro hover:text-roxo;
   }
   .campo {
-    @apply min-h-11 w-full rounded-md border-2 border-roxo-claro/60 bg-roxo-medio px-3 py-2 text-claro transition-colors placeholder:text-lilas/80 hover:border-roxo-claro focus:border-azul focus:outline-none;
+    @apply min-h-11 w-full rounded-md border-2 border-borda/60 bg-elevado px-3 py-2 text-texto transition-colors placeholder:text-suave/80 hover:border-borda focus:border-azul focus:outline-none;
   }
   /* Select e seu menu suspenso na paleta do Nime. */
   select.campo {
@@ -101,12 +124,12 @@
     transition: none;
   }
   select.campo option {
-    background-color: var(--color-roxo-medio);
-    color: var(--color-claro);
+    background-color: var(--color-elevado);
+    color: var(--color-texto);
   }
   select.campo option:checked {
-    background-color: var(--color-roxo);
-    color: var(--color-verde);
+    background-color: var(--color-rebaixo);
+    color: var(--color-link);
   }
   @supports (appearance: base-select) {
     select.campo,
@@ -122,11 +145,11 @@
     }
     select.campo::picker-icon {
       margin-left: auto;
-      color: var(--color-lilas);
+      color: var(--color-suave);
       transition: none;
     }
     select.campo:hover::picker-icon {
-      color: var(--color-claro);
+      color: var(--color-texto);
     }
     select.campo:open::picker-icon {
       rotate: 180deg;
@@ -137,12 +160,12 @@
       min-width: anchor-size(width);
       max-height: 18rem;
       padding: 0.375rem;
-      border: 2px solid var(--color-roxo-claro);
+      border: 2px solid var(--color-borda);
       border-radius: 0.375rem;
-      background-color: var(--color-roxo-medio);
-      color: var(--color-claro);
-      box-shadow: 0 8px 16px -2px rgb(0 0 0 / 0.45);
-      scrollbar-color: var(--color-roxo-claro) var(--color-roxo-medio);
+      background-color: var(--color-elevado);
+      color: var(--color-texto);
+      box-shadow: 0 8px 16px -2px light-dark(rgb(51 17 85 / 0.2), rgb(0 0 0 / 0.45));
+      scrollbar-color: var(--color-borda) var(--color-elevado);
       transition: none;
     }
     select.campo option {
@@ -152,32 +175,32 @@
       padding: 0.5rem 0.625rem;
       border-radius: 0.25rem;
       background-color: transparent;
-      color: var(--color-claro);
+      color: var(--color-texto);
       cursor: pointer;
       transition: none;
     }
     select.campo option:hover {
-      background-color: var(--color-roxo);
+      background-color: var(--color-rebaixo);
     }
     select.campo option:focus-visible {
-      background-color: var(--color-roxo);
+      background-color: var(--color-rebaixo);
       outline: 2px solid var(--color-azul);
       outline-offset: -2px;
     }
     select.campo option:checked {
-      background-color: color-mix(in srgb, var(--color-roxo) 75%, transparent);
-      color: var(--color-verde);
+      background-color: color-mix(in srgb, var(--color-rebaixo) 75%, transparent);
+      color: var(--color-link);
       font-weight: 600;
     }
     select.campo option::checkmark {
       order: 1;
       margin-left: auto;
-      color: var(--color-verde);
+      color: var(--color-link);
     }
   }
   /* Checkbox e radio na paleta: o do sistema sai cinza sobre o roxo. */
   .marca {
-    @apply size-5 shrink-0 appearance-none rounded-sm border-2 border-roxo-claro bg-roxo-medio bg-center bg-no-repeat checked:border-verde checked:bg-verde;
+    @apply size-5 shrink-0 appearance-none rounded-sm border-2 border-borda bg-elevado bg-center bg-no-repeat checked:border-progresso checked:bg-verde;
     &:checked {
       background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16' fill='none' stroke='%23331155' stroke-width='3'%3E%3Cpath d='m3 8.5 3.5 3.5L13 4.5'/%3E%3C/svg%3E");
     }

@@ -45,7 +45,7 @@ export default async function PaginaPessoa({ params }: PageProps<"/pessoas/[arro
         />
         <div className="min-w-0">
           <h1 className="font-display text-5xl">{pessoa.nome}</h1>
-          <p className="mt-2 text-lg text-lilas">@{pessoa.arroba}</p>
+          <p className="mt-2 text-lg text-suave">@{pessoa.arroba}</p>
           {pessoa.bio && <p className="mt-5 max-w-prose text-lg">{pessoa.bio}</p>}
           <div className="mt-6">
             {pessoa.relacao === "amigos" ? (
@@ -60,7 +60,7 @@ export default async function PaginaPessoa({ params }: PageProps<"/pessoas/[arro
       {pessoa.relacao === "amigos" ? (
         <ListaDoAmigo euId={usuario.id} amigoId={pessoa.id} nome={pessoa.nome} />
       ) : (
-        <p className="mt-10 text-lg text-lilas">A lista de {pessoa.nome} aparece aqui quando vocês forem amigos.</p>
+        <p className="mt-10 text-lg text-suave">A lista de {pessoa.nome} aparece aqui quando vocês forem amigos.</p>
       )}
     </div>
   );
@@ -70,7 +70,7 @@ async function ListaDoAmigo({ euId, amigoId, nome }: { euId: number; amigoId: nu
   const [itens, personagens] = await Promise.all([listarDeAmigo(euId, amigoId), listarPersonagens(amigoId)]);
   const destaques = itens.filter((i) => i.destaque !== null).sort((a, b) => a.destaque! - b.destaque!);
   if (itens.length === 0 && personagens.length === 0) {
-    return <p className="mt-10 text-lg text-lilas">{nome} ainda não adicionou nada à lista.</p>;
+    return <p className="mt-10 text-lg text-suave">{nome} ainda não adicionou nada à lista.</p>;
   }
 
   return (
@@ -102,7 +102,7 @@ async function ListaDoAmigo({ euId, amigoId, nome }: { euId: number; amigoId: nu
                     className="w-full"
                   />
                   <span className="mt-2 line-clamp-2 text-sm font-semibold group-hover:underline">{p.nome}</span>
-                  {p.obra && <span className="mt-0.5 line-clamp-1 text-xs text-lilas">{p.obra}</span>}
+                  {p.obra && <span className="mt-0.5 line-clamp-1 text-xs text-suave">{p.obra}</span>}
                 </Link>
               </li>
             ))}

@@ -19,14 +19,14 @@ export default async function PaginaDestaques() {
       <h1 className="font-display text-4xl">Animes em destaque</h1>
       {animes.length === 0 ? (
         <>
-          <p className="mt-4 text-lg text-lilas">Sua lista ainda não tem nenhum anime para destacar.</p>
+          <p className="mt-4 text-lg text-suave">Sua lista ainda não tem nenhum anime para destacar.</p>
           <Link href="/adicionar" className="botao botao-rosa mt-8">
             Adicionar um título
           </Link>
         </>
       ) : (
         <>
-          <p className="mt-4 text-lg text-lilas">
+          <p className="mt-4 text-lg text-suave">
             Escolha até {MAXIMO_DE_DESTAQUES} animes da sua lista. Eles aparecem no perfil na ordem em que você marcar.
           </p>
           <EscolhaDestaques animes={animes} />

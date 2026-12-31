@@ -20,18 +20,18 @@ export function FormularioPerfil({ usuario, favoritos }: { usuario: Usuario; fav
         <legend className="mb-3 font-semibold">Imagem</legend>
         {favoritos.length > 0 && (
           <>
-            <p className="mb-2 text-sm text-lilas">Seus personagens favoritos</p>
+            <p className="mb-2 text-sm text-suave">Seus personagens favoritos</p>
             <OpcoesDeFoto avatares={favoritos} atual={v.avatar} />
-            <p className="mt-5 mb-2 text-sm text-lilas">Imagens do Nime</p>
+            <p className="mt-5 mb-2 text-sm text-suave">Imagens do Nime</p>
           </>
         )}
         <OpcoesDeFoto avatares={AVATARES} atual={v.avatar} />
         {favoritos.length === 0 && (
-          <p className="mt-3 text-sm text-lilas">
+          <p className="mt-3 text-sm text-suave">
             Os seus{" "}
             <Link
               href="/perfil/personagens"
-              className="font-semibold text-verde underline-offset-4 hover:underline"
+              className="font-semibold text-link underline-offset-4 hover:underline"
             >
               personagens favoritos
             </Link>{" "}
@@ -65,7 +65,7 @@ function OpcoesDeFoto({ avatares, atual }: { avatares: readonly Avatar[]; atual:
         <label
           key={arquivo}
           title={nome}
-          className="rounded-full border-4 border-transparent transition-colors has-checked:border-verde has-focus-visible:outline-3 has-focus-visible:outline-azul hover:border-roxo-claro has-checked:hover:border-verde"
+          className="rounded-full border-4 border-transparent transition-colors has-checked:border-progresso has-focus-visible:outline-3 has-focus-visible:outline-azul hover:border-borda has-checked:hover:border-progresso"
         >
           <input type="radio" name="avatar" value={arquivo} defaultChecked={atual === arquivo} className="sr-only" />
           <Image

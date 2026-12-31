@@ -36,7 +36,7 @@ export function EscolhaDestaques({ animes }: { animes: Pick<Exemplar, "id" | "no
                   onChange={() => alternar(id)}
                   className="sr-only"
                 />
-                <span className="relative block rounded-md border-4 border-transparent transition-colors group-has-checked:border-verde group-has-focus-visible:outline-3 group-has-focus-visible:outline-azul group-has-enabled:group-hover:border-roxo-claro group-has-checked:group-hover:border-verde">
+                <span className="relative block rounded-md border-4 border-transparent transition-colors group-has-checked:border-progresso group-has-focus-visible:outline-3 group-has-focus-visible:outline-azul group-has-enabled:group-hover:border-borda group-has-checked:group-hover:border-progresso">
                   <Capa nome={nome} imagem={imagem} sizes="(min-width: 640px) 176px, 160px" className="w-full" />
                   {posicao > 0 && (
                     <span
@@ -56,7 +56,7 @@ export function EscolhaDestaques({ animes }: { animes: Pick<Exemplar, "id" | "no
 
       <p role="status" className="mt-8 font-semibold tabular-nums">
         {escolhidos.length} de {MAXIMO_DE_DESTAQUES} escolhidos.
-        {cheio && <span className="font-normal text-lilas"> Para trocar, desmarque um.</span>}
+        {cheio && <span className="font-normal text-suave"> Para trocar, desmarque um.</span>}
       </p>
       <div className="mt-4 flex flex-wrap gap-3">
         <button

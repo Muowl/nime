@@ -36,11 +36,11 @@ export default async function PaginaItem({ params }: PageProps<"/lista/[id]">) {
       <div className="min-w-0 sm:flex-1">
         <h1 className="font-display text-4xl leading-tight">{item.nome}</h1>
         {item.nomeOriginal && item.nomeOriginal !== item.nome && (
-          <p lang={IDIOMA[item.tipo]} className="mt-2 text-lg text-lilas">
+          <p lang={IDIOMA[item.tipo]} className="mt-2 text-lg text-suave">
             {item.nomeOriginal}
           </p>
         )}
-        <p className="mt-2 text-lilas">
+        <p className="mt-2 text-suave">
           {item.tipo}
           {item.lancamento && ` de ${item.lancamento.slice(0, 4)}`}
         </p>
@@ -49,7 +49,7 @@ export default async function PaginaItem({ params }: PageProps<"/lista/[id]">) {
 
         <dl className="mt-10 grid grid-cols-[auto_1fr] items-baseline gap-x-6 gap-y-4">
           <dt className="font-semibold">Sua nota</dt>
-          <dd>{item.notaDoUser === null ? <span className="text-lilas">Sem nota</span> : formatarNota(item.notaDoUser)}</dd>
+          <dd>{item.notaDoUser === null ? <span className="text-suave">Sem nota</span> : formatarNota(item.notaDoUser)}</dd>
           {item.notaGeral !== null && (
             <>
               <dt className="font-semibold">Média na AniList</dt>
@@ -73,12 +73,12 @@ export default async function PaginaItem({ params }: PageProps<"/lista/[id]">) {
         {item.sinopse && (
           <section className="mt-10">
             <h2 className="text-xl font-bold">Sinopse</h2>
-            <p className="mt-2 max-w-prose leading-relaxed whitespace-pre-line text-lilas">{item.sinopse}</p>
+            <p className="mt-2 max-w-prose leading-relaxed whitespace-pre-line text-suave">{item.sinopse}</p>
           </section>
         )}
 
         {item.anilistId !== null && (
-          <Suspense fallback={<p className="mt-10 text-sm text-lilas">Carregando personagens…</p>}>
+          <Suspense fallback={<p className="mt-10 text-sm text-suave">Carregando personagens…</p>}>
             <PersonagensDaObra anilistId={item.anilistId} usuarioId={usuario.id} />
           </Suspense>
         )}

@@ -146,7 +146,7 @@ export function ListaFiltravel({
               type="button"
               aria-pressed={filtros.situacao === valor}
               onClick={() => filtrar({ situacao: valor })}
-              className="min-h-11 shrink-0 rounded-md px-4 font-semibold whitespace-nowrap text-lilas transition-colors hover:bg-roxo-medio aria-pressed:bg-roxo-claro aria-pressed:text-roxo"
+              className="min-h-11 shrink-0 rounded-md px-4 font-semibold whitespace-nowrap text-suave transition-colors hover:bg-superficie aria-pressed:bg-roxo-claro aria-pressed:text-roxo"
             >
               {nome} <span className="font-normal tabular-nums">{quantos}</span>
             </button>
@@ -166,7 +166,7 @@ export function ListaFiltravel({
           </button>
         </div>
       ) : (
-        <ul className="mt-6 divide-y-2 divide-roxo-medio">
+        <ul className="mt-6 divide-y-2 divide-superficie">
           {visiveis.map((item) => (
             <Linha key={item.id} item={item} somenteLeitura={somenteLeitura} />
           ))}
@@ -200,11 +200,11 @@ function Linha({ item, somenteLeitura }: { item: ExemplarVisivel; somenteLeitura
               {item.nome}
             </Link>
           )}
-          <p className="text-sm text-lilas">
+          <p className="text-sm text-suave">
             {item.tipo}
             {item.categorias.length > 0 && `: ${item.categorias.slice(0, 3).join(", ").toLowerCase()}`}
           </p>
-          <p className="mt-0.5 text-sm text-lilas">Atualizado em {DATA.format(new Date(item.editadoEm))}</p>
+          <p className="mt-0.5 text-sm text-suave">Atualizado em {DATA.format(new Date(item.editadoEm))}</p>
         </div>
       </div>
 
@@ -213,10 +213,10 @@ function Linha({ item, somenteLeitura }: { item: ExemplarVisivel; somenteLeitura
         <p className="text-sm font-medium whitespace-nowrap tabular-nums">{textoProgresso({ ...item, assistido })}</p>
       </div>
 
-      <p className={`w-16 shrink-0 text-lilas ${somenteLeitura ? "" : "hidden md:block"}`}>
+      <p className={`w-16 shrink-0 text-suave ${somenteLeitura ? "" : "hidden md:block"}`}>
         {item.notaDoUser !== null && (
           <>
-            Nota <strong className="text-claro">{formatarNota(item.notaDoUser)}</strong>
+            Nota <strong className="text-texto">{formatarNota(item.notaDoUser)}</strong>
           </>
         )}
       </p>

@@ -42,7 +42,7 @@ export function CampoArroba({ inicial = "", atual }: { inicial?: string; /** O q
     <div>
       <Campo rotulo="Seu @">
         <span className="relative block">
-          <span aria-hidden className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-lilas">
+          <span aria-hidden className="pointer-events-none absolute inset-y-0 left-3.5 flex items-center text-suave">
             @
           </span>
           <input
@@ -65,7 +65,7 @@ export function CampoArroba({ inicial = "", atual }: { inicial?: string; /** O q
       <p
         id={idDica}
         role="status"
-        className={`mt-1.5 text-sm ${conferido ? (conferido.livre ? "text-verde" : "font-semibold text-claro") : "text-lilas"}`}
+        className={`mt-1.5 text-sm ${conferido ? (conferido.livre ? "text-link" : "font-semibold text-texto") : "text-suave"}`}
       >
         {conferido?.texto ?? "Letras sem acento, números, pontos e sublinhados."}
       </p>

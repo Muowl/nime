@@ -9,9 +9,9 @@ export default function PaginaCadastro() {
   return (
     <TelaConta chamada="Comece do episódio 1">
       <FormularioCadastro />
-      <p className="mt-8 text-lilas">
+      <p className="mt-8 text-suave">
         Já tem uma conta?{" "}
-        <Link href="/login" className="font-semibold text-verde underline underline-offset-4 hover:text-claro">
+        <Link href="/login" className="font-semibold text-link underline underline-offset-4 hover:text-texto">
           Entre
         </Link>
       </p>

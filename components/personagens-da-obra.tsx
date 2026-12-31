@@ -28,14 +28,14 @@ export async function PersonagensDaObra({ anilistId, usuarioId }: { anilistId: n
         {personagens.map((p) => (
           <li
             key={p.anilistId}
-            className="flex items-center gap-3 rounded-md border border-roxo-claro/25 bg-roxo-medio/60 p-2.5"
+            className="flex items-center gap-3 rounded-md border border-borda/25 bg-elevado/60 p-2.5"
           >
             <Link href={`/personagens/${p.anilistId}`} className="group flex min-w-0 flex-1 items-center gap-3">
               <CapaPersonagem nome={p.nome} imagem={p.imagem} sizes="56px" className="w-14" />
               <span className="min-w-0">
                 <span className="line-clamp-2 leading-snug font-semibold group-hover:underline">{p.nome}</span>
                 <span
-                  className={`mt-0.5 block text-xs ${p.papel === "principal" ? "font-semibold text-verde" : "text-lilas"}`}
+                  className={`mt-0.5 block text-xs ${p.papel === "principal" ? "font-semibold text-link" : "text-suave"}`}
                 >
                   {p.papel === "principal" ? "Protagonista" : "Secundário"}
                 </span>

@@ -34,28 +34,28 @@ export default async function PaginaObra({ params }: PageProps<"/adicionar/[id]"
       <div className="min-w-0 sm:flex-1">
         <h1 className="font-display text-4xl leading-tight">{obra.nome}</h1>
         {obra.nomeOriginal && obra.nomeOriginal !== obra.nome && (
-          <p lang={IDIOMA[obra.tipo]} className="mt-2 text-lg text-lilas">
+          <p lang={IDIOMA[obra.tipo]} className="mt-2 text-lg text-suave">
             {obra.nomeOriginal}
           </p>
         )}
-        <p className="mt-2 text-lilas">
+        <p className="mt-2 text-suave">
           {obra.tipo}
           {obra.lancamento && ` de ${obra.lancamento.slice(0, 4)}`}
           {obra.categorias.length > 0 && `: ${obra.categorias.join(", ").toLowerCase()}`}
         </p>
         {obra.notaGeral !== null && (
-          <p className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-roxo-claro/40 bg-roxo-medio px-2.5 py-1 text-sm font-semibold tabular-nums text-claro">
-            <svg viewBox="0 0 16 16" aria-hidden className="size-4 fill-verde">
+          <p className="mt-3 inline-flex items-center gap-1.5 rounded-md border border-borda/40 bg-superficie px-2.5 py-1 text-sm font-semibold tabular-nums text-texto">
+            <svg viewBox="0 0 16 16" aria-hidden className="size-4 fill-progresso">
               <path d="M8 1.5l2 4.1 4.5.65-3.25 3.17.77 4.48L8 11.78 3.98 13.9l.77-4.48L1.5 6.25l4.5-.65z" />
             </svg>
             <span>Média na AniList:</span>
-            <strong className="text-verde">{formatarNota(obra.notaGeral)}</strong>
+            <strong className="text-link">{formatarNota(obra.notaGeral)}</strong>
           </p>
         )}
         {obra.sinopse && (
           <details className="mt-4 max-w-prose">
-            <summary className="font-semibold text-verde">Ler a sinopse</summary>
-            <p lang="en" className="mt-2 leading-relaxed whitespace-pre-line text-lilas">
+            <summary className="font-semibold text-link">Ler a sinopse</summary>
+            <p lang="en" className="mt-2 leading-relaxed whitespace-pre-line text-suave">
               {obra.sinopse}
             </p>
           </details>
@@ -67,7 +67,7 @@ export default async function PaginaObra({ params }: PageProps<"/adicionar/[id]"
           rotulo="Adicionar à lista"
           voltarPara="/adicionar"
         />
-        <Suspense fallback={<p className="mt-10 text-sm text-lilas">Carregando personagens…</p>}>
+        <Suspense fallback={<p className="mt-10 text-sm text-suave">Carregando personagens…</p>}>
           <PersonagensDaObra anilistId={obra.anilistId} usuarioId={usuario.id} />
         </Suspense>
       </div>

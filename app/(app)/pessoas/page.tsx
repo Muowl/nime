@@ -42,7 +42,7 @@ export default async function PaginaPessoas({ searchParams }: PageProps<"/pessoa
       </Form>
 
       {trecho ? (
-        <Suspense key={trecho} fallback={<p className="mt-10 text-lilas">Buscando @{trecho}…</p>}>
+        <Suspense key={trecho} fallback={<p className="mt-10 text-suave">Buscando @{trecho}…</p>}>
           <Resultados euId={usuario.id} trecho={trecho} />
         </Suspense>
       ) : (
@@ -62,13 +62,13 @@ async function Resultados({ euId, trecho }: { euId: number; trecho: string }) {
         <ListaPessoas pessoas={pessoas} />
       )}
       {pessoas.length === MAXIMO_DE_PESSOAS && (
-        <p className="mt-6 text-lilas">
+        <p className="mt-6 text-suave">
           Aparecem até {MAXIMO_DE_PESSOAS} pessoas. Se não achou quem procura, digite mais do @.
         </p>
       )}
       <Link
         href="/pessoas"
-        className="mt-6 inline-flex min-h-11 items-center font-semibold text-verde underline underline-offset-4 hover:text-claro"
+        className="mt-6 inline-flex min-h-11 items-center font-semibold text-link underline underline-offset-4 hover:text-texto"
       >
         Voltar aos seus amigos
       </Link>
@@ -94,7 +94,7 @@ async function Conexoes({ euId }: { euId: number }) {
         {amigos.length > 0 ? (
           <ListaPessoas pessoas={amigos} />
         ) : (
-          <p className="mt-2 max-w-prose text-lilas">
+          <p className="mt-2 max-w-prose text-suave">
             Ninguém ainda. Busque alguém pelo @ e envie um pedido. Quando a pessoa aceitar, vocês veem a lista um do
             outro.
           </p>

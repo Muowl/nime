@@ -12,7 +12,7 @@ export function Remover({ id, nome }: { id: number; nome: string }) {
       <button
         type="button"
         onClick={() => dialogo.current?.showModal()}
-        className="botao text-lilas underline underline-offset-4 hover:text-claro"
+        className="botao text-suave underline underline-offset-4 hover:text-texto"
       >
         Remover da lista
       </button>

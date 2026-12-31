@@ -69,7 +69,7 @@ function Campos({ valores, obra }: { valores: ValoresExemplar; obra: Props["obra
               {CATEGORIAS.map((c) => (
                 <label
                   key={c}
-                  className="flex min-h-10 items-center rounded-md border-2 border-roxo-claro/60 px-3 text-lilas transition-colors has-checked:border-verde has-checked:bg-verde has-checked:text-roxo has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-azul hover:border-roxo-claro"
+                  className="flex min-h-10 items-center rounded-md border-2 border-borda/60 px-3 text-suave transition-colors has-checked:border-progresso has-checked:bg-verde has-checked:text-roxo has-focus-visible:outline-3 has-focus-visible:outline-offset-3 has-focus-visible:outline-azul hover:border-borda"
                 >
                   <input
                     type="checkbox"

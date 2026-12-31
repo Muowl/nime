@@ -12,7 +12,7 @@ export function Spoiler({ texto }: { texto: string }) {
         lang="pt-BR"
         aria-expanded={visivel}
         onClick={() => setVisivel((v) => !v)}
-        className="rounded-sm border border-roxo-claro/60 px-2 text-sm font-semibold text-claro transition-colors hover:bg-roxo-medio"
+        className="rounded-sm border border-borda/60 px-2 text-sm font-semibold text-texto transition-colors hover:bg-superficie"
       >
         {visivel ? "Ocultar spoiler" : "Mostrar spoiler"}
       </button>

@@ -25,7 +25,7 @@ export default async function PaginaPersonagens({ searchParams }: PageProps<"/pe
       <div className="flex flex-wrap items-baseline justify-between gap-4">
         <div>
           <h1 className="font-display text-4xl">Personagens favoritos</h1>
-          <p className="mt-3 text-lg text-lilas">
+          <p className="mt-3 text-lg text-suave">
             Busque personagens na AniList e escolha até {MAXIMO_DE_PERSONAGENS} para mostrar no seu perfil.
           </p>
         </div>
@@ -34,19 +34,19 @@ export default async function PaginaPersonagens({ searchParams }: PageProps<"/pe
         </Link>
       </div>
 
-      <section aria-labelledby="titulo-escolhidos" className="mt-8 rounded-md border border-roxo-claro/25 bg-roxo-medio/50 p-5">
+      <section aria-labelledby="titulo-escolhidos" className="mt-8 rounded-md border border-borda/25 bg-elevado/50 p-5">
         <div className="flex flex-wrap items-baseline justify-between gap-2">
           <h2 id="titulo-escolhidos" className="text-xl font-bold">
             Seus favoritos{" "}
-            <span className="font-normal text-lilas tabular-nums">
+            <span className="font-normal text-suave tabular-nums">
               ({favoritos.length} de {MAXIMO_DE_PERSONAGENS})
             </span>
           </h2>
-          {cheio && <span className="text-sm text-lilas">Para trocar, remova um personagem primeiro.</span>}
+          {cheio && <span className="text-sm text-suave">Para trocar, remova um personagem primeiro.</span>}
         </div>
 
         {favoritos.length === 0 ? (
-          <p className="mt-3 text-lilas">Nenhum personagem escolhido ainda. Use a busca abaixo para adicionar.</p>
+          <p className="mt-3 text-suave">Nenhum personagem escolhido ainda. Use a busca abaixo para adicionar.</p>
         ) : (
           <ul className="mt-4 grid grid-cols-2 gap-4 sm:grid-cols-3 md:grid-cols-6">
             {favoritos.map((p) => (
@@ -59,7 +59,7 @@ export default async function PaginaPersonagens({ searchParams }: PageProps<"/pe
                     className="w-full"
                   />
                   <span className="mt-2 line-clamp-2 text-sm font-semibold group-hover:underline">{p.nome}</span>
-                  {p.obra && <span className="mt-0.5 line-clamp-1 text-xs text-lilas">{p.obra}</span>}
+                  {p.obra && <span className="mt-0.5 line-clamp-1 text-xs text-suave">{p.obra}</span>}
                 </Link>
                 <div className="mt-auto">
                   <BotaoFavoritar anilistId={p.anilistId} nome={p.nome} favorito cheio={cheio} />
@@ -86,7 +86,7 @@ export default async function PaginaPersonagens({ searchParams }: PageProps<"/pe
       </Form>
 
       {termo && (
-        <Suspense key={termo} fallback={<p className="mt-8 text-lilas">Buscando “{termo}”…</p>}>
+        <Suspense key={termo} fallback={<p className="mt-8 text-suave">Buscando “{termo}”…</p>}>
           <Resultados termo={termo} favoritosIds={favoritosIds} cheio={cheio} />
         </Suspense>
       )}
@@ -140,7 +140,7 @@ async function Resultados({
                 )}
               </span>
               <span className="mt-2.5 line-clamp-2 font-semibold group-hover:underline">{p.nome}</span>
-              {p.obra && <span className="mt-0.5 line-clamp-1 text-sm text-lilas">{p.obra}</span>}
+              {p.obra && <span className="mt-0.5 line-clamp-1 text-sm text-suave">{p.obra}</span>}
             </Link>
             <div className="mt-auto">
               <BotaoFavoritar anilistId={p.anilistId} nome={p.nome} favorito={favorito} cheio={cheio} />

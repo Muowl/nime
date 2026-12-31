@@ -51,8 +51,8 @@ export function BotaoFavoritar({
         title={titulo}
         className={`flex size-9 shrink-0 items-center justify-center rounded-md border transition-colors disabled:cursor-not-allowed disabled:opacity-50 ${
           favorito
-            ? "border-verde bg-roxo text-verde hover:bg-roxo-medio"
-            : "border-roxo-claro/40 text-lilas hover:border-roxo-claro hover:bg-roxo hover:text-claro"
+            ? "border-progresso bg-rebaixo text-link hover:bg-superficie"
+            : "border-borda/40 text-suave hover:border-borda hover:bg-rebaixo hover:text-texto"
         }`}
       >
         <svg

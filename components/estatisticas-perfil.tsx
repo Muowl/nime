@@ -80,15 +80,15 @@ function BlocoEstatisticas({
   const pct = (n: number) => (total > 0 ? `${(n / total) * 100}%` : "0%");
 
   return (
-    <div className="grid grid-cols-1 gap-6 rounded-md border border-roxo-claro/25 bg-roxo-medio/60 px-5 pt-2 pb-5 lg:grid-cols-2 lg:gap-8">
+    <div className="grid grid-cols-1 gap-6 rounded-md border border-borda/25 bg-elevado/60 px-5 pt-2 pb-5 lg:grid-cols-2 lg:gap-8">
       {/* Estatísticas e barra de status */}
       <div>
-        <div className="flex min-h-12 items-center justify-between gap-3 border-b border-roxo-claro/25">
+        <div className="flex min-h-12 items-center justify-between gap-3 border-b border-borda/25">
           <h3 className="text-lg font-bold">{titulo}</h3>
           {!somenteLeitura && (
             <Link
               href={linkTipo}
-              className="inline-flex min-h-10 items-center text-sm font-semibold text-verde underline-offset-4 hover:underline"
+              className="inline-flex min-h-10 items-center text-sm font-semibold text-link underline-offset-4 hover:underline"
             >
               Ver na lista
             </Link>
@@ -96,18 +96,18 @@ function BlocoEstatisticas({
         </div>
 
         <div className="mt-3 flex flex-wrap items-baseline justify-between gap-2 text-sm">
-          <span className="text-lilas">
-            Total: <strong className="text-claro tabular-nums">{total}</strong>
+          <span className="text-suave">
+            Total: <strong className="text-texto tabular-nums">{total}</strong>
           </span>
-          <span className="text-lilas">
+          <span className="text-suave">
             Nota média:{" "}
-            <strong className="text-claro tabular-nums">{media === null ? "—" : formatarMedia(media)}</strong>
+            <strong className="text-texto tabular-nums">{media === null ? "—" : formatarMedia(media)}</strong>
           </span>
         </div>
 
         {/* Barra empilhada estilo MAL: verde (andamento), azul (concluídos), lilás (na fila) */}
-        <div aria-hidden className="mt-2.5 flex h-3.5 w-full overflow-hidden rounded-sm bg-roxo">
-          {andamento > 0 && <div className="h-full bg-verde" style={{ width: pct(andamento) }} />}
+        <div aria-hidden className="mt-2.5 flex h-3.5 w-full overflow-hidden rounded-sm bg-rebaixo">
+          {andamento > 0 && <div className="h-full bg-progresso" style={{ width: pct(andamento) }} />}
           {concluido > 0 && <div className="h-full bg-azul" style={{ width: pct(concluido) }} />}
           {fila > 0 && <div className="h-full bg-rosa" style={{ width: pct(fila) }} />}
         </div>
@@ -115,7 +115,7 @@ function BlocoEstatisticas({
         <div className="mt-3 grid grid-cols-2 gap-x-6 text-sm">
           <div>
             <LinhaStatus
-              cor="bg-verde"
+              cor="bg-progresso"
               rotulo={SITUACOES.andamento}
               valor={andamento}
               href={!somenteLeitura ? `${linkTipo}&situacao=andamento` : undefined}
@@ -136,11 +136,11 @@ function BlocoEstatisticas({
 
           <dl>
             <div className="flex items-center justify-between gap-2 py-1">
-              <dt className="text-lilas">{unidadePl}</dt>
+              <dt className="text-suave">{unidadePl}</dt>
               <dd className="font-semibold tabular-nums">{unidadesTotal.toLocaleString("pt-BR")}</dd>
             </div>
             <div className="flex items-center justify-between gap-2 py-1">
-              <dt className="text-lilas">Avaliados</dt>
+              <dt className="text-suave">Avaliados</dt>
               <dd className="font-semibold tabular-nums">{avaliados.length}</dd>
             </div>
           </dl>
@@ -149,14 +149,14 @@ function BlocoEstatisticas({
 
       {/* Últimas atualizações */}
       <div>
-        <div className="flex min-h-12 items-center border-b border-roxo-claro/25">
+        <div className="flex min-h-12 items-center border-b border-borda/25">
           <h3 className="text-lg font-bold">{tituloAtualizacoes}</h3>
         </div>
 
         {recentes.length === 0 ? (
-          <p className="mt-4 text-sm text-lilas">{vazioTexto}</p>
+          <p className="mt-4 text-sm text-suave">{vazioTexto}</p>
         ) : (
-          <ul className="mt-3 divide-y divide-roxo-claro/15">
+          <ul className="mt-3 divide-y divide-borda/15">
             {recentes.map((item) => {
               const conteudo = (
                 <div className="flex items-center gap-3 py-2.5">
@@ -164,13 +164,13 @@ function BlocoEstatisticas({
                   <div className="min-w-0 flex-1">
                     <p className="truncate font-semibold group-hover:underline">{item.nome}</p>
                     <Trilha assistido={item.assistido} total={item.total} className="mt-1.5" />
-                    <div className="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-xs text-lilas">
+                    <div className="mt-1 flex flex-wrap items-center justify-between gap-x-2 text-xs text-suave">
                       <span className="tabular-nums">
                         {textoProgresso(item)}
                         {item.notaDoUser !== null && (
                           <>
                             {" · "}
-                            <strong className="text-claro">Nota {formatarNota(item.notaDoUser)}</strong>
+                            <strong className="text-texto">Nota {formatarNota(item.notaDoUser)}</strong>
                           </>
                         )}
                       </span>
@@ -212,11 +212,11 @@ function LinhaStatus({
 }) {
   const interno = (
     <span className="flex items-center justify-between gap-2 py-1">
-      <span className="flex items-center gap-2 text-lilas group-hover:text-claro">
+      <span className="flex items-center gap-2 text-suave group-hover:text-texto">
         <span aria-hidden className={`size-2.5 shrink-0 rounded-full ${cor}`} />
         {rotulo}
       </span>
-      <span className="font-semibold text-claro tabular-nums">{valor}</span>
+      <span className="font-semibold text-texto tabular-nums">{valor}</span>
     </span>
   );
 

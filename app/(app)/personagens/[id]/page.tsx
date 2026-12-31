@@ -64,15 +64,15 @@ export default async function PaginaPersonagem({ params }: PageProps<"/personage
       <div className="min-w-0 sm:flex-1">
         <h1 className="font-display text-4xl leading-tight">{personagem.nome}</h1>
         {personagem.nomeOriginal && personagem.nomeOriginal !== personagem.nome && (
-          <p className="mt-2 text-lg text-lilas">{personagem.nomeOriginal}</p>
+          <p className="mt-2 text-lg text-suave">{personagem.nomeOriginal}</p>
         )}
 
         <Dados personagem={personagem} />
 
         {personagem.descricao.length > 0 && (
           <details className="mt-6 max-w-prose">
-            <summary className="font-semibold text-verde">Ler a descrição, em inglês</summary>
-            <p lang="en" className="mt-2 leading-relaxed whitespace-pre-line text-lilas">
+            <summary className="font-semibold text-link">Ler a descrição, em inglês</summary>
+            <p lang="en" className="mt-2 leading-relaxed whitespace-pre-line text-suave">
               {personagem.descricao.map((trecho, i) =>
                 trecho.spoiler ? <Spoiler key={i} texto={trecho.texto} /> : trecho.texto,
               )}
@@ -105,13 +105,13 @@ export default async function PaginaPersonagem({ params }: PageProps<"/personage
                         )}
                       </span>
                       <span className="mt-2 line-clamp-2 text-sm font-semibold group-hover:underline">{obra.nome}</span>
-                      <span className="mt-0.5 block text-xs text-lilas">
+                      <span className="mt-0.5 block text-xs text-suave">
                         {obra.tipo}
                         {obra.ano && ` de ${obra.ano}`}
                       </span>
                       <span
                         className={`mt-0.5 block text-xs ${
-                          obra.papel === "principal" ? "font-semibold text-verde" : "text-lilas"
+                          obra.papel === "principal" ? "font-semibold text-link" : "text-suave"
                         }`}
                       >
                         {obra.papel === "principal" ? "Protagonista" : "Secundário"}
