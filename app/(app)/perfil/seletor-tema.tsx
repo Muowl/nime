@@ -22,7 +22,7 @@ export function SeletorTema({ inicial }: { inicial: Tema }) {
       {TEMAS.map(({ valor, nome }) => (
         <label
           key={valor}
-          className="flex min-h-10 items-center justify-center rounded-sm text-sm font-semibold text-suave transition-colors hover:text-texto has-checked:bg-roxo-claro has-checked:text-roxo has-focus-visible:outline-3 has-focus-visible:outline-azul"
+          className="flex min-h-10 items-center justify-center rounded-sm text-sm font-semibold text-suave transition-colors hover:text-texto has-checked:bg-realce has-checked:text-roxo has-focus-visible:outline-3 has-focus-visible:outline-azul"
         >
           <input
             type="radio"

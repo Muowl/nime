@@ -146,7 +146,7 @@ export function ListaFiltravel({
               type="button"
               aria-pressed={filtros.situacao === valor}
               onClick={() => filtrar({ situacao: valor })}
-              className="min-h-11 shrink-0 rounded-md px-4 font-semibold whitespace-nowrap text-suave transition-colors hover:bg-superficie aria-pressed:bg-roxo-claro aria-pressed:text-roxo"
+              className="min-h-11 shrink-0 rounded-md px-4 font-semibold whitespace-nowrap text-suave transition-colors hover:bg-superficie aria-pressed:bg-realce aria-pressed:text-roxo"
             >
               {nome} <span className="font-normal tabular-nums">{quantos}</span>
             </button>

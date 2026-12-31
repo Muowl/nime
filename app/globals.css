@@ -14,7 +14,7 @@
 
   /*
    * Papéis: o que muda entre o tema claro e o escuro, nesta ordem. As cores acima são iguais nos dois
-   * e servem para o que não depende do fundo da página: a faixa, os selos, o que fica sobre uma imagem.
+   * e servem para o que não depende do fundo da página: os selos, o que fica sobre uma imagem.
    */
   --color-fundo: light-dark(#ffffff, #331155);
   /* Painel, campo e menu. No claro quem os separa da página é a borda, para o branco continuar branco. */
@@ -22,8 +22,10 @@
   /* Tinta leve sobre o fundo: item sob o cursor, linha divisória, lugar de uma capa. */
   --color-superficie: light-dark(#ebdcf9, #45216d);
   /* Um tom abaixo de onde está: trilho da barra, item sob o cursor em um painel ou menu. */
-  --color-rebaixo: light-dark(#e4d1f6, #331155);
-  --color-borda: light-dark(#7a3fb5, #a777d6);
+  --color-rebaixo: light-dark(#eee2fa, #331155);
+  /* Faixa de destaque e item atual, sempre com texto roxo. O roxo claro da paleta pesa demais no branco. */
+  --color-realce: light-dark(#cfaef3, #a777d6);
+  --color-borda: light-dark(#8a52c8, #a777d6);
   /* Só no claro: sem ele, uma capa de fundo branco se mistura com a página. */
   --color-contorno: light-dark(rgb(51 17 85 / 0.2), transparent);
   --color-texto: light-dark(#331155, #f5eefc);
@@ -113,7 +115,7 @@
     @apply bg-rosa-botao text-white hover:bg-texto hover:text-fundo;
   }
   .botao-contorno {
-    @apply border-2 border-borda text-texto hover:bg-roxo-claro hover:text-roxo;
+    @apply border-2 border-borda text-texto hover:bg-realce hover:text-roxo;
   }
   .campo {
     @apply min-h-11 w-full rounded-md border-2 border-borda/60 bg-elevado px-3 py-2 text-texto transition-colors placeholder:text-suave/80 hover:border-borda focus:border-azul focus:outline-none;
@@ -216,7 +218,7 @@
     --trilha-vazia: color-mix(in srgb, var(--color-roxo) 25%, transparent);
     --trilha-cheia: var(--color-roxo);
     --trilha-concluida: var(--color-roxo);
-    @apply bg-roxo-claro text-roxo;
+    @apply bg-realce text-roxo;
     & :focus-visible {
       outline-color: var(--color-roxo);
     }

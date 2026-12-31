@@ -14,7 +14,7 @@ const LINKS = [
 ];
 
 const ESTILO_ABA =
-  "flex min-h-11 shrink-0 items-center rounded-md font-semibold whitespace-nowrap text-suave transition-colors hover:bg-superficie aria-[current=page]:bg-roxo-claro aria-[current=page]:text-roxo aria-[current=page]:hover:bg-roxo-claro";
+  "flex min-h-11 shrink-0 items-center rounded-md font-semibold whitespace-nowrap text-suave transition-colors hover:bg-superficie aria-[current=page]:bg-realce aria-[current=page]:text-roxo aria-[current=page]:hover:bg-realce";
 
 export function Navegacao({ pedidos }: { pedidos: number }) {
   const caminho = usePathname();
